@@ -191,14 +191,63 @@ namespace BudgetBuddy
             RefreshGrid();
             btnAddExpense.Text = "+   ADD EXPENSE";
             ClearForm();
+            
+            
+        }
+
+        private void sumtotal()
+        {
 
             decimal totalExpenses = expenses.Sum(x => x.expAmount);
-            lblTotalExpenses_Amount.Text = "₱" + totalExpenses.ToString("N2");
+            if (totalExpenses >= 1000000)
+            {
+                decimal millions = totalExpenses / 1000000;
+                lblTotalExpenses_Amount.Text = "₱" + millions.ToString("N2") + "M";
+            }
+            else if (totalExpenses >= 1000)
+            {
+                decimal thousands = totalExpenses / 1000;
+                lblTotalExpenses_Amount.Text = "₱" + thousands.ToString("N2") + "K";
+            }
+            else
+            {
+                lblTotalExpenses_Amount.Text = "₱" + totalExpenses.ToString("N2");
+            }
+
             decimal completedExpenses = expenses.Where(x => x.expstatus == "Completed").Sum(x => x.expAmount);
-            lblCompletedExpenses_Amount.Text = "₱" + completedExpenses.ToString("N2");
+            if (completedExpenses >= 1000000)
+            {
+                decimal millions = completedExpenses / 1000000;
+                lblCompletedExpenses_Amount.Text = "₱" + millions.ToString("N2") + "M";
+            }
+            else if (completedExpenses >= 1000)
+            {
+                decimal thousands = completedExpenses / 1000;
+                lblCompletedExpenses_Amount.Text = "₱" + thousands.ToString("N2") + "K";
+            }
+            else
+            {
+                lblCompletedExpenses_Amount.Text = "₱" + completedExpenses.ToString("N2");
+            }
+
             decimal plannedExpenses = expenses.Where(x => x.expstatus == "Planned").Sum(x => x.expAmount);
-            lblPlannedExpenses_Amount.Text = "₱" + plannedExpenses.ToString("N2");
+            if (plannedExpenses >= 1000000)
+            {
+                decimal millions = plannedExpenses / 1000000;
+                lblPlannedExpenses_Amount.Text = "₱" + millions.ToString("N2") + "M";
+            }
+            else if (plannedExpenses >= 1000)
+            {
+                decimal thousands = plannedExpenses / 1000;
+                lblPlannedExpenses_Amount.Text = "₱" + thousands.ToString("N2") + "K";
+            }
+            else
+            {
+                lblPlannedExpenses_Amount.Text = "₱" + plannedExpenses.ToString("N2");
+            }
         }
+
+
         private void RefreshGrid()
         {
             IEnumerable<expense> query = expenses;
@@ -214,6 +263,9 @@ namespace BudgetBuddy
 
             dgvExpenseList.DataSource = null;
             dgvExpenseList.DataSource = query.OrderByDescending(x => x.expDate).ToList();
+
+            sumtotal();
+
         }
         private void ClearForm()
         {
@@ -232,18 +284,18 @@ namespace BudgetBuddy
             expense selected = (expense)dgvExpenseList.Rows[e.RowIndex].DataBoundItem;
             string colName = dgvExpenseList.Columns[e.ColumnIndex].Name;
 
-            if (colName == "colDelete")
+            if (colName == "Delete")
             {
-                var result = MessageBox.Show("Delete \"" + selected.expName + "\"?",
-                                             "Confirm delete", MessageBoxButtons.YesNo);
+                var result = MessageBox.Show("Are you sure you want to delete this income entry?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result == DialogResult.Yes)
                 {
                     expenses.Remove(selected);
                     RefreshGrid();
                 }
             }
-            else if (colName == "colEdit" )
+            else if (colName == "Edit" )
             {
+                var eEdit = MessageBox.Show("Are you sure you want to edit this expense entry?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 editingexpenses = selected;
                 txtExpenseName.Text = selected.expName;
                 cbCategory.SelectedItem = selected.expcategory;
@@ -253,6 +305,13 @@ namespace BudgetBuddy
                 rbCompleted.Checked = selected.expstatus == "Completed";
                 btnAddExpense.Text = "Update Expense";
             }
+
+            RefreshGrid();
+        }
+
+        private void btnCalculator_Click(object sender, EventArgs e)
+        {
+            pnlCalcu.Visible = !pnlCalcu.Visible;
         }
         //reminder for other me to use this  to display on dashboard charts and graphs
         //public List<expense> GetExpenses() {return expenses;}
