@@ -90,7 +90,7 @@
             this.btnLogOut.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnLogOut.ImageOffset = new System.Drawing.Point(30, -5);
             this.btnLogOut.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnLogOut.Location = new System.Drawing.Point(12, 795);
+            this.btnLogOut.Location = new System.Drawing.Point(12, 754);
             this.btnLogOut.Name = "btnLogOut";
             this.btnLogOut.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(53)))), ((int)(((byte)(120)))));
             this.btnLogOut.ShadowDecoration.Parent = this.btnLogOut;

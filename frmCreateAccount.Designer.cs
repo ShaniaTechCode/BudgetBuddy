@@ -266,10 +266,10 @@
             // checkBoxAgree
             // 
             this.checkBoxAgree.BackColor = System.Drawing.Color.Transparent;
-            this.checkBoxAgree.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(107)))), ((int)(((byte)(58)))));
+            this.checkBoxAgree.CheckedState.BorderColor = System.Drawing.Color.RoyalBlue;
             this.checkBoxAgree.CheckedState.BorderRadius = 2;
             this.checkBoxAgree.CheckedState.BorderThickness = 0;
-            this.checkBoxAgree.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(31)))), ((int)(((byte)(107)))), ((int)(((byte)(58)))));
+            this.checkBoxAgree.CheckedState.FillColor = System.Drawing.Color.RoyalBlue;
             this.checkBoxAgree.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBoxAgree.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.checkBoxAgree.Location = new System.Drawing.Point(25, 494);
@@ -277,7 +277,7 @@
             this.checkBoxAgree.Size = new System.Drawing.Size(19, 20);
             this.checkBoxAgree.TabIndex = 19;
             this.checkBoxAgree.TextAlign = System.Drawing.ContentAlignment.TopLeft;
-            this.checkBoxAgree.UncheckedState.BorderColor = System.Drawing.Color.SeaGreen;
+            this.checkBoxAgree.UncheckedState.BorderColor = System.Drawing.Color.RoyalBlue;
             this.checkBoxAgree.UncheckedState.BorderRadius = 3;
             this.checkBoxAgree.UncheckedState.BorderThickness = 1;
             this.checkBoxAgree.UncheckedState.FillColor = System.Drawing.Color.White;

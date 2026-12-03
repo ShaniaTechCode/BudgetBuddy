@@ -90,11 +90,11 @@
             // lblSettingstitle
             // 
             this.lblSettingstitle.BackColor = System.Drawing.Color.Transparent;
-            this.lblSettingstitle.Font = new System.Drawing.Font("Tahoma", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSettingstitle.Font = new System.Drawing.Font("Tahoma", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSettingstitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
-            this.lblSettingstitle.Location = new System.Drawing.Point(17, 15);
+            this.lblSettingstitle.Location = new System.Drawing.Point(17, 14);
             this.lblSettingstitle.Name = "lblSettingstitle";
-            this.lblSettingstitle.Size = new System.Drawing.Size(123, 37);
+            this.lblSettingstitle.Size = new System.Drawing.Size(155, 47);
             this.lblSettingstitle.TabIndex = 14;
             this.lblSettingstitle.Text = "Settings";
             // 
