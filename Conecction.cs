@@ -9,7 +9,7 @@ namespace BudgetBuddy
 {
     public class Conecction
     {
-        private string connectionString = @"Data Source=DESKTOP-M46PC6F\SQLEXPRESS;Initial Catalog=db_BudgetBuddy;Integrated Security=True;TrustServerCertificate=true;";
+        private string connectionString = @"Data Source=AHXENG1101\SQLEXPRESS;Initial Catalog=db_BudgetBuddy;Integrated Security=True;TrustServerCertificate=true;";
         private SqlConnection sqlConnection;
         public Conecction()
         {
