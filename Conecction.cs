@@ -9,15 +9,13 @@ namespace BudgetBuddy
 {
     public class Conecction
     {
-        private string connectionString = @"Data Source=AHXENG1101\SQLEXPRESS;Initial Catalog=db_BudgetBuddy;Integrated Security=True;TrustServerCertificate=true;";
-        private SqlConnection sqlConnection;
-        public Conecction()
-        {
-            sqlConnection = new SqlConnection(connectionString);
-        }
+        private readonly string connectionString =
+            @"Data Source=DESKTOP-ETQS2CA\SQLEXPRESS;Initial Catalog=db_BudgetBuddy;Integrated Security=True;TrustServerCertificate=true;";
+
         public SqlConnection GetSqlConnection()
         {
-            return sqlConnection;
+            // A new connection each call, so callers can safely dispose it with `using`.
+            return new SqlConnection(connectionString);
         }
     }
 }

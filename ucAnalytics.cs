@@ -8,17 +8,21 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using BudgetBuddy;
+using Microsoft.Data.SqlClient;
 
 namespace BudgetBuddy
 {
     public partial class ucAnalytics : UserControl
     {
         private CalculatorEngine calc = new CalculatorEngine();
+        private Conecction conecction = new Conecction();
         public ucAnalytics()
         {
             InitializeComponent();
             pnlCalcu.Visible = false;
             Calculator();
+            this.Load += (s, e) => LoadBudgetUsed();
+            this.VisibleChanged += (s, e) => { if (Visible) LoadBudgetUsed(); };
         }
         private void btnEqual_Click(object sender, EventArgs e)
         {
@@ -95,6 +99,80 @@ namespace BudgetBuddy
         private void Nbtn_click(object sender, EventArgs e)
         {
             txtboxDisplay.Text = calc.InputDigit(((Control)sender).Text);
+        }
+        private const string SpentType = "Spent";
+
+        private void LoadBudgetUsed()
+        {
+            if (DesignMode) return;
+
+            try
+            {
+                string query = @"SELECT
+                ISNULL(SUM(CASE WHEN CAST(BudgetType AS VARCHAR(50)) = @spent THEN 0 ELSE BudgetAmount END), 0) AS TotalBudget,
+                ISNULL(SUM(CASE WHEN CAST(BudgetType AS VARCHAR(50)) = @spent THEN BudgetAmount ELSE 0 END), 0) AS TotalSpent
+             FROM BudgetTable";
+
+                using (SqlConnection conn = conecction.GetSqlConnection())
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.Add("@spent", SqlDbType.VarChar).Value = SpentType;
+                    conn.Open();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            decimal totalBudget = Convert.ToDecimal(reader["TotalBudget"]);
+                            decimal totalSpent = Convert.ToDecimal(reader["TotalSpent"]);
+
+                            decimal percent = totalBudget > 0 ? totalSpent / totalBudget * 100 : 0;
+                            int rounded = (int)Math.Round(percent, MidpointRounding.AwayFromZero);
+
+                           
+                            circleBudgetUsed.Value = Math.Min(100, rounded);
+                            lblBudgetUsedPercent.Text = rounded + "%";
+
+                            //bar
+                            Color barColor;
+                            if (rounded >= 100)
+                                barColor = Color.FromArgb(185, 28, 28);
+                            else if (rounded >= 80)
+                                barColor = Color.FromArgb(239, 68, 68);
+                            else if (rounded >= 50)
+                                barColor = Color.FromArgb(249, 115, 22);
+                            else
+                                barColor = Color.FromArgb(59, 130, 246);
+
+                            circleBudgetUsed.ProgressColor = barColor;
+                            circleBudgetUsed.ProgressColor2 = barColor;
+
+                            //status message
+                            string message;
+                            if (totalBudget <= 0)
+                                message = "No budget set yet. Add a budget to start tracking your spending.";
+                            else if (rounded > 100)
+                                message = "You've used " + rounded + "% of your budget. You're over budget, so hold off on spending and review your expenses.";
+                            else if (rounded == 100)
+                                message = "You've used 100% of your budget. You have nothing left, so avoid any new spending.";
+                            else if (rounded >= 80)
+                                message = "You've used " + rounded + "% of your budget. You're close to the limit, so cut back on non-essentials.";
+                            else if (rounded >= 50)
+                                message = "You've used " + rounded + "% of your budget. You're past halfway, so keep an eye on your spending.";
+                            else if (rounded > 0)
+                                message = "You've used " + rounded + "% of your budget. Great job, you're staying well within your budget!";
+                            else
+                                message = "You've used 0% of your budget. Nothing spent yet, keep it up!";
+
+                            lblBudgetStatusMessage.Text = message;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading budget usage: " + ex.Message);
+            }
         }
     }
 }
