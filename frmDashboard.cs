@@ -24,6 +24,7 @@ namespace BudgetBuddy
             pnlMainContent.HorizontalScroll.Enabled = false;
             pnlMainContent.HorizontalScroll.Visible = false;
             pnlMainContent.HorizontalScroll.Maximum = 0;
+            LoadView(new ucDashboard());
         }
 
         // Loads a UserControl into the main content panel.

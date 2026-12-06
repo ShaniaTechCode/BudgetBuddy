@@ -138,6 +138,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="Budget Helper.cs" />
     <Compile Include="Conecction.cs" />
     <Compile Include="frmAnalytics.cs">
       <SubType>Form</SubType>

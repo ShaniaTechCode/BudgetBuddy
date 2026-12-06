@@ -27,6 +27,7 @@ namespace BudgetBuddy
             conecction = new Conecction();
             pnlCalcu.Visible = false;
             Calculator();
+            Datagridcon();
         }
         public void Calculator()
         {
@@ -54,6 +55,32 @@ namespace BudgetBuddy
             btnSaveBudget.Text = defaultSaveText;
         }
 
+        private void Datagridcon()
+        {
+            dgvBudgetList.Columns[0].DataPropertyName = "BudgetName";
+            dgvBudgetList.Columns[1].DataPropertyName = "BudgetAmount";
+            dgvBudgetList.Columns[2].DataPropertyName = "BudgetPeriod";
+            dgvBudgetList.Columns[3].DataPropertyName = "BudgetType";
+            dgvBudgetList.Columns[4].DataPropertyName = "BudgetDateCreated";
+
+            dgvBudgetList.Columns[1].DefaultCellStyle.Format = "₱#,##0.00";
+            dgvBudgetList.Columns[4].DefaultCellStyle.Format = "MM/dd/yyyy";
+
+            dgvBudgetList.AllowUserToAddRows = false;
+            dgvBudgetList.ReadOnly = true;
+            dgvBudgetList.RowHeadersVisible = false;
+            dgvBudgetList.AutoGenerateColumns = false;
+            dgvBudgetList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+
+            // budget has no category filter, so we don't need to populate the filter combobox with categories. Instead, we can just set it to "All" and disable it.
+            /*cbFilterCategory.Items.Clear();
+            cbFilterCategory.Items.Add("All");
+            cbFilterCategory.Items.AddRange(cbCategory.Items.Cast<string>().ToArray());
+            cbFilterCategory.SelectedIndex = 0;*/
+
+            txtSearchBudget.TextChanged += (s, e) => RefreshGrid();
+            //cbFilterCategory.SelectedIndexChanged += (s, e) => RefreshGrid();
+        }
         private void SaveBudget()
         {
             try
@@ -241,6 +268,7 @@ namespace BudgetBuddy
             RefreshGrid();
         }
 
+        //enables delete and edit button on the datagridview when a row is selected
         private void dgvBudgetList_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;

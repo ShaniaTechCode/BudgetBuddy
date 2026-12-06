@@ -1,4 +1,7 @@
-﻿using System;
+﻿using BudgetBuddy;
+using Guna.UI2.WinForms;
+using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,8 +10,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using BudgetBuddy;
-using Microsoft.Data.SqlClient;
 
 namespace BudgetBuddy
 {
@@ -23,6 +24,7 @@ namespace BudgetBuddy
             Calculator();
             this.Load += (s, e) => LoadBudgetUsed();
             this.VisibleChanged += (s, e) => { if (Visible) LoadBudgetUsed(); };
+            
         }
         private void btnEqual_Click(object sender, EventArgs e)
         {
@@ -100,6 +102,17 @@ namespace BudgetBuddy
         {
             txtboxDisplay.Text = calc.InputDigit(((Control)sender).Text);
         }
+        private static string FormatPeso(decimal value)
+        {
+            string sign = value < 0 ? "-" : "";
+            decimal abs = Math.Abs(value);
+
+            if (abs >= 1000000)
+                return sign + "₱" + (abs / 1000000).ToString("N2") + "M";
+            if (abs >= 1000)
+                return sign + "₱" + (abs / 1000).ToString("N2") + "K";
+            return sign + "₱" + abs.ToString("N2");
+        }
         private const string SpentType = "Spent";
 
         private void LoadBudgetUsed()
@@ -125,11 +138,12 @@ namespace BudgetBuddy
                         {
                             decimal totalBudget = Convert.ToDecimal(reader["TotalBudget"]);
                             decimal totalSpent = Convert.ToDecimal(reader["TotalSpent"]);
-
+                            lblTotalBudgetAmount.Text = FormatPeso(totalBudget);
+                            lblRemainingBalanceAmount.Text = FormatPeso(totalBudget - totalSpent);
                             decimal percent = totalBudget > 0 ? totalSpent / totalBudget * 100 : 0;
                             int rounded = (int)Math.Round(percent, MidpointRounding.AwayFromZero);
 
-                           
+
                             circleBudgetUsed.Value = Math.Min(100, rounded);
                             lblBudgetUsedPercent.Text = rounded + "%";
 
@@ -174,5 +188,6 @@ namespace BudgetBuddy
                 MessageBox.Show("Error loading budget usage: " + ex.Message);
             }
         }
+        
     }
 }

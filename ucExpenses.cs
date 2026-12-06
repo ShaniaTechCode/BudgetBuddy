@@ -10,18 +10,29 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
 
 namespace BudgetBuddy
 {
     public partial class ucExpenses : UserControl
     {
         private CalculatorEngine calc = new CalculatorEngine();
+        private Conecction conecction = new Conecction();
+
+        private int? editingExpenseId = null;
+        
         public ucExpenses()
         {
             InitializeComponent();
             pnlCalcu.Visible = false;
             Calculator();
             Datagridcon();
+
+            this.Load += (s, e) =>
+            {
+                if (DesignMode) return;
+                RefreshGrid();
+            };
         }
         private void btnEqual_Click_1(object sender, EventArgs e)
         {
@@ -109,40 +120,41 @@ namespace BudgetBuddy
             public string expstatus { get; set; }
         }
 
-        private List<expense> expenses = new List<expense>();
-        private expense editingexpenses = null;
 
         private void Datagridcon()
         {
-            dgvExpenseList.Columns[0].DataPropertyName = "expName";
-            dgvExpenseList.Columns[1].DataPropertyName = "expcategory";
-            dgvExpenseList.Columns[2].DataPropertyName = "expAmount";
-            dgvExpenseList.Columns[3].DataPropertyName = "expDate";
-            dgvExpenseList.Columns[4].DataPropertyName = "expstatus";
+            dgvExpenseList.Columns[0].DataPropertyName = "ExpenseName";
+            dgvExpenseList.Columns[1].DataPropertyName = "ExpenseCategory";
+            dgvExpenseList.Columns[2].DataPropertyName = "ExpenseAmount";
+            dgvExpenseList.Columns[3].DataPropertyName = "ExpenseDateCreated";
+            dgvExpenseList.Columns[4].DataPropertyName = "ExpenseStatus";
 
             dgvExpenseList.Columns[2].DefaultCellStyle.Format = "₱#,##0.00";
             dgvExpenseList.Columns[3].DefaultCellStyle.Format = "MM/dd/yyyy";
 
-           
             dgvExpenseList.AllowUserToAddRows = false;
             dgvExpenseList.ReadOnly = true;
             dgvExpenseList.RowHeadersVisible = false;
             dgvExpenseList.AutoGenerateColumns = false;
             dgvExpenseList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
-            txtSearchExpense.TextChanged += (s, e) => RefreshGrid();
-            cbFilterCategory.SelectedIndexChanged += (s, e) => RefreshGrid();
-
             cbFilterCategory.Items.Clear();
             cbFilterCategory.Items.Add("All");
             cbFilterCategory.Items.AddRange(cbCategory.Items.Cast<string>().ToArray());
             cbFilterCategory.SelectedIndex = 0;
 
+            txtSearchExpense.TextChanged += (s, e) => RefreshGrid();
+            cbFilterCategory.SelectedIndexChanged += (s, e) => RefreshGrid();
+        }
+
+        private string GetSelectedStatus()
+        {
+            return rbPlanned.Checked ? "Planned" : rbCompleted.Checked ? "Completed" : string.Empty;
         }
 
         private void btnAddExpense_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtExpenseName.Text)|| txtExpenseName.Text.Trim() == "")
+            if (string.IsNullOrWhiteSpace(txtExpenseName.Text) || txtExpenseName.Text.Trim() == "")
             {
                 MessageBox.Show("Please enter an expense name.");
                 return;
@@ -152,14 +164,9 @@ namespace BudgetBuddy
                 MessageBox.Show("Please select a category.");
                 return;
             }
-            if (!decimal.TryParse(txtExpensesAmount.Text, out decimal amount)|| amount <= 0)
+            if (!decimal.TryParse(txtExpensesAmount.Text, out decimal amount) || amount <= 0)
             {
                 MessageBox.Show("Please enter a valid amount.");
-                return;
-            }
-            if (dtpExpensesDate.Value == null)
-            {
-                MessageBox.Show("Please select a valid date, nothing is free.");
                 return;
             }
             if (rbPlanned.Checked == false && rbCompleted.Checked == false)
@@ -167,151 +174,248 @@ namespace BudgetBuddy
                 MessageBox.Show("Please select a status.");
                 return;
             }
-            if (editingexpenses == null)
-            {
-                expense newExpense = new expense
-                {
-                    expName = txtExpenseName.Text,
-                    expcategory = cbCategory.SelectedItem.ToString(),
-                    expAmount = amount,
-                    expDate = dtpExpensesDate.Value.Date,
-                    expstatus = rbPlanned.Checked ? "Planned" : "Completed"
-                };
-                expenses.Add(newExpense);
-            }
+
+            if (editingExpenseId.HasValue)
+                UpdateExpense(editingExpenseId.Value, amount);
             else
+                SaveExpense(amount);
+        }
+
+        private void SaveExpense(decimal amount)
+        {
+            try
             {
-                editingexpenses.expName = txtExpenseName.Text.Trim();
-                editingexpenses.expcategory = cbCategory.SelectedItem.ToString();
-                editingexpenses.expAmount = amount;
-                editingexpenses.expDate = dtpExpensesDate.Value;
-                editingexpenses.expstatus = rbPlanned.Checked ? "Planned" : "Completed";
-                editingexpenses = null;
+                string query = @"INSERT INTO ExpenseTable
+                                    (ExpenseID, ExpenseName, ExpenseCategory, ExpenseDateCreated,
+                                     UserID, ExpenseAmount, ExpenseStatus)
+                                 VALUES
+                                    ((SELECT ISNULL(MAX(ExpenseID), 0) + 1 FROM ExpenseTable WITH (UPDLOCK, HOLDLOCK)),
+                                     @ExpenseName, @ExpenseCategory, @ExpenseDate,
+                                     @UserID, @ExpenseAmount, @ExpenseStatus)";
+
+                using (SqlConnection conn = conecction.GetSqlConnection())
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.Add("@ExpenseName", SqlDbType.VarChar).Value = txtExpenseName.Text.Trim();
+                    cmd.Parameters.Add("@ExpenseCategory", SqlDbType.VarChar).Value = cbCategory.SelectedItem.ToString();
+                    cmd.Parameters.Add("@ExpenseDate", SqlDbType.Date).Value = dtpExpensesDate.Value.Date;
+                    cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = 1;
+                    cmd.Parameters.Add("@ExpenseAmount", SqlDbType.Decimal).Value = amount;
+                    cmd.Parameters.Add("@ExpenseStatus", SqlDbType.VarChar).Value = GetSelectedStatus();
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                ClearForm();
+                RefreshGrid();
             }
-            RefreshGrid();
-            btnAddExpense.Text = "+   ADD EXPENSE";
-            ClearForm();
-            
-            
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error saving expense: " + ex.Message);
+            }
+        }
+        private void UpdateExpense(int expenseId, decimal amount)
+        {
+            try
+            {
+                string query = @"UPDATE ExpenseTable
+                                 SET ExpenseName = @ExpenseName,
+                                     ExpenseCategory = @ExpenseCategory,
+                                     ExpenseDateCreated = @ExpenseDate,
+                                     ExpenseAmount = @ExpenseAmount,
+                                     ExpenseStatus = @ExpenseStatus
+                                 WHERE ExpenseID = @ExpenseID";
+
+                using (SqlConnection conn = conecction.GetSqlConnection())
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.Add("@ExpenseName", SqlDbType.VarChar).Value = txtExpenseName.Text.Trim();
+                    cmd.Parameters.Add("@ExpenseCategory", SqlDbType.VarChar).Value = cbCategory.SelectedItem.ToString();
+                    cmd.Parameters.Add("@ExpenseDate", SqlDbType.Date).Value = dtpExpensesDate.Value.Date;
+                    cmd.Parameters.Add("@ExpenseAmount", SqlDbType.Decimal).Value = amount;
+                    cmd.Parameters.Add("@ExpenseStatus", SqlDbType.VarChar).Value = GetSelectedStatus();
+                    cmd.Parameters.Add("@ExpenseID", SqlDbType.Int).Value = expenseId;
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                ClearForm();
+                RefreshGrid();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating expense: " + ex.Message);
+            }
+        }
+
+        private void DeleteExpense(int expenseId)
+        {
+            try
+            {
+                using (SqlConnection conn = conecction.GetSqlConnection())
+                using (SqlCommand cmd = new SqlCommand(
+                    "DELETE FROM ExpenseTable WHERE ExpenseID = @ExpenseID", conn))
+                {
+                    cmd.Parameters.Add("@ExpenseID", SqlDbType.Int).Value = expenseId;
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                // If the deleted row was being edited, reset the form
+                if (editingExpenseId == expenseId)
+                    ClearForm();
+
+                RefreshGrid();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error deleting expense: " + ex.Message);
+            }
+        }
+
+        private static string FormatPeso(decimal value)
+        {
+            string sign = value < 0 ? "-" : "";
+            decimal abs = Math.Abs(value);
+
+            if (abs >= 1000000)
+                return sign + "₱" + (abs / 1000000).ToString("N2") + "M";
+            if (abs >= 1000)
+                return sign + "₱" + (abs / 1000).ToString("N2") + "K";
+            return sign + "₱" + abs.ToString("N2");
         }
 
         private void sumtotal()
         {
+            string query = @"SELECT
+                    ISNULL(SUM(ExpenseAmount), 0) AS TotalExpenses,
+                    ISNULL(SUM(CASE WHEN CAST(ExpenseStatus AS VARCHAR(20)) = 'Completed' THEN ExpenseAmount ELSE 0 END), 0) AS CompletedExpenses,
+                    ISNULL(SUM(CASE WHEN CAST(ExpenseStatus AS VARCHAR(20)) = 'Planned' THEN ExpenseAmount ELSE 0 END), 0) AS PlannedExpenses
+                 FROM ExpenseTable";
 
-            decimal totalExpenses = expenses.Sum(x => x.expAmount);
-            if (totalExpenses >= 1000000)
+            using (SqlConnection conn = conecction.GetSqlConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                decimal millions = totalExpenses / 1000000;
-                lblTotalExpenses_Amount.Text = "₱" + millions.ToString("N2") + "M";
-            }
-            else if (totalExpenses >= 1000)
-            {
-                decimal thousands = totalExpenses / 1000;
-                lblTotalExpenses_Amount.Text = "₱" + thousands.ToString("N2") + "K";
-            }
-            else
-            {
-                lblTotalExpenses_Amount.Text = "₱" + totalExpenses.ToString("N2");
-            }
+                conn.Open();
 
-            decimal completedExpenses = expenses.Where(x => x.expstatus == "Completed").Sum(x => x.expAmount);
-            if (completedExpenses >= 1000000)
-            {
-                decimal millions = completedExpenses / 1000000;
-                lblCompletedExpenses_Amount.Text = "₱" + millions.ToString("N2") + "M";
-            }
-            else if (completedExpenses >= 1000)
-            {
-                decimal thousands = completedExpenses / 1000;
-                lblCompletedExpenses_Amount.Text = "₱" + thousands.ToString("N2") + "K";
-            }
-            else
-            {
-                lblCompletedExpenses_Amount.Text = "₱" + completedExpenses.ToString("N2");
-            }
-
-            decimal plannedExpenses = expenses.Where(x => x.expstatus == "Planned").Sum(x => x.expAmount);
-            if (plannedExpenses >= 1000000)
-            {
-                decimal millions = plannedExpenses / 1000000;
-                lblPlannedExpenses_Amount.Text = "₱" + millions.ToString("N2") + "M";
-            }
-            else if (plannedExpenses >= 1000)
-            {
-                decimal thousands = plannedExpenses / 1000;
-                lblPlannedExpenses_Amount.Text = "₱" + thousands.ToString("N2") + "K";
-            }
-            else
-            {
-                lblPlannedExpenses_Amount.Text = "₱" + plannedExpenses.ToString("N2");
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        lblTotalExpenses_Amount.Text = FormatPeso(Convert.ToDecimal(reader["TotalExpenses"]));
+                        lblCompletedExpenses_Amount.Text = FormatPeso(Convert.ToDecimal(reader["CompletedExpenses"]));
+                        lblPlannedExpenses_Amount.Text = FormatPeso(Convert.ToDecimal(reader["PlannedExpenses"]));
+                    }
+                }
             }
         }
-
 
         private void RefreshGrid()
         {
-            IEnumerable<expense> query = expenses;
-            string searchText = txtSearchExpense.Text.Trim();
-            if (searchText != "")
+            try
             {
-                query = query.Where(x => x.expName.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0);
+                string category = cbFilterCategory.SelectedItem == null
+                    ? "All"
+                    : cbFilterCategory.SelectedItem.ToString();
+
+                // ExpenseID is selected so Edit/Delete know which row was clicked
+                // (it isn't shown because AutoGenerateColumns is false).
+                string query = @"SELECT ExpenseID, ExpenseName, ExpenseCategory, ExpenseAmount,
+                                        ExpenseDateCreated, ExpenseStatus
+                                 FROM ExpenseTable
+                                 WHERE CAST(ExpenseName AS VARCHAR(MAX)) LIKE @search
+                                   AND (@category = 'All' OR CAST(ExpenseCategory AS VARCHAR(MAX)) = @category)
+                                 ORDER BY ExpenseDateCreated DESC, ExpenseID DESC";
+
+                using (SqlConnection conn = conecction.GetSqlConnection())
+                using (SqlDataAdapter da = new SqlDataAdapter(query, conn))
+                {
+                    da.SelectCommand.Parameters.Add("@search", SqlDbType.VarChar).Value =
+                        "%" + txtSearchExpense.Text.Trim() + "%";
+                    da.SelectCommand.Parameters.Add("@category", SqlDbType.VarChar).Value = category;
+
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+
+                    dgvExpenseList.AutoGenerateColumns = false;
+                    dgvExpenseList.DataSource = dt;
+                }
+
+                sumtotal();
             }
-            if (cbFilterCategory.SelectedItem != null && cbFilterCategory.SelectedItem.ToString() != "All")
+            catch (Exception ex)
             {
-                query = query.Where(x => x.expcategory == cbFilterCategory.SelectedItem.ToString());
+                MessageBox.Show("Error loading expenses: " + ex.Message);
             }
-
-            dgvExpenseList.DataSource = null;
-            dgvExpenseList.DataSource = query.OrderByDescending(x => x.expDate).ToList();
-
-            sumtotal();
-
         }
+
         private void ClearForm()
         {
+            editingExpenseId = null;
             txtExpenseName.Clear();
             cbCategory.SelectedIndex = -1;
             txtExpensesAmount.Clear();
             dtpExpensesDate.Value = DateTime.Now;
             rbPlanned.Checked = false;
             rbCompleted.Checked = false;
-
+            btnAddExpense.Text =  "Add Expense";
         }
 
         private void dgvExpenseList_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
-            expense selected = (expense)dgvExpenseList.Rows[e.RowIndex].DataBoundItem;
-            string colName = dgvExpenseList.Columns[e.ColumnIndex].Name;
 
-            if (colName == "Delete")
+            DataRowView row = dgvExpenseList.Rows[e.RowIndex].DataBoundItem as DataRowView;
+            if (row == null) return;
+
+            DataGridViewColumn col = dgvExpenseList.Columns[e.ColumnIndex];
+            bool isDelete = col.Name == "Delete" || col.HeaderText == "Delete";
+            bool isEdit = col.Name == "Edit" || col.HeaderText == "Edit";
+
+            int expenseId = Convert.ToInt32(row["ExpenseID"]);
+
+            if (isDelete)
             {
-                var result = MessageBox.Show("Are you sure you want to delete this income entry?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                var result = MessageBox.Show("Are you sure you want to delete this expense entry?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result == DialogResult.Yes)
-                {
-                    expenses.Remove(selected);
-                    RefreshGrid();
-                }
+                    DeleteExpense(expenseId);
             }
-            else if (colName == "Edit" )
+            else if (isEdit)
             {
-                var eEdit = MessageBox.Show("Are you sure you want to edit this expense entry?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                editingexpenses = selected;
-                txtExpenseName.Text = selected.expName;
-                cbCategory.SelectedItem = selected.expcategory;
-                txtExpensesAmount.Text = selected.expAmount.ToString();
-                dtpExpensesDate.Value = selected.expDate;
-                rbPlanned.Checked = selected.expstatus == "Planned";
-                rbCompleted.Checked = selected.expstatus == "Completed";
+                var result = MessageBox.Show("Are you sure you want to edit this expense entry?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (result != DialogResult.Yes) return;
+
+                editingExpenseId = expenseId;
+
+                txtExpenseName.Text = Convert.ToString(row["ExpenseName"]).Trim();
+                cbCategory.SelectedItem = Convert.ToString(row["ExpenseCategory"]).Trim();
+                txtExpensesAmount.Text = Convert.ToDecimal(row["ExpenseAmount"]).ToString("0.##");
+                dtpExpensesDate.Value = Convert.ToDateTime(row["ExpenseDateCreated"]);
+
+                string status = Convert.ToString(row["ExpenseStatus"]).Trim();
+                rbPlanned.Checked = status == "Planned";
+                rbCompleted.Checked = status == "Completed";
+
                 btnAddExpense.Text = "Update Expense";
             }
-
-            RefreshGrid();
         }
 
         private void btnCalculator_Click(object sender, EventArgs e)
         {
             pnlCalcu.Visible = !pnlCalcu.Visible;
+        }
+
+        private void ucExpenses_Load(object sender, EventArgs e)
+        {
+            if (DesignMode) return;
+
+            dgvExpenseList.AllowUserToAddRows = false;
+            dgvExpenseList.ReadOnly = true;
+            dgvExpenseList.RowHeadersVisible = false;
+            btnAddExpense.Text = "Add Expense";
+           
         }
         //reminder for other me to use this  to display on dashboard charts and graphs
         //public List<expense> GetExpenses() {return expenses;}
