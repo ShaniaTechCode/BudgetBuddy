@@ -23,8 +23,8 @@ namespace BudgetBuddy
             InitializeComponent();
             pnlCalcu.Visible = false;
             Calculator();
-            this.Load += (s, e) => { LoadBudgetSummary(); LoadExpensesChart(); LoadCalendar(); };
-            this.VisibleChanged += (s, e) => { if (Visible) { LoadBudgetSummary(); LoadExpensesChart(); LoadCalendar(); } };
+            this.Load += (s, e) => { LoadBudgetSummary(); LoadIncomeSummary(); LoadExpensesChart(); LoadCalendar(); };
+            this.VisibleChanged += (s, e) => { if (Visible) { LoadBudgetSummary(); LoadIncomeSummary(); LoadExpensesChart(); LoadCalendar(); } };
         }
 
         //responsible for the equal button click event/ the calculation of the numbers
@@ -152,6 +152,29 @@ namespace BudgetBuddy
                 MessageBox.Show("Error loading budget summary: " + ex.Message);
             }
         }
+
+        private void LoadIncomeSummary()
+        {
+            if (DesignMode) return;
+
+            try
+            {
+                string query = "SELECT ISNULL(SUM(IncomeAmount), 0) FROM IncomeTable";
+
+                using (SqlConnection conn = conecction.GetSqlConnection())
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    conn.Open();
+                    decimal totalIncome = Convert.ToDecimal(cmd.ExecuteScalar());
+
+                    lblTotalIncomeAmount.Text = FormatPeso(totalIncome);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading income summary: " + ex.Message);
+            }
+        }
         //for chart display of expenses. remind me if shi went down
 
         private void LoadExpensesChart()
@@ -163,12 +186,12 @@ namespace BudgetBuddy
                 // Category -> color. Any category not in this list is counted under "Others".
                 var colors = new Dictionary<string, Color>
         {
-            { "Food",           Color.FromArgb(249, 115, 22) },   // orange
-            { "Transportation", Color.FromArgb(59, 130, 246) },   // blue
-            { "Bills",          Color.FromArgb(239, 68, 68) },    // red
-            { "Health",         Color.FromArgb(34, 197, 94) },    // green
-            { "Shopping",       Color.FromArgb(168, 85, 247) },   // purple
-            { "Others",         Color.FromArgb(156, 163, 175) }   // gray
+            { "Food",           Color.FromArgb(249, 115, 22) },// orange
+            { "Transportation", Color.FromArgb(59, 130, 246) },// blue
+            { "Bills",          Color.FromArgb(239, 68, 68) },// red
+            { "Health",         Color.FromArgb(34, 197, 94) },// green
+            { "Shopping",       Color.FromArgb(168, 85, 247) },// purple
+            { "Others",         Color.FromArgb(156, 163, 175) }// gray
         };
 
                 var totals = colors.Keys.ToDictionary(k => k, k => 0m);
@@ -240,9 +263,23 @@ namespace BudgetBuddy
         private bool calendarWired = false;
         private readonly ToolTip upcomingTip = new ToolTip();
 
-        private const int UpcomingHeaderHeight = 64;
-        // This function recursively searches for the first control of type T within the given parent control and its children. It returns the first matching control found, or null if no match is found.
+        private const int UpcomingHeaderHeight = 48;
 
+        private const string EntriesSql = @"
+            SELECT CAST(ExpenseName AS VARCHAR(100)) AS Name,
+                ExpenseAmount AS Amount,
+                ExpenseDateCreated AS EntryDate,
+                CAST(ExpenseStatus AS VARCHAR(50)) AS Status,
+                'Expense' AS Kind
+            FROM ExpenseTable
+            UNION ALL
+            SELECT CAST(BudgetName AS VARCHAR(100)),
+                ISNULL(BudgetAmount, 0),
+                BudgetDateCreated,
+                CAST(BudgetType AS VARCHAR(50)),
+                'Budget'
+            FROM BudgetTable";
+        // This function recursively searches for the first control of type T within the given parent control and its children. It returns the first matching control found, or null if no match is found.
         private static T FindFirst<T>(Control parent) where T : Control
         {
             foreach (Control c in parent.Controls)
@@ -272,11 +309,36 @@ namespace BudgetBuddy
             upcomingNameFont = new Font(this.Font.FontFamily, 9.5F, FontStyle.Bold);
             upcomingDateFont = new Font(this.Font.FontFamily, 9F);
 
+            //space filler
+            if (pnlUpcoming.Parent != null)
+            {
+                int available = pnlUpcoming.Parent.ClientSize.Height - pnlUpcoming.Top - 12;
+                if (available > pnlUpcoming.Height)
+                    pnlUpcoming.Height = available;
+
+                pnlUpcoming.Anchor = AnchorStyles.Top | AnchorStyles.Left |
+                                     AnchorStyles.Right | AnchorStyles.Bottom;
+            }
+            //measures the header
+            int headerBottom = 0;
+            foreach (Control c in pnlUpcoming.Controls)
+            {
+                string t = c.Text.Trim();
+                if (c is PictureBox ||
+                    t.Equals("Upcoming", StringComparison.OrdinalIgnoreCase) ||
+                    t.Equals("View All", StringComparison.OrdinalIgnoreCase))
+                {
+                    headerBottom = Math.Max(headerBottom, c.Bottom);
+                }
+            }
+            if (headerBottom == 0) headerBottom = UpcomingHeaderHeight;// fallback
+            //this enable for scrolling.
+            const int listTop = 44;
             flowUpcoming = new FlowLayoutPanel
             {
-                Location = new Point(4, UpcomingHeaderHeight),
-                Size = new Size(pnlUpcoming.ClientSize.Width - 9,
-                                pnlUpcoming.ClientSize.Height - UpcomingHeaderHeight - 6),
+                Location = new Point(4, listTop),
+                Size = new Size(pnlUpcoming.ClientSize.Width - 8,
+                                pnlUpcoming.ClientSize.Height - listTop - 4),
                 Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
                 FlowDirection = FlowDirection.TopDown,
                 WrapContents = false,
@@ -284,8 +346,8 @@ namespace BudgetBuddy
                 BackColor = Color.Transparent
             };
             pnlUpcoming.Controls.Add(flowUpcoming);
+            //this makes sure that scroll isnt buried behind the ui element
             flowUpcoming.BringToFront();
-
             calendar = FindFirst<MonthCalendar>(this);
             if (calendar != null)
                 calendar.DateSelected += (s, e) => ShowExpensesForRange(e.Start.Date, e.End.Date);
@@ -319,11 +381,11 @@ namespace BudgetBuddy
         {
             if (calendar == null) return;
 
-            DataTable dt = QueryExpenses("SELECT DISTINCT ExpenseDateCreated FROM ExpenseTable");
+            DataTable dt = QueryExpenses("SELECT DISTINCT EntryDate FROM (" + EntriesSql + ") AS Entries");
 
             List<DateTime> dates = new List<DateTime>();
             foreach (DataRow r in dt.Rows)
-                dates.Add(Convert.ToDateTime(r["ExpenseDateCreated"]).Date);
+                dates.Add(Convert.ToDateTime(r["EntryDate"]).Date);
 
             calendar.BoldedDates = dates.ToArray();
             calendar.UpdateBoldedDates();
@@ -356,15 +418,29 @@ namespace BudgetBuddy
         private Control BuildExpenseRow(DataRow r)
         {
             string name = Convert.ToString(r["Name"]).Trim();
-            DateTime date = Convert.ToDateTime(r["ExpenseDateCreated"]);
-            decimal amount = Convert.ToDecimal(r["ExpenseAmount"]);
-            bool completed = Convert.ToString(r["Status"]).Trim()
-                                    .Equals("Completed", StringComparison.OrdinalIgnoreCase);
+            DateTime date = Convert.ToDateTime(r["EntryDate"]);
+            decimal amount = Convert.ToDecimal(r["Amount"]);
+            string kind = Convert.ToString(r["Kind"]);
+            string status = Convert.ToString(r["Status"]).Trim();
 
-            string statusText = completed ? "Completed" : "Upcoming";
-            Color dotColor = completed ? Color.FromArgb(34, 197, 94)     // green = completed
-                                       : Color.FromArgb(59, 130, 246);   // blue  = upcoming
+            string statusText;
+            Color dotColor;
 
+            if (kind == "Budget")
+            {
+                statusText = "Budget: " + status;
+                dotColor = Color.FromArgb(234, 179, 8);
+            }
+            else if (status.Equals("Completed", StringComparison.OrdinalIgnoreCase))
+            {
+                statusText = "Completed";
+                dotColor = Color.FromArgb(34, 197, 94);
+            }
+            else
+            {
+                statusText = "Upcoming";
+                dotColor = Color.FromArgb(59, 130, 246);
+            }
             int width = flowUpcoming.ClientSize.Width - SystemInformation.VerticalScrollBarWidth;
 
             Panel row = new Panel { Width = width, Height = 42, Margin = new Padding(0, 0, 0, 4) };
@@ -427,38 +503,31 @@ namespace BudgetBuddy
             try
             {
                 DataTable dt = QueryExpenses(@"
-            SELECT CAST(ExpenseName AS VARCHAR(100)) AS Name,
-                   ExpenseAmount, ExpenseDateCreated,
-                   CAST(ExpenseStatus AS VARCHAR(20)) AS Status
-            FROM ExpenseTable
-            WHERE ExpenseDateCreated >= @from AND ExpenseDateCreated <= @to
-            ORDER BY ExpenseDateCreated, ExpenseID", from, to);
+            SELECT * FROM (" + EntriesSql + @") AS Entries
+            WHERE EntryDate >= @from AND EntryDate <= @to
+            ORDER BY EntryDate, Kind", from, to);
 
                 string label = from == to
                     ? from.ToString("MMMM d, yyyy")
                     : from.ToString("MMM d") + " - " + to.ToString("MMM d, yyyy");
 
-                FillUpcoming(dt, "Expenses on " + label, "No expenses on " + label + ".");
+                FillUpcoming(dt, "Entries on " + label, "Nothing on " + label + ".");
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error loading expenses: " + ex.Message);
+                MessageBox.Show("Error loading entries: " + ex.Message);
             }
         }
-        // This function displays expenses within a specified date range in the flowUpcoming panel. It queries the ExpenseTable for expenses between the provided 'from' and 'to' dates, and then calls FillUpcoming to populate the panel with the results.
+        // This function displays data inserted by the user within a specified date range in the flowUpcoming panel. It queries the ExpenseTable for expenses between the provided 'from' and 'to' dates, and then calls FillUpcoming to populate the panel with the results.
         private void ShowDefaultUpcoming()
         {
             DataTable dt = QueryExpenses(@"
-        SELECT TOP 10
-               CAST(ExpenseName AS VARCHAR(100)) AS Name,
-               ExpenseAmount, ExpenseDateCreated,
-               CAST(ExpenseStatus AS VARCHAR(20)) AS Status
-        FROM ExpenseTable
-        ORDER BY CASE WHEN CAST(ExpenseStatus AS VARCHAR(20)) = 'Planned' THEN 0 ELSE 1 END,
-                 CASE WHEN CAST(ExpenseStatus AS VARCHAR(20)) = 'Planned' THEN ExpenseDateCreated END ASC,
-                 ExpenseDateCreated DESC");
+        SELECT TOP 30 * FROM (" + EntriesSql + @") AS Entries
+        ORDER BY CASE WHEN Kind = 'Expense' AND Status = 'Planned' THEN 0 ELSE 1 END,
+                 CASE WHEN Kind = 'Expense' AND Status = 'Planned' THEN EntryDate END ASC,
+                 EntryDate DESC");
 
-            FillUpcoming(dt, null, "No expenses yet. Add one on the Expenses screen.");
+            FillUpcoming(dt, null, "Nothing yet. Add a budget or an expense.");
         }
         // This function displays upcoming expenses for the next 7 days. It queries the ExpenseTable for expenses within this date range and calls ShowExpensesForRange to display them in the flowUpcoming panel.
         private void LoadCalendar()
@@ -475,6 +544,12 @@ namespace BudgetBuddy
             {
                 MessageBox.Show("Error loading calendar: " + ex.Message);
             }
+        }
+
+        //help-
+        private void btnViewAll_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Functionality not implemented.", "Notice", MessageBoxButtons.OK,MessageBoxIcon.Warning);
         }
     }
 }

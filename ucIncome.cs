@@ -8,20 +8,27 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
+using Microsoft.Data.SqlClient;
 namespace BudgetBuddy
 {
     public partial class ucIncome : UserControl
     {
         private CalculatorEngine calc = new CalculatorEngine();
+        private Conecction conecction = new Conecction();
+        private int? editingIncomeId = null;
+        private string defaultAddText = "";
         public ucIncome()
         {
             InitializeComponent();
             pnlCalcu.Visible = false;
             Calculator();
             datagridincome();
-
-
+            defaultAddText = btnAddIncome.Text;
+            this.Load += (s, e) =>
+            {
+                if (DesignMode) return;
+                refreshIncomeList();
+            };
         }
         private void btnEqual_Click_1(object sender, EventArgs e)
         {
@@ -51,8 +58,6 @@ namespace BudgetBuddy
             btnMultiply.Click += (s, e) => OpBtn_click('*');
             btnDivide.Click += (s, e) => OpBtn_click('/');
         }
-        //responsible for checking the numbers entered into the calculator and parsing/formatting them to display correctly
-
 
         //responsible for the clear button click event
         private void btnClear_Click_1(object sender, EventArgs e)
@@ -119,11 +124,11 @@ namespace BudgetBuddy
 
         private void datagridincome()
         {
-            dgvIncomeList.Columns[0].DataPropertyName = "IncSource";
-            dgvIncomeList.Columns[1].DataPropertyName = "Amount";
-            dgvIncomeList.Columns[2].DataPropertyName = "IncPeriod";
-            dgvIncomeList.Columns[3].DataPropertyName = "IncDate";
-            dgvIncomeList.Columns[4].DataPropertyName = "IncStatus";
+            dgvIncomeList.Columns[0].DataPropertyName = "IncomeName";
+            dgvIncomeList.Columns[1].DataPropertyName = "IncomeAmount";
+            dgvIncomeList.Columns[2].DataPropertyName = "IncomePeriod";
+            dgvIncomeList.Columns[3].DataPropertyName = "IncomeDateCreated";
+            dgvIncomeList.Columns[4].DataPropertyName = "IncomeStatus";
 
             dgvIncomeList.Columns[1].DefaultCellStyle.Format = "₱#,##0.00";
             dgvIncomeList.Columns[3].DefaultCellStyle.Format = "MM/dd/yyyy";
@@ -156,7 +161,7 @@ namespace BudgetBuddy
                 MessageBox.Show("please select a period");
                 return;
             }
-            if(dtpIncomeDate.Value == null)
+            if (dtpIncomeDate.Value == null)
             {
                 MessageBox.Show("please select a valid date");
                 return;
@@ -166,134 +171,230 @@ namespace BudgetBuddy
                 MessageBox.Show("please select a status");
                 return;
             }
-            if (IncInsert == null)
-            {
-                Income newIncome = new Income
-                {
-                    IncSource = txtSourceOfIncome.Text,
-                    Amount = amount,
-                    IncPeriod = cbIncomePeriod.SelectedItem.ToString(),
-                    IncDate = dtpIncomeDate.Value.Date,
-                    IncStatus = rbExpected.Checked ? "Expected" : "Received"
-                };
-                incomeList.Add(newIncome);// extend this code to be added in database same in the expense
-            }
+
+            if (editingIncomeId.HasValue)
+                UpdateIncome(editingIncomeId.Value, amount);
             else
-            {
-                IncInsert.IncSource = txtSourceOfIncome.Text;
-                IncInsert.Amount = amount;
-                IncInsert.IncPeriod = cbIncomePeriod.SelectedItem.ToString();
-                IncInsert.IncDate = dtpIncomeDate.Value;
-                IncInsert.IncStatus = rbExpected.Checked ? "Expected" : "Received";
-                IncInsert = null;
-            }
-            refreshIncomeList();
-            btnAddIncome.Text = "+   ADD INCOME";
-            clearIncomeFields();
-
-
-
+                SaveIncome(amount);
         }
+
+        private string GetSelectedStatus()
+        {
+            return rbExpected.Checked ? "Expected" : rbReceived.Checked ? "Received" : string.Empty;
+        }
+
+        private void SaveIncome(decimal amount)
+        {
+            try
+            {
+                string query = @"INSERT INTO IncomeTable
+                                    (IncomeID, IncomeName, IncomePeriod, IncomeDateCreated,
+                                     UserID, IncomeAmount, IncomeStatus)
+                                 VALUES
+                                    ((SELECT ISNULL(MAX(IncomeID), 0) + 1 FROM IncomeTable WITH (UPDLOCK, HOLDLOCK)),
+                                     @IncomeName, @IncomePeriod, @IncomeDate,
+                                     @UserID, @IncomeAmount, @IncomeStatus)";
+
+                using (SqlConnection conn = conecction.GetSqlConnection())
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.Add("@IncomeName", SqlDbType.VarChar).Value = txtSourceOfIncome.Text.Trim();
+                    cmd.Parameters.Add("@IncomePeriod", SqlDbType.VarChar).Value = cbIncomePeriod.SelectedItem.ToString();
+                    cmd.Parameters.Add("@IncomeDate", SqlDbType.Date).Value = dtpIncomeDate.Value.Date;
+                    cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = 1;
+                    cmd.Parameters.Add("@IncomeAmount", SqlDbType.Decimal).Value = amount;
+                    cmd.Parameters.Add("@IncomeStatus", SqlDbType.VarChar).Value = GetSelectedStatus();
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                clearIncomeFields();
+                refreshIncomeList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error saving income: " + ex.Message);
+            }
+        }
+
+        private void UpdateIncome(int incomeId, decimal amount)
+        {
+            try
+            {
+                string query = @"UPDATE IncomeTable
+                                 SET IncomeName = @IncomeName,
+                                     IncomePeriod = @IncomePeriod,
+                                     IncomeDateCreated = @IncomeDate,
+                                     IncomeAmount = @IncomeAmount,
+                                     IncomeStatus = @IncomeStatus
+                                 WHERE IncomeID = @IncomeID";
+
+                using (SqlConnection conn = conecction.GetSqlConnection())
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.Add("@IncomeName", SqlDbType.VarChar).Value = txtSourceOfIncome.Text.Trim();
+                    cmd.Parameters.Add("@IncomePeriod", SqlDbType.VarChar).Value = cbIncomePeriod.SelectedItem.ToString();
+                    cmd.Parameters.Add("@IncomeDate", SqlDbType.Date).Value = dtpIncomeDate.Value.Date;
+                    cmd.Parameters.Add("@IncomeAmount", SqlDbType.Decimal).Value = amount;
+                    cmd.Parameters.Add("@IncomeStatus", SqlDbType.VarChar).Value = GetSelectedStatus();
+                    cmd.Parameters.Add("@IncomeID", SqlDbType.Int).Value = incomeId;
+
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                clearIncomeFields();
+                refreshIncomeList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error updating income: " + ex.Message);
+            }
+        }
+        private void DeleteIncome(int incomeId)
+        {
+            try
+            {
+                using (SqlConnection conn = conecction.GetSqlConnection())
+                using (SqlCommand cmd = new SqlCommand(
+                    "DELETE FROM IncomeTable WHERE IncomeID = @IncomeID", conn))
+                {
+                    cmd.Parameters.Add("@IncomeID", SqlDbType.Int).Value = incomeId;
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+
+                // If the deleted row was being edited, reset the form
+                if (editingIncomeId == incomeId)
+                    clearIncomeFields();
+
+                refreshIncomeList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error deleting income: " + ex.Message);
+            }
+        }
+
+        private static string FormatPeso(decimal value)
+        {
+            string sign = value < 0 ? "-" : "";
+            decimal abs = Math.Abs(value);
+
+            if (abs >= 1000000)
+                return sign + "₱" + (abs / 1000000).ToString("N2") + "M";
+            if (abs >= 1000)
+                return sign + "₱" + (abs / 1000).ToString("N2") + "K";
+            return sign + "₱" + abs.ToString("N2");
+        }
+
         private void inctotal()
         {
-           decimal totalIncome = incomeList.Sum(income => income.Amount);
-           if (totalIncome >= 1000000)
-           {
-                decimal millionIncome = totalIncome / 1000000;
-                lblTotalIncome_Amount.Text = "P" + millionIncome.ToString("N2") + "M";
-           }
-           else if (totalIncome >= 1000)
-           {
-                decimal thousandIncome = totalIncome / 1000;
-                lblTotalIncome_Amount.Text = "P" + thousandIncome.ToString("N2") + "K";
-           }
-           else
-           {
-                lblTotalIncome_Amount.Text = "P" + totalIncome.ToString("N2");
-           }
+            string query = @"SELECT
+                    ISNULL(SUM(IncomeAmount), 0) AS TotalIncome,
+                    ISNULL(SUM(CASE WHEN CAST(IncomeStatus AS VARCHAR(20)) = 'Received' THEN IncomeAmount ELSE 0 END), 0) AS ReceivedIncome,
+                    ISNULL(SUM(CASE WHEN CAST(IncomeStatus AS VARCHAR(20)) = 'Expected' THEN IncomeAmount ELSE 0 END), 0) AS ExpectedIncome
+                 FROM IncomeTable";
 
-           decimal recievedIncome = incomeList.Where(recieved => recieved.IncStatus == "Received").Sum(recieved => recieved.Amount);
-           if (recievedIncome >= 1000000)
+            using (SqlConnection conn = conecction.GetSqlConnection())
+            using (SqlCommand cmd = new SqlCommand(query, conn))
             {
-                decimal millionIncome = recievedIncome / 1000000;
-                lblReceivedIncome_Amount.Text = "P" + millionIncome.ToString("N2") + "M";
-            }
-            else if (recievedIncome >= 1000)
-            {
-                decimal thousandIncome = recievedIncome / 1000;
-                lblReceivedIncome_Amount.Text = "P" + thousandIncome.ToString("N2") + "K";
-            }
-            else
-            {
-                lblReceivedIncome_Amount.Text = "P" + recievedIncome.ToString("N2");
-            }
+                conn.Open();
 
-            decimal expectedIncome = incomeList.Where(expected => expected.IncStatus == "Expected").Sum(expected => expected.Amount);
-            if (expectedIncome >= 1000000)
-            {
-                decimal millionIncome = expectedIncome / 1000000;
-                lblExpectedIncome_Amount.Text = "P" + millionIncome.ToString("N2") + "M";
-            }
-            else if (expectedIncome >= 1000)
-            {
-                decimal thousandIncome = expectedIncome / 1000;
-                lblExpectedIncome_Amount.Text = "P" + thousandIncome.ToString("N2") + "K";
-            }
-            else
-            {
-                lblExpectedIncome_Amount.Text = "P" + expectedIncome.ToString("N2");
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        lblTotalIncome_Amount.Text = FormatPeso(Convert.ToDecimal(reader["TotalIncome"]));
+                        lblReceivedIncome_Amount.Text = FormatPeso(Convert.ToDecimal(reader["ReceivedIncome"]));
+                        lblExpectedIncome_Amount.Text = FormatPeso(Convert.ToDecimal(reader["ExpectedIncome"]));
+                    }
+                }
             }
         }
 
         private void refreshIncomeList()
         {
-            IEnumerable<Income> query = incomeList;
-            string searchText = txtSearchIncome.Text.Trim();
-            if (searchText != "")
+            try
             {
-                query = query.Where(income => income.IncSource.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0);
-            }
-            dgvIncomeList.DataSource = null;
-            dgvIncomeList.DataSource = query.OrderByDescending(income => income.IncDate).ToList();
+                // IncomeID is selected so Edit/Delete know which row was clicked
+                // (it isn't shown because AutoGenerateColumns is false).
+                string query = @"SELECT IncomeID, IncomeName, IncomeAmount, IncomePeriod,
+                                        IncomeDateCreated, IncomeStatus
+                                 FROM IncomeTable
+                                 WHERE CAST(IncomeName AS VARCHAR(MAX)) LIKE @search
+                                 ORDER BY IncomeDateCreated DESC, IncomeID DESC";
 
-            inctotal();
+                using (SqlConnection conn = conecction.GetSqlConnection())
+                using (SqlDataAdapter da = new SqlDataAdapter(query, conn))
+                {
+                    da.SelectCommand.Parameters.Add("@search", SqlDbType.VarChar).Value =
+                        "%" + txtSearchIncome.Text.Trim() + "%";
+
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+
+                    dgvIncomeList.AutoGenerateColumns = false;
+                    dgvIncomeList.DataSource = dt;
+                }
+
+                inctotal();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading income: " + ex.Message);
+            }
         }
 
         private void clearIncomeFields()
         {
+            editingIncomeId = null;
             txtSourceOfIncome.Clear();
             txtAmount.Clear();
             cbIncomePeriod.SelectedIndex = -1;
             dtpIncomeDate.Value = DateTime.Now;
             rbExpected.Checked = false;
             rbReceived.Checked = false;
+            btnAddIncome.Text = defaultAddText;
         }
 
         private void dgvIncomeList_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
-            Income selectedIncome = (Income)dgvIncomeList.Rows[e.RowIndex].DataBoundItem;
-            string columnName = dgvIncomeList.Columns[e.ColumnIndex].Name;
 
-            if (columnName == "Edit")
+            DataRowView row = dgvIncomeList.Rows[e.RowIndex].DataBoundItem as DataRowView;
+            if (row == null) return;
+
+            DataGridViewColumn col = dgvIncomeList.Columns[e.ColumnIndex];
+            bool isEdit = col.Name == "Edit" || col.HeaderText == "Edit";
+            bool isDelete = col.Name == "Delete" || col.HeaderText == "Delete";
+
+            int incomeId = Convert.ToInt32(row["IncomeID"]);
+
+            if (isEdit)
             {
                 var result = MessageBox.Show("Are you sure you want to edit this income entry?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                IncInsert = selectedIncome;
-                txtSourceOfIncome.Text = selectedIncome.IncSource;
-                txtAmount.Text = selectedIncome.Amount.ToString();
-                cbIncomePeriod.SelectedItem = selectedIncome.IncPeriod;
-                dtpIncomeDate.Value = selectedIncome.IncDate;
-                rbExpected.Checked = selectedIncome.IncStatus == "Expected";
-                rbReceived.Checked = selectedIncome.IncStatus == "Received";
+                if (result != DialogResult.Yes) return;
+
+                editingIncomeId = incomeId;
+
+                txtSourceOfIncome.Text = Convert.ToString(row["IncomeName"]).Trim();
+                txtAmount.Text = Convert.ToDecimal(row["IncomeAmount"]).ToString("0.##");
+                cbIncomePeriod.SelectedItem = Convert.ToString(row["IncomePeriod"]).Trim();
+                dtpIncomeDate.Value = Convert.ToDateTime(row["IncomeDateCreated"]);
+
+                string status = Convert.ToString(row["IncomeStatus"]).Trim();
+                rbExpected.Checked = status == "Expected";
+                rbReceived.Checked = status == "Received";
+
+                btnAddIncome.Text = "Update Income";
             }
-            else if (columnName == "Delete")
+            else if (isDelete)
             {
                 var result = MessageBox.Show("Are you sure you want to delete this income entry?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                 if (result == DialogResult.Yes)
-                {
-                    incomeList.Remove(selectedIncome);
-                    refreshIncomeList();
-                }
+                    DeleteIncome(incomeId);
             }
         }
     }
