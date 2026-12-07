@@ -222,13 +222,6 @@ namespace BudgetBuddy
             }
         }
 
-        private class LegendRow
-        {
-            public Label Amount;
-            public Label Percent;
-            public Color? Swatch;
-        }
-
         private static T FindFirst<T>(Control parent) where T : Control
         {
             foreach (Control c in parent.Controls)
