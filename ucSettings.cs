@@ -51,7 +51,6 @@ namespace BudgetBuddy
             {
                 btnAccount,
                 btnPassword,
-                btnNotifications,
                 btnAbout
             };
 
@@ -80,13 +79,6 @@ namespace BudgetBuddy
         {
             LoadView(new ucPassword());
             SetActiveButton(btnPassword);
-        }
-
-        // Opens the Notifications settings.
-        private void btnNotifications_Click(object sender, EventArgs e)
-        {
-            LoadView(new ucNotifications());
-            SetActiveButton(btnNotifications);
         }
 
         // Opens the About section.

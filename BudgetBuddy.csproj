@@ -249,12 +249,6 @@
     <Compile Include="ucIncome.Designer.cs">
       <DependentUpon>ucIncome.cs</DependentUpon>
     </Compile>
-    <Compile Include="ucNotifications.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="ucNotifications.Designer.cs">
-      <DependentUpon>ucNotifications.cs</DependentUpon>
-    </Compile>
     <Compile Include="ucPassword.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -335,9 +329,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="ucIncome.resx">
       <DependentUpon>ucIncome.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ucNotifications.resx">
-      <DependentUpon>ucNotifications.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ucPassword.resx">
       <DependentUpon>ucPassword.cs</DependentUpon>

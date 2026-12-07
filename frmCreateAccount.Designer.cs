@@ -65,7 +65,7 @@
             this.guna2HtmlLabel4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
             this.guna2HtmlLabel4.IsSelectionEnabled = false;
             this.guna2HtmlLabel4.Location = new System.Drawing.Point(159, 619);
-            this.guna2HtmlLabel4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel4.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel4.Name = "guna2HtmlLabel4";
             this.guna2HtmlLabel4.Size = new System.Drawing.Size(177, 22);
             this.guna2HtmlLabel4.TabIndex = 12;
@@ -77,7 +77,7 @@
             this.guna2HtmlLabel3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2HtmlLabel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.guna2HtmlLabel3.Location = new System.Drawing.Point(138, 756);
-            this.guna2HtmlLabel3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel3.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel3.Name = "guna2HtmlLabel3";
             this.guna2HtmlLabel3.Size = new System.Drawing.Size(221, 26);
             this.guna2HtmlLabel3.TabIndex = 11;
@@ -89,7 +89,7 @@
             this.guna2Panel3.BorderRadius = 1;
             this.guna2Panel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
             this.guna2Panel3.Location = new System.Drawing.Point(305, 735);
-            this.guna2Panel3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2Panel3.Margin = new System.Windows.Forms.Padding(4);
             this.guna2Panel3.Name = "guna2Panel3";
             this.guna2Panel3.ShadowDecoration.Parent = this.guna2Panel3;
             this.guna2Panel3.Size = new System.Drawing.Size(150, 1);
@@ -100,7 +100,7 @@
             this.guna2HtmlLabel2.BackColor = System.Drawing.Color.Transparent;
             this.guna2HtmlLabel2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2HtmlLabel2.Location = new System.Drawing.Point(269, 724);
-            this.guna2HtmlLabel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel2.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel2.Name = "guna2HtmlLabel2";
             this.guna2HtmlLabel2.Size = new System.Drawing.Size(27, 22);
             this.guna2HtmlLabel2.TabIndex = 9;
@@ -112,7 +112,7 @@
             this.guna2Panel2.BorderRadius = 1;
             this.guna2Panel2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
             this.guna2Panel2.Location = new System.Drawing.Point(110, 735);
-            this.guna2Panel2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2Panel2.Margin = new System.Windows.Forms.Padding(4);
             this.guna2Panel2.Name = "guna2Panel2";
             this.guna2Panel2.ShadowDecoration.Parent = this.guna2Panel2;
             this.guna2Panel2.Size = new System.Drawing.Size(150, 1);
@@ -130,7 +130,7 @@
             this.btnCreateAcc.ForeColor = System.Drawing.Color.White;
             this.btnCreateAcc.HoverState.Parent = this.btnCreateAcc;
             this.btnCreateAcc.Location = new System.Drawing.Point(26, 654);
-            this.btnCreateAcc.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnCreateAcc.Margin = new System.Windows.Forms.Padding(4);
             this.btnCreateAcc.Name = "btnCreateAcc";
             this.btnCreateAcc.ShadowDecoration.Parent = this.btnCreateAcc;
             this.btnCreateAcc.Size = new System.Drawing.Size(516, 56);
@@ -145,7 +145,7 @@
             this.lblLogIn.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
             this.lblLogIn.IsSelectionEnabled = false;
             this.lblLogIn.Location = new System.Drawing.Point(358, 759);
-            this.lblLogIn.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblLogIn.Margin = new System.Windows.Forms.Padding(4);
             this.lblLogIn.Name = "lblLogIn";
             this.lblLogIn.Size = new System.Drawing.Size(54, 22);
             this.lblLogIn.TabIndex = 6;
@@ -159,7 +159,7 @@
             this.lblEmail_PhoneNum.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblEmail_PhoneNum.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblEmail_PhoneNum.Location = new System.Drawing.Point(31, 229);
-            this.lblEmail_PhoneNum.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblEmail_PhoneNum.Margin = new System.Windows.Forms.Padding(4);
             this.lblEmail_PhoneNum.Name = "lblEmail_PhoneNum";
             this.lblEmail_PhoneNum.Size = new System.Drawing.Size(228, 26);
             this.lblEmail_PhoneNum.TabIndex = 4;
@@ -171,7 +171,7 @@
             this.lblFullName.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFullName.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblFullName.Location = new System.Drawing.Point(28, 130);
-            this.lblFullName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblFullName.Margin = new System.Windows.Forms.Padding(4);
             this.lblFullName.Name = "lblFullName";
             this.lblFullName.Size = new System.Drawing.Size(99, 26);
             this.lblFullName.TabIndex = 2;
@@ -183,7 +183,7 @@
             this.lblLoginToContinue.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
             this.lblLoginToContinue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
             this.lblLoginToContinue.Location = new System.Drawing.Point(199, 75);
-            this.lblLoginToContinue.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblLoginToContinue.Margin = new System.Windows.Forms.Padding(4);
             this.lblLoginToContinue.Name = "lblLoginToContinue";
             this.lblLoginToContinue.Size = new System.Drawing.Size(174, 24);
             this.lblLoginToContinue.TabIndex = 1;
@@ -197,7 +197,7 @@
             this.lblWelcomeBack.Font = new System.Drawing.Font("Tahoma", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblWelcomeBack.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
             this.lblWelcomeBack.Location = new System.Drawing.Point(85, 25);
-            this.lblWelcomeBack.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblWelcomeBack.Margin = new System.Windows.Forms.Padding(4);
             this.lblWelcomeBack.Name = "lblWelcomeBack";
             this.lblWelcomeBack.Size = new System.Drawing.Size(436, 64);
             this.lblWelcomeBack.TabIndex = 0;
@@ -235,7 +235,7 @@
             this.pnlSignUpForm.Controls.Add(this.lblWelcomeBack);
             this.pnlSignUpForm.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(248)))), ((int)(((byte)(241)))));
             this.pnlSignUpForm.Location = new System.Drawing.Point(969, 110);
-            this.pnlSignUpForm.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlSignUpForm.Margin = new System.Windows.Forms.Padding(4);
             this.pnlSignUpForm.Name = "pnlSignUpForm";
             this.pnlSignUpForm.ShadowDecoration.Parent = this.pnlSignUpForm;
             this.pnlSignUpForm.Size = new System.Drawing.Size(592, 829);
@@ -248,7 +248,7 @@
             this.guna2HtmlLabel10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
             this.guna2HtmlLabel10.IsSelectionEnabled = false;
             this.guna2HtmlLabel10.Location = new System.Drawing.Point(371, 619);
-            this.guna2HtmlLabel10.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel10.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel10.Name = "guna2HtmlLabel10";
             this.guna2HtmlLabel10.Size = new System.Drawing.Size(115, 22);
             this.guna2HtmlLabel10.TabIndex = 22;
@@ -260,7 +260,7 @@
             this.guna2HtmlLabel9.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2HtmlLabel9.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.guna2HtmlLabel9.Location = new System.Drawing.Point(338, 619);
-            this.guna2HtmlLabel9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel9.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel9.Name = "guna2HtmlLabel9";
             this.guna2HtmlLabel9.Size = new System.Drawing.Size(30, 22);
             this.guna2HtmlLabel9.TabIndex = 21;
@@ -272,7 +272,7 @@
             this.guna2HtmlLabel8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2HtmlLabel8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.guna2HtmlLabel8.Location = new System.Drawing.Point(60, 619);
-            this.guna2HtmlLabel8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel8.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel8.Name = "guna2HtmlLabel8";
             this.guna2HtmlLabel8.Size = new System.Drawing.Size(98, 22);
             this.guna2HtmlLabel8.TabIndex = 20;
@@ -288,7 +288,7 @@
             this.checkBoxAgree.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.checkBoxAgree.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.checkBoxAgree.Location = new System.Drawing.Point(31, 618);
-            this.checkBoxAgree.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.checkBoxAgree.Margin = new System.Windows.Forms.Padding(4);
             this.checkBoxAgree.Name = "checkBoxAgree";
             this.checkBoxAgree.Size = new System.Drawing.Size(24, 25);
             this.checkBoxAgree.TabIndex = 19;
@@ -318,7 +318,6 @@
             this.txtBoxConfirmPass.HoverState.Parent = this.txtBoxConfirmPass;
             this.txtBoxConfirmPass.IconLeft = global::BudgetBuddy.Properties.Resources.password;
             this.txtBoxConfirmPass.IconLeftOffset = new System.Drawing.Point(8, 0);
-            this.txtBoxConfirmPass.IconRight = global::BudgetBuddy.Properties.Resources.hide;
             this.txtBoxConfirmPass.IconRightOffset = new System.Drawing.Point(8, 0);
             this.txtBoxConfirmPass.Location = new System.Drawing.Point(28, 546);
             this.txtBoxConfirmPass.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
@@ -338,7 +337,7 @@
             this.lblConfirmPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblConfirmPass.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblConfirmPass.Location = new System.Drawing.Point(31, 515);
-            this.lblConfirmPass.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblConfirmPass.Margin = new System.Windows.Forms.Padding(4);
             this.lblConfirmPass.Name = "lblConfirmPass";
             this.lblConfirmPass.Size = new System.Drawing.Size(171, 26);
             this.lblConfirmPass.TabIndex = 17;
@@ -350,7 +349,7 @@
             this.lblPassword.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPassword.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblPassword.Location = new System.Drawing.Point(31, 419);
-            this.lblPassword.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblPassword.Margin = new System.Windows.Forms.Padding(4);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(93, 26);
             this.lblPassword.TabIndex = 16;
@@ -393,7 +392,7 @@
             this.lblUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUsername.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblUsername.Location = new System.Drawing.Point(31, 326);
-            this.lblUsername.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblUsername.Margin = new System.Windows.Forms.Padding(4);
             this.lblUsername.Name = "lblUsername";
             this.lblUsername.Size = new System.Drawing.Size(98, 26);
             this.lblUsername.TabIndex = 14;
@@ -449,7 +448,6 @@
             this.txtBoxPass.HoverState.Parent = this.txtBoxPass;
             this.txtBoxPass.IconLeft = global::BudgetBuddy.Properties.Resources.password;
             this.txtBoxPass.IconLeftOffset = new System.Drawing.Point(8, 0);
-            this.txtBoxPass.IconRight = global::BudgetBuddy.Properties.Resources.hide;
             this.txtBoxPass.IconRightOffset = new System.Drawing.Point(8, 0);
             this.txtBoxPass.Location = new System.Drawing.Point(28, 450);
             this.txtBoxPass.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
@@ -499,7 +497,7 @@
             this.ucSideDesignLeft1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(235)))), ((int)(((byte)(213)))));
             this.ucSideDesignLeft1.Dock = System.Windows.Forms.DockStyle.Left;
             this.ucSideDesignLeft1.Location = new System.Drawing.Point(0, 0);
-            this.ucSideDesignLeft1.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.ucSideDesignLeft1.Margin = new System.Windows.Forms.Padding(5);
             this.ucSideDesignLeft1.Name = "ucSideDesignLeft1";
             this.ucSideDesignLeft1.Size = new System.Drawing.Size(210, 1055);
             this.ucSideDesignLeft1.TabIndex = 20;
@@ -509,7 +507,7 @@
             this.ucSideDesignRight1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.ucSideDesignRight1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(235)))), ((int)(((byte)(213)))));
             this.ucSideDesignRight1.Location = new System.Drawing.Point(1602, 670);
-            this.ucSideDesignRight1.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.ucSideDesignRight1.Margin = new System.Windows.Forms.Padding(5);
             this.ucSideDesignRight1.Name = "ucSideDesignRight1";
             this.ucSideDesignRight1.Size = new System.Drawing.Size(321, 390);
             this.ucSideDesignRight1.TabIndex = 19;
@@ -533,7 +531,7 @@
             this.Controls.Add(this.ucSideDesignLeft1);
             this.Controls.Add(this.ucSideDesignRight1);
             this.Controls.Add(this.pnlSignUpForm);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmCreateAccount";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
