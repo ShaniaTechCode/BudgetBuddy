@@ -29,6 +29,7 @@ namespace BudgetBuddy
                 if (DesignMode) return;
                 refreshIncomeList();
             };
+            dtpIncomeDate.Value = DateTime.Now;
         }
         private void btnEqual_Click_1(object sender, EventArgs e)
         {
