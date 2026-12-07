@@ -18,6 +18,7 @@ namespace BudgetBuddy
     {
         private Conecction conecction;
 
+
         private int? editingBudgetId = null;
         private string defaultSaveText = "";
         private CalculatorEngine calc = new CalculatorEngine();
