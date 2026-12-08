@@ -23,6 +23,7 @@ namespace BudgetBuddy
         {
             InitializeComponent();
             txtBoxPass.UseSystemPasswordChar = true;
+            lblForgotPass.UseSystemCursors = true;
         }
 
         private void frmLogin_Load(object sender, EventArgs e)
