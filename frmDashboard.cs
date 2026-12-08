@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,7 +9,7 @@ using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using Microsoft.Data.SqlClient;
+using static BudgetBuddy.ucAccount;
 
 namespace BudgetBuddy
 {
@@ -108,6 +109,22 @@ namespace BudgetBuddy
         {
             LoadView(new ucSettings());
             SetActive_Button(btnSettings);
+        }
+
+        private void btnLogOut_Click(object sender, EventArgs e)
+        {
+            DialogResult confirm = MessageBox.Show(
+            "Are you sure you want to log out?",
+            "Log Out",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question);
+
+            if (confirm != DialogResult.Yes) return;
+
+            CurrentUser.Clear();
+
+            new frmSplashScreen().Show();
+            this.Close();
         }
     }
 }

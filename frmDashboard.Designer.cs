@@ -59,10 +59,9 @@
             this.pnlSidebarDashboard.Dock = System.Windows.Forms.DockStyle.Left;
             this.pnlSidebarDashboard.FillColor = System.Drawing.Color.RoyalBlue;
             this.pnlSidebarDashboard.Location = new System.Drawing.Point(0, 0);
-            this.pnlSidebarDashboard.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlSidebarDashboard.Name = "pnlSidebarDashboard";
             this.pnlSidebarDashboard.ShadowDecoration.Parent = this.pnlSidebarDashboard;
-            this.pnlSidebarDashboard.Size = new System.Drawing.Size(315, 1055);
+            this.pnlSidebarDashboard.Size = new System.Drawing.Size(252, 844);
             this.pnlSidebarDashboard.TabIndex = 5;
             // 
             // btnLogOut
@@ -79,15 +78,15 @@
             this.btnLogOut.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnLogOut.ImageOffset = new System.Drawing.Point(30, -5);
             this.btnLogOut.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnLogOut.Location = new System.Drawing.Point(15, 885);
-            this.btnLogOut.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLogOut.Location = new System.Drawing.Point(12, 708);
             this.btnLogOut.Name = "btnLogOut";
             this.btnLogOut.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(53)))), ((int)(((byte)(120)))));
             this.btnLogOut.ShadowDecoration.Parent = this.btnLogOut;
-            this.btnLogOut.Size = new System.Drawing.Size(281, 62);
+            this.btnLogOut.Size = new System.Drawing.Size(225, 50);
             this.btnLogOut.TabIndex = 9;
             this.btnLogOut.Text = "Log Out";
             this.btnLogOut.TextOffset = new System.Drawing.Point(25, 2);
+            this.btnLogOut.Click += new System.EventHandler(this.btnLogOut_Click);
             // 
             // btnSettings
             // 
@@ -103,12 +102,11 @@
             this.btnSettings.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnSettings.ImageOffset = new System.Drawing.Point(30, -5);
             this.btnSettings.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnSettings.Location = new System.Drawing.Point(16, 789);
-            this.btnSettings.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSettings.Location = new System.Drawing.Point(13, 631);
             this.btnSettings.Name = "btnSettings";
             this.btnSettings.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(53)))), ((int)(((byte)(120)))));
             this.btnSettings.ShadowDecoration.Parent = this.btnSettings;
-            this.btnSettings.Size = new System.Drawing.Size(281, 62);
+            this.btnSettings.Size = new System.Drawing.Size(225, 50);
             this.btnSettings.TabIndex = 8;
             this.btnSettings.Text = "Settings";
             this.btnSettings.TextOffset = new System.Drawing.Point(25, 2);
@@ -128,12 +126,11 @@
             this.btnAnalytics.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnAnalytics.ImageOffset = new System.Drawing.Point(30, -5);
             this.btnAnalytics.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnAnalytics.Location = new System.Drawing.Point(18, 710);
-            this.btnAnalytics.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAnalytics.Location = new System.Drawing.Point(14, 568);
             this.btnAnalytics.Name = "btnAnalytics";
             this.btnAnalytics.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(53)))), ((int)(((byte)(120)))));
             this.btnAnalytics.ShadowDecoration.Parent = this.btnAnalytics;
-            this.btnAnalytics.Size = new System.Drawing.Size(281, 62);
+            this.btnAnalytics.Size = new System.Drawing.Size(225, 50);
             this.btnAnalytics.TabIndex = 6;
             this.btnAnalytics.Text = "Analytics";
             this.btnAnalytics.TextOffset = new System.Drawing.Point(25, 2);
@@ -153,12 +150,11 @@
             this.btnExpenses.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnExpenses.ImageOffset = new System.Drawing.Point(30, -5);
             this.btnExpenses.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnExpenses.Location = new System.Drawing.Point(18, 624);
-            this.btnExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnExpenses.Location = new System.Drawing.Point(14, 499);
             this.btnExpenses.Name = "btnExpenses";
             this.btnExpenses.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(53)))), ((int)(((byte)(120)))));
             this.btnExpenses.ShadowDecoration.Parent = this.btnExpenses;
-            this.btnExpenses.Size = new System.Drawing.Size(281, 62);
+            this.btnExpenses.Size = new System.Drawing.Size(225, 50);
             this.btnExpenses.TabIndex = 5;
             this.btnExpenses.Text = "Expenses";
             this.btnExpenses.TextOffset = new System.Drawing.Point(25, 2);
@@ -178,12 +174,11 @@
             this.btnIncome.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnIncome.ImageOffset = new System.Drawing.Point(30, -5);
             this.btnIncome.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnIncome.Location = new System.Drawing.Point(18, 547);
-            this.btnIncome.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnIncome.Location = new System.Drawing.Point(14, 438);
             this.btnIncome.Name = "btnIncome";
             this.btnIncome.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(53)))), ((int)(((byte)(120)))));
             this.btnIncome.ShadowDecoration.Parent = this.btnIncome;
-            this.btnIncome.Size = new System.Drawing.Size(281, 62);
+            this.btnIncome.Size = new System.Drawing.Size(225, 50);
             this.btnIncome.TabIndex = 4;
             this.btnIncome.Text = "Income";
             this.btnIncome.TextOffset = new System.Drawing.Point(25, 2);
@@ -203,12 +198,11 @@
             this.btnBudget.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnBudget.ImageOffset = new System.Drawing.Point(30, -3);
             this.btnBudget.ImageSize = new System.Drawing.Size(45, 45);
-            this.btnBudget.Location = new System.Drawing.Point(15, 464);
-            this.btnBudget.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnBudget.Location = new System.Drawing.Point(12, 371);
             this.btnBudget.Name = "btnBudget";
             this.btnBudget.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(53)))), ((int)(((byte)(120)))));
             this.btnBudget.ShadowDecoration.Parent = this.btnBudget;
-            this.btnBudget.Size = new System.Drawing.Size(281, 62);
+            this.btnBudget.Size = new System.Drawing.Size(225, 50);
             this.btnBudget.TabIndex = 3;
             this.btnBudget.Text = "Budget";
             this.btnBudget.TextOffset = new System.Drawing.Point(25, 2);
@@ -228,12 +222,11 @@
             this.btnDashboard.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnDashboard.ImageOffset = new System.Drawing.Point(35, -3);
             this.btnDashboard.ImageSize = new System.Drawing.Size(40, 40);
-            this.btnDashboard.Location = new System.Drawing.Point(15, 385);
-            this.btnDashboard.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDashboard.Location = new System.Drawing.Point(12, 308);
             this.btnDashboard.Name = "btnDashboard";
             this.btnDashboard.PressedColor = System.Drawing.Color.FromArgb(((int)(((byte)(8)))), ((int)(((byte)(53)))), ((int)(((byte)(120)))));
             this.btnDashboard.ShadowDecoration.Parent = this.btnDashboard;
-            this.btnDashboard.Size = new System.Drawing.Size(281, 62);
+            this.btnDashboard.Size = new System.Drawing.Size(225, 50);
             this.btnDashboard.TabIndex = 2;
             this.btnDashboard.Text = "Dashboard";
             this.btnDashboard.TextOffset = new System.Drawing.Point(25, 2);
@@ -243,11 +236,10 @@
             // 
             this.sidebarLogo.BackColor = System.Drawing.Color.Transparent;
             this.sidebarLogo.Image = global::BudgetBuddy.Properties.Resources.sidebarLogo;
-            this.sidebarLogo.Location = new System.Drawing.Point(9, 41);
-            this.sidebarLogo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.sidebarLogo.Location = new System.Drawing.Point(7, 33);
             this.sidebarLogo.Name = "sidebarLogo";
             this.sidebarLogo.ShadowDecoration.Parent = this.sidebarLogo;
-            this.sidebarLogo.Size = new System.Drawing.Size(302, 298);
+            this.sidebarLogo.Size = new System.Drawing.Size(242, 238);
             this.sidebarLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.sidebarLogo.TabIndex = 1;
             this.sidebarLogo.TabStop = false;
@@ -255,22 +247,20 @@
             // pnlMainContent
             // 
             this.pnlMainContent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlMainContent.Location = new System.Drawing.Point(315, 0);
-            this.pnlMainContent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlMainContent.Location = new System.Drawing.Point(252, 0);
             this.pnlMainContent.Name = "pnlMainContent";
             this.pnlMainContent.ShadowDecoration.Parent = this.pnlMainContent;
-            this.pnlMainContent.Size = new System.Drawing.Size(1609, 1055);
+            this.pnlMainContent.Size = new System.Drawing.Size(1287, 844);
             this.pnlMainContent.TabIndex = 6;
             // 
             // frmDashboard
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(235)))), ((int)(((byte)(213)))));
-            this.ClientSize = new System.Drawing.Size(1924, 1055);
+            this.ClientSize = new System.Drawing.Size(1539, 844);
             this.Controls.Add(this.pnlMainContent);
             this.Controls.Add(this.pnlSidebarDashboard);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frmDashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
