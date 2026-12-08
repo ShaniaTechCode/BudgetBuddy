@@ -333,9 +333,9 @@
             this.lblPassword.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblPassword.Location = new System.Drawing.Point(25, 335);
             this.lblPassword.Name = "lblPassword";
-            this.lblPassword.Size = new System.Drawing.Size(121, 20);
+            this.lblPassword.Size = new System.Drawing.Size(83, 20);
             this.lblPassword.TabIndex = 16;
-            this.lblPassword.Text = "New Password:";
+            this.lblPassword.Text = "Password:";
             // 
             // txtBoxUsername
             // 
@@ -478,7 +478,7 @@
             this.ucSideDesignLeft1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(235)))), ((int)(((byte)(213)))));
             this.ucSideDesignLeft1.Dock = System.Windows.Forms.DockStyle.Left;
             this.ucSideDesignLeft1.Location = new System.Drawing.Point(0, 0);
-            this.ucSideDesignLeft1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.ucSideDesignLeft1.Margin = new System.Windows.Forms.Padding(4);
             this.ucSideDesignLeft1.Name = "ucSideDesignLeft1";
             this.ucSideDesignLeft1.Size = new System.Drawing.Size(168, 844);
             this.ucSideDesignLeft1.TabIndex = 20;
@@ -488,7 +488,7 @@
             this.ucSideDesignRight1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.ucSideDesignRight1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(235)))), ((int)(((byte)(213)))));
             this.ucSideDesignRight1.Location = new System.Drawing.Point(1282, 536);
-            this.ucSideDesignRight1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.ucSideDesignRight1.Margin = new System.Windows.Forms.Padding(4);
             this.ucSideDesignRight1.Name = "ucSideDesignRight1";
             this.ucSideDesignRight1.Size = new System.Drawing.Size(257, 312);
             this.ucSideDesignRight1.TabIndex = 19;
