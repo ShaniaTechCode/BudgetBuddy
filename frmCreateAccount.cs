@@ -15,11 +15,22 @@ namespace BudgetBuddy
     public partial class frmCreateAccount : Form
     {
         private Conecction conecction = new Conecction();
-        
-        private void RegisterNewAccount()
+
+        private bool RegisterNewAccount()
         {
+            string email = txtBoxEmail_PhoneNumber.Text.Trim();
+            string username = txtBoxUsername.Text.Trim();
+
             try
             {
+                // 1. Stop here if the account already exists
+                if (AccountExists(email, username, out string reason))
+                {
+                    MessageBox.Show(reason, "Account Already Exists",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 {
                     string query = @"INSERT INTO UserInfoTable
@@ -33,7 +44,7 @@ namespace BudgetBuddy
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
                         //cmd.Parameters.Add("@BudgetName", SqlDbType.VarChar).Value =
-                            //txtBudgetName.Text.Trim();
+                        //txtBudgetName.Text.Trim();
 
                         cmd.Parameters.Add("@Username", SqlDbType.VarChar).Value =
                             txtBoxUsername.Text;
@@ -42,10 +53,9 @@ namespace BudgetBuddy
                             txtBoxEmail_PhoneNumber.Text;
 
                         cmd.Parameters.Add("@Password", SqlDbType.VarChar).Value =
-                            txtBoxPass.Text;
+                            frmLogin.HashPassword(txtBoxPass.Text);
 
-                        cmd.Parameters.Add("@FullName", SqlDbType.VarChar).Value =
-                            txtBoxFullName.Text;
+                        cmd.Parameters.Add("@FullName", SqlDbType.VarChar, 200).Value = txtBoxFullName.Text.Trim();
 
 
 
@@ -53,15 +63,53 @@ namespace BudgetBuddy
                         cmd.ExecuteNonQuery();
                     }
                 }
-
-                //MessageBox.Show("Your account has been registered");
-
-                
+                return true;
+            }
+            catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
+            {
+                // Safety net: two people registering the same email at the same moment
+                MessageBox.Show("That email/phone number is already registered.",
+                    "Account Already Exists", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error in creating your account: " + ex.Message);
+                return false;
             }
+        }
+        private bool AccountExists(string email, string username, out string reason)
+        {
+            reason = null;
+
+            using (SqlConnection conn = conecction.GetSqlConnection())
+            using (SqlCommand cmd = new SqlCommand(
+                @"SELECT
+                    (SELECT COUNT(*) FROM UserInfoTable WHERE Email = @Email),
+                    (SELECT COUNT(*) FROM UserInfoTable WHERE Username = @Username)", conn))
+            {
+                cmd.Parameters.Add("@Email", SqlDbType.VarChar, 255).Value = email;
+                cmd.Parameters.Add("@Username", SqlDbType.VarChar, 100).Value = username;
+
+                conn.Open();
+                using (SqlDataReader r = cmd.ExecuteReader())
+                {
+                    if (r.Read())
+                    {
+                        if (r.GetInt32(0) > 0)
+                        {
+                            reason = "That email/phone number is already registered.";
+                            return true;
+                        }
+                        if (r.GetInt32(1) > 0)
+                        {
+                            reason = "That username is already taken.";
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
         }
         public frmCreateAccount()
         {
@@ -75,7 +123,7 @@ namespace BudgetBuddy
         {
             if (string.IsNullOrEmpty(txtBoxFullName.Text) || string.IsNullOrEmpty(txtBoxEmail_PhoneNumber.Text) || string.IsNullOrEmpty(txtBoxUsername.Text) || string.IsNullOrEmpty(txtBoxPass.Text) || string.IsNullOrEmpty(txtBoxConfirmPass.Text))
             {
-                MessageBox.Show("Please fill in all the required fields.","Incomplete Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Please fill in all the required fields.", "Incomplete Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if (txtBoxPass.Text != txtBoxConfirmPass.Text)
@@ -88,7 +136,10 @@ namespace BudgetBuddy
                 MessageBox.Show("Please agree to the terms and conditions.", "Terms and Conditions", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            RegisterNewAccount();
+
+            // CHANGED: stop here if the account already exists or the insert failed
+            if (!RegisterNewAccount()) return;
+
             MessageBox.Show("Account created successfully! You can now proceed to the system.", "Account Created", MessageBoxButtons.OK, MessageBoxIcon.Information);
             frmDashboard dashboard = new frmDashboard();
             dashboard.Show();
