@@ -117,6 +117,8 @@ namespace BudgetBuddy
             lblLogIn.Cursor = Cursors.Hand;
             guna2HtmlLabel4.Cursor = Cursors.Hand;
             guna2HtmlLabel10.Cursor = Cursors.Hand;
+            txtBoxPass.UseSystemPasswordChar = true;
+            txtBoxConfirmPass.UseSystemPasswordChar = true;
         }
 
         private void btnLogIn_Click(object sender, EventArgs e)
@@ -140,10 +142,17 @@ namespace BudgetBuddy
             // CHANGED: stop here if the account already exists or the insert failed
             if (!RegisterNewAccount()) return;
 
-            MessageBox.Show("Account created successfully! You can now proceed to the system.", "Account Created", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            frmDashboard dashboard = new frmDashboard();
-            dashboard.Show();
-            this.Close();
+            DialogResult result = MessageBox.Show("Account created successfully! You can now proceed to the system.", "Account Created", MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
+            if (result == DialogResult.OK)
+            {
+                frmDashboard dashboard = new frmDashboard();
+                dashboard.Show();
+                this.Close();
+            }
+            if (result == DialogResult.Cancel)
+            {
+               this.Show();
+            }
         }
 
         private void lblLogIn_Click(object sender, EventArgs e)

@@ -60,10 +60,9 @@
             this.pnlAccountInformation.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlAccountInformation.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(248)))), ((int)(((byte)(241)))));
             this.pnlAccountInformation.Location = new System.Drawing.Point(0, 0);
-            this.pnlAccountInformation.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pnlAccountInformation.Name = "pnlAccountInformation";
             this.pnlAccountInformation.ShadowDecoration.Parent = this.pnlAccountInformation;
-            this.pnlAccountInformation.Size = new System.Drawing.Size(1065, 673);
+            this.pnlAccountInformation.Size = new System.Drawing.Size(799, 547);
             this.pnlAccountInformation.TabIndex = 19;
             // 
             // btnEdit
@@ -78,24 +77,23 @@
             this.btnEdit.Image = global::BudgetBuddy.Properties.Resources.edit_Icon;
             this.btnEdit.ImageOffset = new System.Drawing.Point(-4, -4);
             this.btnEdit.ImageSize = new System.Drawing.Size(35, 35);
-            this.btnEdit.Location = new System.Drawing.Point(268, 473);
-            this.btnEdit.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnEdit.Location = new System.Drawing.Point(201, 384);
             this.btnEdit.Name = "btnEdit";
             this.btnEdit.ShadowDecoration.Parent = this.btnEdit;
-            this.btnEdit.Size = new System.Drawing.Size(244, 55);
+            this.btnEdit.Size = new System.Drawing.Size(183, 45);
             this.btnEdit.TabIndex = 23;
             this.btnEdit.Text = "EDIT";
             this.btnEdit.TextOffset = new System.Drawing.Point(-2, 0);
+            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
             // lblAccountDescription
             // 
             this.lblAccountDescription.BackColor = System.Drawing.Color.Transparent;
             this.lblAccountDescription.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAccountDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
-            this.lblAccountDescription.Location = new System.Drawing.Point(33, 76);
-            this.lblAccountDescription.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblAccountDescription.Location = new System.Drawing.Point(25, 62);
             this.lblAccountDescription.Name = "lblAccountDescription";
-            this.lblAccountDescription.Size = new System.Drawing.Size(284, 25);
+            this.lblAccountDescription.Size = new System.Drawing.Size(220, 20);
             this.lblAccountDescription.TabIndex = 20;
             this.lblAccountDescription.Text = "Update your personal information";
             // 
@@ -104,10 +102,9 @@
             this.lblAccounttitle.BackColor = System.Drawing.Color.Transparent;
             this.lblAccounttitle.Font = new System.Drawing.Font("Tahoma", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAccounttitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
-            this.lblAccounttitle.Location = new System.Drawing.Point(33, 26);
-            this.lblAccounttitle.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblAccounttitle.Location = new System.Drawing.Point(25, 21);
             this.lblAccounttitle.Name = "lblAccounttitle";
-            this.lblAccounttitle.Size = new System.Drawing.Size(379, 45);
+            this.lblAccounttitle.Size = new System.Drawing.Size(308, 37);
             this.lblAccounttitle.TabIndex = 19;
             this.lblAccounttitle.Text = "Account Information";
             // 
@@ -130,8 +127,8 @@
             this.txtBoxUsername.HoverState.Parent = this.txtBoxUsername;
             this.txtBoxUsername.IconLeft = global::BudgetBuddy.Properties.Resources.user;
             this.txtBoxUsername.IconLeftOffset = new System.Drawing.Point(8, 0);
-            this.txtBoxUsername.Location = new System.Drawing.Point(267, 392);
-            this.txtBoxUsername.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtBoxUsername.Location = new System.Drawing.Point(200, 318);
+            this.txtBoxUsername.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtBoxUsername.Name = "txtBoxUsername";
             this.txtBoxUsername.PasswordChar = '\0';
             this.txtBoxUsername.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
@@ -139,7 +136,7 @@
             this.txtBoxUsername.ReadOnly = true;
             this.txtBoxUsername.SelectedText = "";
             this.txtBoxUsername.ShadowDecoration.Parent = this.txtBoxUsername;
-            this.txtBoxUsername.Size = new System.Drawing.Size(551, 55);
+            this.txtBoxUsername.Size = new System.Drawing.Size(413, 45);
             this.txtBoxUsername.TabIndex = 15;
             this.txtBoxUsername.TextOffset = new System.Drawing.Point(8, 0);
             // 
@@ -148,10 +145,9 @@
             this.lblUsername.BackColor = System.Drawing.Color.Transparent;
             this.lblUsername.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUsername.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblUsername.Location = new System.Drawing.Point(268, 357);
-            this.lblUsername.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblUsername.Location = new System.Drawing.Point(201, 290);
             this.lblUsername.Name = "lblUsername";
-            this.lblUsername.Size = new System.Drawing.Size(98, 26);
+            this.lblUsername.Size = new System.Drawing.Size(80, 20);
             this.lblUsername.TabIndex = 14;
             this.lblUsername.Text = "Username";
             // 
@@ -174,8 +170,8 @@
             this.txtBoxEmail_PhoneNumber.HoverState.Parent = this.txtBoxEmail_PhoneNumber;
             this.txtBoxEmail_PhoneNumber.IconLeft = global::BudgetBuddy.Properties.Resources.email;
             this.txtBoxEmail_PhoneNumber.IconLeftOffset = new System.Drawing.Point(8, 0);
-            this.txtBoxEmail_PhoneNumber.Location = new System.Drawing.Point(267, 293);
-            this.txtBoxEmail_PhoneNumber.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtBoxEmail_PhoneNumber.Location = new System.Drawing.Point(200, 238);
+            this.txtBoxEmail_PhoneNumber.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtBoxEmail_PhoneNumber.Name = "txtBoxEmail_PhoneNumber";
             this.txtBoxEmail_PhoneNumber.PasswordChar = '\0';
             this.txtBoxEmail_PhoneNumber.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
@@ -183,7 +179,7 @@
             this.txtBoxEmail_PhoneNumber.ReadOnly = true;
             this.txtBoxEmail_PhoneNumber.SelectedText = "";
             this.txtBoxEmail_PhoneNumber.ShadowDecoration.Parent = this.txtBoxEmail_PhoneNumber;
-            this.txtBoxEmail_PhoneNumber.Size = new System.Drawing.Size(551, 55);
+            this.txtBoxEmail_PhoneNumber.Size = new System.Drawing.Size(413, 45);
             this.txtBoxEmail_PhoneNumber.TabIndex = 13;
             this.txtBoxEmail_PhoneNumber.TextOffset = new System.Drawing.Point(8, 0);
             // 
@@ -199,24 +195,23 @@
             this.btnSaveChanges.Image = global::BudgetBuddy.Properties.Resources.saveIcon;
             this.btnSaveChanges.ImageOffset = new System.Drawing.Point(0, -5);
             this.btnSaveChanges.ImageSize = new System.Drawing.Size(35, 35);
-            this.btnSaveChanges.Location = new System.Drawing.Point(535, 473);
-            this.btnSaveChanges.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSaveChanges.Location = new System.Drawing.Point(401, 384);
             this.btnSaveChanges.Name = "btnSaveChanges";
             this.btnSaveChanges.ShadowDecoration.Parent = this.btnSaveChanges;
-            this.btnSaveChanges.Size = new System.Drawing.Size(283, 55);
+            this.btnSaveChanges.Size = new System.Drawing.Size(212, 45);
             this.btnSaveChanges.TabIndex = 7;
             this.btnSaveChanges.Text = "SAVE CHANGES";
             this.btnSaveChanges.TextOffset = new System.Drawing.Point(0, 1);
+            this.btnSaveChanges.Click += new System.EventHandler(this.btnSaveChanges_Click);
             // 
             // lblPass
             // 
             this.lblPass.BackColor = System.Drawing.Color.Transparent;
             this.lblPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPass.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblPass.Location = new System.Drawing.Point(267, 260);
-            this.lblPass.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblPass.Location = new System.Drawing.Point(200, 211);
             this.lblPass.Name = "lblPass";
-            this.lblPass.Size = new System.Drawing.Size(228, 26);
+            this.lblPass.Size = new System.Drawing.Size(183, 20);
             this.lblPass.TabIndex = 4;
             this.lblPass.Text = "Email or Phone Number";
             // 
@@ -239,8 +234,8 @@
             this.txtBoxFullName.HoverState.Parent = this.txtBoxFullName;
             this.txtBoxFullName.IconLeft = global::BudgetBuddy.Properties.Resources.user;
             this.txtBoxFullName.IconLeftOffset = new System.Drawing.Point(8, 0);
-            this.txtBoxFullName.Location = new System.Drawing.Point(267, 197);
-            this.txtBoxFullName.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtBoxFullName.Location = new System.Drawing.Point(200, 160);
+            this.txtBoxFullName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtBoxFullName.Name = "txtBoxFullName";
             this.txtBoxFullName.PasswordChar = '\0';
             this.txtBoxFullName.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
@@ -248,7 +243,7 @@
             this.txtBoxFullName.ReadOnly = true;
             this.txtBoxFullName.SelectedText = "";
             this.txtBoxFullName.ShadowDecoration.Parent = this.txtBoxFullName;
-            this.txtBoxFullName.Size = new System.Drawing.Size(551, 55);
+            this.txtBoxFullName.Size = new System.Drawing.Size(413, 45);
             this.txtBoxFullName.TabIndex = 3;
             this.txtBoxFullName.TextOffset = new System.Drawing.Point(8, 0);
             // 
@@ -257,22 +252,20 @@
             this.lblEmail_PhoneNumber.BackColor = System.Drawing.Color.Transparent;
             this.lblEmail_PhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblEmail_PhoneNumber.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblEmail_PhoneNumber.Location = new System.Drawing.Point(268, 162);
-            this.lblEmail_PhoneNumber.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblEmail_PhoneNumber.Location = new System.Drawing.Point(201, 132);
             this.lblEmail_PhoneNumber.Name = "lblEmail_PhoneNumber";
-            this.lblEmail_PhoneNumber.Size = new System.Drawing.Size(99, 26);
+            this.lblEmail_PhoneNumber.Size = new System.Drawing.Size(79, 20);
             this.lblEmail_PhoneNumber.TabIndex = 2;
             this.lblEmail_PhoneNumber.Text = "Full Name";
             // 
             // ucAccount
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(241)))), ((int)(((byte)(213)))));
             this.Controls.Add(this.pnlAccountInformation);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "ucAccount";
-            this.Size = new System.Drawing.Size(1065, 673);
+            this.Size = new System.Drawing.Size(799, 547);
             this.Load += new System.EventHandler(this.ucAccount_Load);
             this.pnlAccountInformation.ResumeLayout(false);
             this.pnlAccountInformation.PerformLayout();

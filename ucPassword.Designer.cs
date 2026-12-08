@@ -58,11 +58,11 @@
             this.pnlChangePassword.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlChangePassword.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(248)))), ((int)(((byte)(241)))));
             this.pnlChangePassword.Location = new System.Drawing.Point(0, 0);
-            this.pnlChangePassword.Margin = new System.Windows.Forms.Padding(4);
             this.pnlChangePassword.Name = "pnlChangePassword";
             this.pnlChangePassword.ShadowDecoration.Parent = this.pnlChangePassword;
-            this.pnlChangePassword.Size = new System.Drawing.Size(961, 658);
+            this.pnlChangePassword.Size = new System.Drawing.Size(721, 535);
             this.pnlChangePassword.TabIndex = 20;
+            this.pnlChangePassword.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlChangePassword_Paint);
             // 
             // txtBoxConfirmPass
             // 
@@ -84,15 +84,15 @@
             this.txtBoxConfirmPass.IconLeft = global::BudgetBuddy.Properties.Resources.password;
             this.txtBoxConfirmPass.IconLeftOffset = new System.Drawing.Point(8, 0);
             this.txtBoxConfirmPass.IconRightOffset = new System.Drawing.Point(8, 0);
-            this.txtBoxConfirmPass.Location = new System.Drawing.Point(267, 392);
-            this.txtBoxConfirmPass.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtBoxConfirmPass.Location = new System.Drawing.Point(200, 318);
+            this.txtBoxConfirmPass.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtBoxConfirmPass.Name = "txtBoxConfirmPass";
             this.txtBoxConfirmPass.PasswordChar = '\0';
             this.txtBoxConfirmPass.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
             this.txtBoxConfirmPass.PlaceholderText = "";
             this.txtBoxConfirmPass.SelectedText = "";
             this.txtBoxConfirmPass.ShadowDecoration.Parent = this.txtBoxConfirmPass;
-            this.txtBoxConfirmPass.Size = new System.Drawing.Size(551, 55);
+            this.txtBoxConfirmPass.Size = new System.Drawing.Size(413, 45);
             this.txtBoxConfirmPass.TabIndex = 26;
             this.txtBoxConfirmPass.TextOffset = new System.Drawing.Point(8, 0);
             // 
@@ -116,15 +116,15 @@
             this.txtBoxNewPass.IconLeft = global::BudgetBuddy.Properties.Resources.password;
             this.txtBoxNewPass.IconLeftOffset = new System.Drawing.Point(8, 0);
             this.txtBoxNewPass.IconRightOffset = new System.Drawing.Point(8, 0);
-            this.txtBoxNewPass.Location = new System.Drawing.Point(267, 293);
-            this.txtBoxNewPass.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtBoxNewPass.Location = new System.Drawing.Point(200, 238);
+            this.txtBoxNewPass.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtBoxNewPass.Name = "txtBoxNewPass";
             this.txtBoxNewPass.PasswordChar = '\0';
             this.txtBoxNewPass.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
             this.txtBoxNewPass.PlaceholderText = "";
             this.txtBoxNewPass.SelectedText = "";
             this.txtBoxNewPass.ShadowDecoration.Parent = this.txtBoxNewPass;
-            this.txtBoxNewPass.Size = new System.Drawing.Size(551, 55);
+            this.txtBoxNewPass.Size = new System.Drawing.Size(413, 45);
             this.txtBoxNewPass.TabIndex = 25;
             this.txtBoxNewPass.TextOffset = new System.Drawing.Point(8, 0);
             // 
@@ -148,15 +148,15 @@
             this.txtBoxCurrentPass.IconLeft = global::BudgetBuddy.Properties.Resources.password;
             this.txtBoxCurrentPass.IconLeftOffset = new System.Drawing.Point(8, 0);
             this.txtBoxCurrentPass.IconRightOffset = new System.Drawing.Point(8, 0);
-            this.txtBoxCurrentPass.Location = new System.Drawing.Point(267, 197);
-            this.txtBoxCurrentPass.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.txtBoxCurrentPass.Location = new System.Drawing.Point(200, 160);
+            this.txtBoxCurrentPass.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtBoxCurrentPass.Name = "txtBoxCurrentPass";
             this.txtBoxCurrentPass.PasswordChar = '\0';
             this.txtBoxCurrentPass.PlaceholderForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(120)))), ((int)(((byte)(120)))), ((int)(((byte)(120)))));
             this.txtBoxCurrentPass.PlaceholderText = "";
             this.txtBoxCurrentPass.SelectedText = "";
             this.txtBoxCurrentPass.ShadowDecoration.Parent = this.txtBoxCurrentPass;
-            this.txtBoxCurrentPass.Size = new System.Drawing.Size(551, 55);
+            this.txtBoxCurrentPass.Size = new System.Drawing.Size(413, 45);
             this.txtBoxCurrentPass.TabIndex = 24;
             this.txtBoxCurrentPass.TextOffset = new System.Drawing.Point(8, 0);
             // 
@@ -165,10 +165,9 @@
             this.lblChangePassDescription.BackColor = System.Drawing.Color.Transparent;
             this.lblChangePassDescription.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblChangePassDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
-            this.lblChangePassDescription.Location = new System.Drawing.Point(33, 76);
-            this.lblChangePassDescription.Margin = new System.Windows.Forms.Padding(4);
+            this.lblChangePassDescription.Location = new System.Drawing.Point(25, 62);
             this.lblChangePassDescription.Name = "lblChangePassDescription";
-            this.lblChangePassDescription.Size = new System.Drawing.Size(221, 25);
+            this.lblChangePassDescription.Size = new System.Drawing.Size(174, 20);
             this.lblChangePassDescription.TabIndex = 20;
             this.lblChangePassDescription.Text = "Keep your account secure";
             // 
@@ -177,10 +176,9 @@
             this.lblChangePasswordtitle.BackColor = System.Drawing.Color.Transparent;
             this.lblChangePasswordtitle.Font = new System.Drawing.Font("Tahoma", 21.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblChangePasswordtitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
-            this.lblChangePasswordtitle.Location = new System.Drawing.Point(33, 26);
-            this.lblChangePasswordtitle.Margin = new System.Windows.Forms.Padding(4);
+            this.lblChangePasswordtitle.Location = new System.Drawing.Point(25, 21);
             this.lblChangePasswordtitle.Name = "lblChangePasswordtitle";
-            this.lblChangePasswordtitle.Size = new System.Drawing.Size(327, 45);
+            this.lblChangePasswordtitle.Size = new System.Drawing.Size(262, 37);
             this.lblChangePasswordtitle.TabIndex = 19;
             this.lblChangePasswordtitle.Text = "Change Password";
             // 
@@ -189,10 +187,9 @@
             this.lblConfirmPass.BackColor = System.Drawing.Color.Transparent;
             this.lblConfirmPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblConfirmPass.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblConfirmPass.Location = new System.Drawing.Point(268, 357);
-            this.lblConfirmPass.Margin = new System.Windows.Forms.Padding(4);
+            this.lblConfirmPass.Location = new System.Drawing.Point(201, 290);
             this.lblConfirmPass.Name = "lblConfirmPass";
-            this.lblConfirmPass.Size = new System.Drawing.Size(171, 26);
+            this.lblConfirmPass.Size = new System.Drawing.Size(143, 20);
             this.lblConfirmPass.TabIndex = 14;
             this.lblConfirmPass.Text = "Confirm Password";
             // 
@@ -208,24 +205,23 @@
             this.btn_SaveChanges.Image = global::BudgetBuddy.Properties.Resources.saveIcon;
             this.btn_SaveChanges.ImageOffset = new System.Drawing.Point(0, -5);
             this.btn_SaveChanges.ImageSize = new System.Drawing.Size(35, 35);
-            this.btn_SaveChanges.Location = new System.Drawing.Point(396, 468);
-            this.btn_SaveChanges.Margin = new System.Windows.Forms.Padding(4);
+            this.btn_SaveChanges.Location = new System.Drawing.Point(297, 380);
             this.btn_SaveChanges.Name = "btn_SaveChanges";
             this.btn_SaveChanges.ShadowDecoration.Parent = this.btn_SaveChanges;
-            this.btn_SaveChanges.Size = new System.Drawing.Size(273, 55);
+            this.btn_SaveChanges.Size = new System.Drawing.Size(205, 45);
             this.btn_SaveChanges.TabIndex = 7;
             this.btn_SaveChanges.Text = "SAVE CHANGES";
             this.btn_SaveChanges.TextOffset = new System.Drawing.Point(-1, 0);
+            this.btn_SaveChanges.Click += new System.EventHandler(this.btn_SaveChanges_Click);
             // 
             // lblPass
             // 
             this.lblPass.BackColor = System.Drawing.Color.Transparent;
             this.lblPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPass.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblPass.Location = new System.Drawing.Point(267, 260);
-            this.lblPass.Margin = new System.Windows.Forms.Padding(4);
+            this.lblPass.Location = new System.Drawing.Point(200, 211);
             this.lblPass.Name = "lblPass";
-            this.lblPass.Size = new System.Drawing.Size(141, 26);
+            this.lblPass.Size = new System.Drawing.Size(116, 20);
             this.lblPass.TabIndex = 4;
             this.lblPass.Text = "New Password";
             // 
@@ -234,22 +230,21 @@
             this.lblCurrentPass.BackColor = System.Drawing.Color.Transparent;
             this.lblCurrentPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCurrentPass.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblCurrentPass.Location = new System.Drawing.Point(268, 162);
-            this.lblCurrentPass.Margin = new System.Windows.Forms.Padding(4);
+            this.lblCurrentPass.Location = new System.Drawing.Point(201, 132);
             this.lblCurrentPass.Name = "lblCurrentPass";
-            this.lblCurrentPass.Size = new System.Drawing.Size(168, 26);
+            this.lblCurrentPass.Size = new System.Drawing.Size(139, 20);
             this.lblCurrentPass.TabIndex = 2;
             this.lblCurrentPass.Text = "Current Password";
             // 
             // ucPassword
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(241)))), ((int)(((byte)(213)))));
             this.Controls.Add(this.pnlChangePassword);
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "ucPassword";
-            this.Size = new System.Drawing.Size(961, 658);
+            this.Size = new System.Drawing.Size(721, 535);
+            this.Load += new System.EventHandler(this.ucPassword_Load);
             this.pnlChangePassword.ResumeLayout(false);
             this.pnlChangePassword.PerformLayout();
             this.ResumeLayout(false);
