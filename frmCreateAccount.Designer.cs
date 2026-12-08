@@ -180,12 +180,12 @@
             // lblLoginToContinue
             // 
             this.lblLoginToContinue.BackColor = System.Drawing.Color.Transparent;
-            this.lblLoginToContinue.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
+            this.lblLoginToContinue.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblLoginToContinue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
             this.lblLoginToContinue.Location = new System.Drawing.Point(199, 75);
             this.lblLoginToContinue.Margin = new System.Windows.Forms.Padding(4);
             this.lblLoginToContinue.Name = "lblLoginToContinue";
-            this.lblLoginToContinue.Size = new System.Drawing.Size(174, 24);
+            this.lblLoginToContinue.Size = new System.Drawing.Size(176, 24);
             this.lblLoginToContinue.TabIndex = 1;
             this.lblLoginToContinue.Text = "Sign up to get started";
             this.lblLoginToContinue.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;

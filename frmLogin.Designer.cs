@@ -36,12 +36,12 @@
             this.guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
             this.btnLogIn = new Guna.UI2.WinForms.Guna2Button();
             this.lblForgotPass = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            this.txtBoxPass = new Guna.UI2.WinForms.Guna2TextBox();
             this.lblPass = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            this.txtBoxEmail_PhoneNumber = new Guna.UI2.WinForms.Guna2TextBox();
             this.lblEmail_PhoneNumber = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblLoginToContinue = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblWelcomeBack = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            this.txtBoxPass = new Guna.UI2.WinForms.Guna2TextBox();
+            this.txtBoxEmail_PhoneNumber = new Guna.UI2.WinForms.Guna2TextBox();
             this.ucBranding1 = new BudgetBuddy.ucBranding();
             this.ucSideDesignRight1 = new BudgetBuddy.ucSideDesignRight();
             this.ucSideDesignLeft1 = new BudgetBuddy.ucSideDesignLeft();
@@ -166,6 +166,58 @@
             this.lblForgotPass.Text = "Forgot Password?";
             this.lblForgotPass.TextAlignment = System.Drawing.ContentAlignment.TopRight;
             // 
+            // lblPass
+            // 
+            this.lblPass.BackColor = System.Drawing.Color.Transparent;
+            this.lblPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPass.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lblPass.Location = new System.Drawing.Point(28, 271);
+            this.lblPass.Margin = new System.Windows.Forms.Padding(4);
+            this.lblPass.Name = "lblPass";
+            this.lblPass.Size = new System.Drawing.Size(93, 26);
+            this.lblPass.TabIndex = 4;
+            this.lblPass.Text = "Password";
+            // 
+            // lblEmail_PhoneNumber
+            // 
+            this.lblEmail_PhoneNumber.BackColor = System.Drawing.Color.Transparent;
+            this.lblEmail_PhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblEmail_PhoneNumber.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lblEmail_PhoneNumber.Location = new System.Drawing.Point(28, 145);
+            this.lblEmail_PhoneNumber.Margin = new System.Windows.Forms.Padding(4);
+            this.lblEmail_PhoneNumber.Name = "lblEmail_PhoneNumber";
+            this.lblEmail_PhoneNumber.Size = new System.Drawing.Size(228, 26);
+            this.lblEmail_PhoneNumber.TabIndex = 2;
+            this.lblEmail_PhoneNumber.Text = "Email or Phone Number";
+            // 
+            // lblLoginToContinue
+            // 
+            this.lblLoginToContinue.BackColor = System.Drawing.Color.Transparent;
+            this.lblLoginToContinue.Font = new System.Drawing.Font("Tahoma", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLoginToContinue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
+            this.lblLoginToContinue.Location = new System.Drawing.Point(162, 71);
+            this.lblLoginToContinue.Margin = new System.Windows.Forms.Padding(4);
+            this.lblLoginToContinue.Name = "lblLoginToContinue";
+            this.lblLoginToContinue.Size = new System.Drawing.Size(282, 24);
+            this.lblLoginToContinue.TabIndex = 1;
+            this.lblLoginToContinue.Text = "Log in to continue to your account.";
+            this.lblLoginToContinue.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblLoginToContinue.Click += new System.EventHandler(this.lblLoginToContinue_Click);
+            // 
+            // lblWelcomeBack
+            // 
+            this.lblWelcomeBack.AutoSize = false;
+            this.lblWelcomeBack.BackColor = System.Drawing.Color.Transparent;
+            this.lblWelcomeBack.Font = new System.Drawing.Font("Tahoma", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblWelcomeBack.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
+            this.lblWelcomeBack.Location = new System.Drawing.Point(92, 21);
+            this.lblWelcomeBack.Margin = new System.Windows.Forms.Padding(5);
+            this.lblWelcomeBack.Name = "lblWelcomeBack";
+            this.lblWelcomeBack.Size = new System.Drawing.Size(436, 64);
+            this.lblWelcomeBack.TabIndex = 0;
+            this.lblWelcomeBack.Text = "Welcome Back!";
+            this.lblWelcomeBack.TextAlignment = System.Drawing.ContentAlignment.TopCenter;
+            // 
             // txtBoxPass
             // 
             this.txtBoxPass.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(222)))), ((int)(((byte)(217)))));
@@ -198,18 +250,6 @@
             this.txtBoxPass.TabIndex = 5;
             this.txtBoxPass.TextOffset = new System.Drawing.Point(8, 0);
             // 
-            // lblPass
-            // 
-            this.lblPass.BackColor = System.Drawing.Color.Transparent;
-            this.lblPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPass.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblPass.Location = new System.Drawing.Point(28, 271);
-            this.lblPass.Margin = new System.Windows.Forms.Padding(4);
-            this.lblPass.Name = "lblPass";
-            this.lblPass.Size = new System.Drawing.Size(93, 26);
-            this.lblPass.TabIndex = 4;
-            this.lblPass.Text = "Password";
-            // 
             // txtBoxEmail_PhoneNumber
             // 
             this.txtBoxEmail_PhoneNumber.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(222)))), ((int)(((byte)(217)))));
@@ -240,46 +280,6 @@
             this.txtBoxEmail_PhoneNumber.Size = new System.Drawing.Size(516, 65);
             this.txtBoxEmail_PhoneNumber.TabIndex = 3;
             this.txtBoxEmail_PhoneNumber.TextOffset = new System.Drawing.Point(8, 0);
-            // 
-            // lblEmail_PhoneNumber
-            // 
-            this.lblEmail_PhoneNumber.BackColor = System.Drawing.Color.Transparent;
-            this.lblEmail_PhoneNumber.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblEmail_PhoneNumber.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.lblEmail_PhoneNumber.Location = new System.Drawing.Point(28, 145);
-            this.lblEmail_PhoneNumber.Margin = new System.Windows.Forms.Padding(4);
-            this.lblEmail_PhoneNumber.Name = "lblEmail_PhoneNumber";
-            this.lblEmail_PhoneNumber.Size = new System.Drawing.Size(228, 26);
-            this.lblEmail_PhoneNumber.TabIndex = 2;
-            this.lblEmail_PhoneNumber.Text = "Email or Phone Number";
-            // 
-            // lblLoginToContinue
-            // 
-            this.lblLoginToContinue.BackColor = System.Drawing.Color.Transparent;
-            this.lblLoginToContinue.Font = new System.Drawing.Font("Microsoft Sans Serif", 11F);
-            this.lblLoginToContinue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
-            this.lblLoginToContinue.Location = new System.Drawing.Point(162, 71);
-            this.lblLoginToContinue.Margin = new System.Windows.Forms.Padding(4);
-            this.lblLoginToContinue.Name = "lblLoginToContinue";
-            this.lblLoginToContinue.Size = new System.Drawing.Size(278, 24);
-            this.lblLoginToContinue.TabIndex = 1;
-            this.lblLoginToContinue.Text = "Log in to continue to your account.";
-            this.lblLoginToContinue.TextAlignment = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lblLoginToContinue.Click += new System.EventHandler(this.lblLoginToContinue_Click);
-            // 
-            // lblWelcomeBack
-            // 
-            this.lblWelcomeBack.AutoSize = false;
-            this.lblWelcomeBack.BackColor = System.Drawing.Color.Transparent;
-            this.lblWelcomeBack.Font = new System.Drawing.Font("Tahoma", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblWelcomeBack.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
-            this.lblWelcomeBack.Location = new System.Drawing.Point(92, 21);
-            this.lblWelcomeBack.Margin = new System.Windows.Forms.Padding(5);
-            this.lblWelcomeBack.Name = "lblWelcomeBack";
-            this.lblWelcomeBack.Size = new System.Drawing.Size(436, 64);
-            this.lblWelcomeBack.TabIndex = 0;
-            this.lblWelcomeBack.Text = "Welcome Back!";
-            this.lblWelcomeBack.TextAlignment = System.Drawing.ContentAlignment.TopCenter;
             // 
             // ucBranding1
             // 

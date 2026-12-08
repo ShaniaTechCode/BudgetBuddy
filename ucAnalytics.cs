@@ -13,7 +13,8 @@ using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 
 namespace BudgetBuddy
-{
+{   
+
     public partial class ucAnalytics : UserControl
     {
         private CalculatorEngine calc = new CalculatorEngine();
@@ -367,7 +368,8 @@ namespace BudgetBuddy
 
                 lblTotalAmount.Text = FormatPeso(totals.Values.Sum());
                 lbl_TotalExpensesAmount.Text = FormatPeso(totals.Values.Sum());
-                
+
+
             }
             catch (Exception ex)
             {

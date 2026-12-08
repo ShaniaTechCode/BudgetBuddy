@@ -41,8 +41,6 @@ namespace BudgetBuddy
 
             //frmSettings settings = new frmSettings();
             //settings.Show();
-
-            
         }
 
         private void frmSplashScreen_Load(object sender, EventArgs e)
