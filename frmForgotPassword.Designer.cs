@@ -290,7 +290,6 @@
             this.Controls.Add(this.ucSideDesignLeft1);
             this.Name = "frmForgotPassword";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "frmForgotPassword";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.pnlForgetPassword.ResumeLayout(false);
             this.pnlForgetPassword.PerformLayout();
