@@ -53,7 +53,7 @@ namespace BudgetBuddy
                             txtBoxEmail_PhoneNumber.Text;
 
                         cmd.Parameters.Add("@Password", SqlDbType.VarChar).Value =
-                            frmLogin.HashPassword(txtBoxPass.Text);
+                            frmLogin.HashPassword(txtNewPassword.Text);
 
                         cmd.Parameters.Add("@FullName", SqlDbType.VarChar, 200).Value = txtBoxFullName.Text.Trim();
 
@@ -117,18 +117,18 @@ namespace BudgetBuddy
             lblLogIn.Cursor = Cursors.Hand;
             guna2HtmlLabel4.Cursor = Cursors.Hand;
             guna2HtmlLabel10.Cursor = Cursors.Hand;
-            txtBoxPass.UseSystemPasswordChar = true;
+            txtNewPassword.UseSystemPasswordChar = true;
             txtBoxConfirmPass.UseSystemPasswordChar = true;
         }
 
         private void btnLogIn_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(txtBoxFullName.Text) || string.IsNullOrEmpty(txtBoxEmail_PhoneNumber.Text) || string.IsNullOrEmpty(txtBoxUsername.Text) || string.IsNullOrEmpty(txtBoxPass.Text) || string.IsNullOrEmpty(txtBoxConfirmPass.Text))
+            if (string.IsNullOrEmpty(txtBoxFullName.Text) || string.IsNullOrEmpty(txtBoxEmail_PhoneNumber.Text) || string.IsNullOrEmpty(txtBoxUsername.Text) || string.IsNullOrEmpty(txtNewPassword.Text) || string.IsNullOrEmpty(txtBoxConfirmPass.Text))
             {
                 MessageBox.Show("Please fill in all the required fields.", "Incomplete Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (txtBoxPass.Text != txtBoxConfirmPass.Text)
+            if (txtNewPassword.Text != txtBoxConfirmPass.Text)
             {
                 MessageBox.Show("Passwords do not match. Please try again.", "Password Mismatch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;

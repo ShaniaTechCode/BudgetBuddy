@@ -10,7 +10,7 @@ namespace BudgetBuddy
     public class Conecction
     {
         private readonly string connectionString =
-            @"Data Source=ahxeng1101\SQLEXPRESS;Initial Catalog=db_BudgetBuddy;Integrated Security=True;TrustServerCertificate=true;";
+            @"Data Source=DESKTOP-ETQS2CA\SQLEXPRESS;Initial Catalog=db_BudgetBuddy;Integrated Security=True;TrustServerCertificate=true;";
 
         public SqlConnection GetSqlConnection()
         {

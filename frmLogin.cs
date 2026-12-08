@@ -118,5 +118,11 @@ namespace BudgetBuddy
             }
 
         }
+
+        private void lblForgotPass_Click(object sender, EventArgs e)
+        {
+            new frmForgotPassword().Show();
+            this.Close();
+        }
     }
 }
