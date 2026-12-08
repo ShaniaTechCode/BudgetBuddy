@@ -42,7 +42,7 @@ namespace BudgetBuddy
                             txtBoxEmail_PhoneNumber.Text;
 
                         cmd.Parameters.Add("@Password", SqlDbType.VarChar).Value =
-                            txtBoxPass.Text;
+                            frmLogin.HashPassword(txtBoxPass.Text);
 
                         cmd.Parameters.Add("@FullName", SqlDbType.VarChar).Value =
                             txtBoxFullName.Text;
