@@ -353,7 +353,7 @@
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(147, 26);
             this.lblPassword.TabIndex = 16;
-            this.lblPassword.Text = "New Password:";
+            this.lblPassword.Text = "Password:";
             // 
             // txtBoxUsername
             // 

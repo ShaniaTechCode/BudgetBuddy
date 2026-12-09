@@ -53,8 +53,7 @@ namespace BudgetBuddy
                         cmd.Parameters.Add("@Email", SqlDbType.VarChar).Value =
                             txtBoxEmail_PhoneNumber.Text;
 
-                        cmd.Parameters.Add("@Password", SqlDbType.VarChar).Value =
-                            frmLogin.HashPassword(txtNewPassword.Text);
+                        cmd.Parameters.Add("@Password", SqlDbType.VarChar).Value = txtNewPassword.Text;
 
                         cmd.Parameters.Add("@FullName", SqlDbType.VarChar, 200).Value = txtBoxFullName.Text.Trim();
 
