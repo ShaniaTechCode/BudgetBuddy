@@ -1,6 +1,4 @@
-﻿using BudgetBuddy;
-using Microsoft.VisualBasic;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,7 +8,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BudgetBuddy;
 using Microsoft.Data.SqlClient;
+using Microsoft.VisualBasic;
+using static BudgetBuddy.frmLogin;
 
 namespace BudgetBuddy
 {
@@ -62,6 +63,7 @@ namespace BudgetBuddy
             btnMinus.Click += (s, e) => OpBtn_click('-');
             btnMultiply.Click += (s, e) => OpBtn_click('*');
             btnDivide.Click += (s, e) => OpBtn_click('/');
+            btnPercent.Click += (s, e) => OpBtn_click('%');
         }
         //responsible for checking the numbers entered into the calculator and parsing/formatting them to display correctly
 
@@ -186,13 +188,20 @@ namespace BudgetBuddy
         {
             try
             {
-                string query = @"INSERT INTO ExpenseTable
+                /*string query = @"INSERT INTO ExpenseTable
                                     (ExpenseID, ExpenseName, ExpenseCategory, ExpenseDateCreated,
                                      UserID, ExpenseAmount, ExpenseStatus)
                                  VALUES
                                     ((SELECT ISNULL(MAX(ExpenseID), 0) + 1 FROM ExpenseTable WITH (UPDLOCK, HOLDLOCK)),
                                      @ExpenseName, @ExpenseCategory, @ExpenseDate,
-                                     @UserID, @ExpenseAmount, @ExpenseStatus)";
+                                     @UserID, @ExpenseAmount, @ExpenseStatus)";*/
+                string query = @"INSERT INTO ExpenseTable
+                    (ExpenseID, ExpenseName, ExpenseCategory, ExpenseDateCreated,
+                     UserID, ExpenseAmount, ExpenseStatus)
+                 VALUES
+                    ((SELECT ISNULL(MAX(ExpenseID), 0) + 1 FROM ExpenseTable WITH (UPDLOCK, HOLDLOCK)),
+                     @ExpenseName, @ExpenseCategory, @ExpenseDate,
+                     @UserID, @ExpenseAmount, @ExpenseStatus)";
 
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -200,7 +209,7 @@ namespace BudgetBuddy
                     cmd.Parameters.Add("@ExpenseName", SqlDbType.VarChar).Value = txtExpenseName.Text.Trim();
                     cmd.Parameters.Add("@ExpenseCategory", SqlDbType.VarChar).Value = cbCategory.SelectedItem.ToString();
                     cmd.Parameters.Add("@ExpenseDate", SqlDbType.Date).Value = dtpExpensesDate.Value.Date;
-                    cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = 1;
+                    cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = frmLogin.Session.UserID;
                     cmd.Parameters.Add("@ExpenseAmount", SqlDbType.Decimal).Value = amount;
                     cmd.Parameters.Add("@ExpenseStatus", SqlDbType.VarChar).Value = GetSelectedStatus();
 
@@ -226,7 +235,7 @@ namespace BudgetBuddy
                                      ExpenseDateCreated = @ExpenseDate,
                                      ExpenseAmount = @ExpenseAmount,
                                      ExpenseStatus = @ExpenseStatus
-                                 WHERE ExpenseID = @ExpenseID";
+                                 WHERE ExpenseID = @ExpenseID AND UserID = @uid";
 
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -237,6 +246,7 @@ namespace BudgetBuddy
                     cmd.Parameters.Add("@ExpenseAmount", SqlDbType.Decimal).Value = amount;
                     cmd.Parameters.Add("@ExpenseStatus", SqlDbType.VarChar).Value = GetSelectedStatus();
                     cmd.Parameters.Add("@ExpenseID", SqlDbType.Int).Value = expenseId;
+                    cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
 
                     conn.Open();
                     cmd.ExecuteNonQuery();
@@ -257,9 +267,11 @@ namespace BudgetBuddy
             {
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlCommand cmd = new SqlCommand(
-                    "DELETE FROM ExpenseTable WHERE ExpenseID = @ExpenseID", conn))
+                    "DELETE FROM ExpenseTable WHERE ExpenseID = @ExpenseID AND UserID = @uid", conn))
                 {
                     cmd.Parameters.Add("@ExpenseID", SqlDbType.Int).Value = expenseId;
+                    cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
+
                     conn.Open();
                     cmd.ExecuteNonQuery();
                 }
@@ -292,13 +304,15 @@ namespace BudgetBuddy
         {
             string query = @"SELECT
                     ISNULL(SUM(ExpenseAmount), 0) AS TotalExpenses,
-                    ISNULL(SUM(CASE WHEN CAST(ExpenseStatus AS VARCHAR(20)) = 'Completed' THEN ExpenseAmount ELSE 0 END), 0) AS CompletedExpenses,
-                    ISNULL(SUM(CASE WHEN CAST(ExpenseStatus AS VARCHAR(20)) = 'Planned' THEN ExpenseAmount ELSE 0 END), 0) AS PlannedExpenses
-                 FROM ExpenseTable";
+                    ISNULL(SUM(CASE WHEN CAST(ExpenseStatus AS VARCHAR(50)) = 'Completed' THEN ExpenseAmount ELSE 0 END), 0) AS CompletedExpenses,
+                    ISNULL(SUM(CASE WHEN CAST(ExpenseStatus AS VARCHAR(50)) = 'Planned' THEN ExpenseAmount ELSE 0 END), 0) AS PlannedExpenses
+                FROM ExpenseTable
+                WHERE UserID = @uid";
 
             using (SqlConnection conn = conecction.GetSqlConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
+                cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
                 conn.Open();
 
                 using (SqlDataReader reader = cmd.ExecuteReader())
@@ -324,11 +338,12 @@ namespace BudgetBuddy
                 // ExpenseID is selected so Edit/Delete know which row was clicked
                 // (it isn't shown because AutoGenerateColumns is false).
                 string query = @"SELECT ExpenseID, ExpenseName, ExpenseCategory, ExpenseAmount,
-                                        ExpenseDateCreated, ExpenseStatus
-                                 FROM ExpenseTable
-                                 WHERE CAST(ExpenseName AS VARCHAR(MAX)) LIKE @search
-                                   AND (@category = 'All' OR CAST(ExpenseCategory AS VARCHAR(MAX)) = @category)
-                                 ORDER BY ExpenseDateCreated DESC, ExpenseID DESC";
+                                      ExpenseDateCreated, ExpenseStatus
+                                FROM ExpenseTable
+                                WHERE UserID = @uid
+                                    AND ExpenseName LIKE @search
+                                    AND (@category = 'All' OR CAST(ExpenseCategory AS VARCHAR(100)) = @category)
+                                ORDER BY ExpenseDateCreated DESC, ExpenseID DESC";
 
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlDataAdapter da = new SqlDataAdapter(query, conn))
@@ -336,6 +351,7 @@ namespace BudgetBuddy
                     da.SelectCommand.Parameters.Add("@search", SqlDbType.VarChar).Value =
                         "%" + txtSearchExpense.Text.Trim() + "%";
                     da.SelectCommand.Parameters.Add("@category", SqlDbType.VarChar).Value = category;
+                    da.SelectCommand.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
 
                     DataTable dt = new DataTable();
                     da.Fill(dt);
@@ -417,6 +433,11 @@ namespace BudgetBuddy
             dgvExpenseList.RowHeadersVisible = false;
             btnAddExpense.Text = "Add Expense";
            
+        }
+
+        private void btnClearEntry_Click(object sender, EventArgs e)
+        {
+            txtboxDisplay.Text = calc.ClearEntry();
         }
         //reminder for other me to use this  to display on dashboard charts and graphs
         //public List<expense> GetExpenses() {return expenses;}

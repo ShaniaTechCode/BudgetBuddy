@@ -33,7 +33,6 @@ namespace BudgetBuddy
         {
             if (text.Contains("."))
                 return decimal.Parse(text, CultureInfo.InvariantCulture);
-
             return long.Parse(text, CultureInfo.InvariantCulture);
         }
 
@@ -53,6 +52,13 @@ namespace BudgetBuddy
             return a / b;
         }
 
+        public decimal Modulo(decimal a, decimal b)
+        {
+            if (b == 0)
+                throw new CalculatorException("Cannot divide by zero.");
+            return a % b;
+        }
+
         private decimal Compute(decimal a, decimal b, string op)
         {
             switch (op)
@@ -61,6 +67,7 @@ namespace BudgetBuddy
                 case "-": return Subtract(a, b);
                 case "*": return Multiply(a, b);
                 case "/": return Divide(a, b);
+                case "%": return Modulo(a, b);
                 default: throw new CalculatorException("Unknown operator.");
             }
         }
@@ -104,10 +111,74 @@ namespace BudgetBuddy
                 num2 = ParseNumber(display);
                 num1 = Compute(num1, num2, operation);
             }
-
             operation = op.ToString();
             display = operation;
             startNewNumber = true;
+            return display;
+        }
+
+        // Unary percent key:
+        //   50 %          -> 0.5
+        //   200 + 10 %    -> 10 becomes 20 (10% of 200)
+        //   200 * 10 %    -> 10 becomes 0.1
+        public string Percent()
+        {
+            decimal current;
+
+            if (operation == null)
+            {
+                // No pending operation: just convert to a fraction
+                current = ParseNumber(display) / 100m;
+                startNewNumber = true;   // next digit starts a fresh number
+            }
+            else
+            {
+                // If the second number hasn't been typed yet, use num1 as the operand
+                decimal value = startNewNumber ? num1 : ParseNumber(display);
+
+                if (operation == "+" || operation == "-")
+                    current = num1 * value / 100m;   // percentage of the first number
+                else
+                    current = value / 100m;          // for *, /, % just a fraction
+
+                startNewNumber = false;  // let Calculate() use this as the second number
+            }
+
+            display = FormatNumber(current);
+            return display;
+        }
+
+        // Removes the last character shown: 100 -> 10 -> 1 -> 0
+        // Also removes a pending operator, and edits a finished result.
+        public string ClearEntry()
+        {
+            if (startNewNumber)
+            {
+                if (operation != null)
+                {
+                    // Display shows an operator: remove it and go back to the first number
+                    operation = null;
+                    display = FormatNumber(num1);
+                    startNewNumber = false;
+                    return display;
+                }
+
+                // Display shows a result (e.g. after "=" ): make it editable
+                startNewNumber = false;
+            }
+
+            if (display.Length <= 1)
+            {
+                display = "0";
+            }
+            else
+            {
+                display = display.Substring(0, display.Length - 1);
+
+                // Handle leftovers such as "-" after removing the last digit of "-5"
+                if (display == "-")
+                    display = "0";
+            }
             return display;
         }
 
@@ -115,17 +186,14 @@ namespace BudgetBuddy
         {
             if (operation == null)
                 throw new CalculatorException("Please enter valid numbers and operator.");
-
             if (startNewNumber)
                 throw new CalculatorException("Please enter a second number.");
 
             num2 = ParseNumber(display);
             num3 = Compute(num1, num2, operation);
-
             num1 = num3;
             operation = null;
             startNewNumber = true;
-
             display = FormatNumber(num3);
             return display;
         }

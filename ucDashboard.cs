@@ -3,14 +3,15 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Globalization;
+using System.Windows.Forms.DataVisualization.Charting;
 using BudgetBuddy;
 using Microsoft.Data.SqlClient;
-using System.Windows.Forms.DataVisualization.Charting;
+using static BudgetBuddy.frmLogin;
 
 namespace BudgetBuddy
 {
@@ -55,6 +56,8 @@ namespace BudgetBuddy
             btnMinus.Click += (s, e) => OpBtn_click('-');
             btnMultiply.Click += (s, e) => OpBtn_click('*');
             btnDivide.Click += (s, e) => OpBtn_click('/');
+            btnPercent.Click += (s, e) => OpBtn_click('%');
+            
         }
 
         //responsible for the clear button click event
@@ -124,14 +127,17 @@ namespace BudgetBuddy
             try
             {
                 string query = @"SELECT
-                        ISNULL(SUM(CASE WHEN CAST(BudgetType AS VARCHAR(50)) = @spent THEN 0 ELSE BudgetAmount END), 0) AS TotalBudget,
-                        ISNULL(SUM(CASE WHEN CAST(BudgetType AS VARCHAR(50)) = @spent THEN BudgetAmount ELSE 0 END), 0) AS TotalSpent
-                     FROM BudgetTable";
+                                 ISNULL(SUM(CASE WHEN CAST(BudgetType AS VARCHAR(50)) = @spent THEN 0 ELSE BudgetAmount END), 0) AS TotalBudget,
+        ISNULL(SUM(CASE WHEN CAST(BudgetType AS VARCHAR(50)) = @spent THEN BudgetAmount ELSE 0 END), 0) AS TotalSpent
+     FROM BudgetTable
+     WHERE UserID = @uid";
+
 
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
                     cmd.Parameters.Add("@spent", SqlDbType.VarChar).Value = SpentType;
+                    cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
                     conn.Open();
 
                     using (SqlDataReader reader = cmd.ExecuteReader())
@@ -159,11 +165,13 @@ namespace BudgetBuddy
 
             try
             {
-                string query = "SELECT ISNULL(SUM(IncomeAmount), 0) FROM IncomeTable";
+                string query = "SELECT ISNULL(SUM(IncomeAmount), 0) FROM IncomeTable WHERE UserID = @uid";
+
 
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
+                    cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
                     conn.Open();
                     decimal totalIncome = Convert.ToDecimal(cmd.ExecuteScalar());
 
@@ -197,13 +205,15 @@ namespace BudgetBuddy
                 var totals = colors.Keys.ToDictionary(k => k, k => 0m);
 
                 string query = @"SELECT CAST(ExpenseCategory AS VARCHAR(50)) AS Category,
-                                SUM(ExpenseAmount) AS Total
-                         FROM ExpenseTable
-                         GROUP BY CAST(ExpenseCategory AS VARCHAR(50))";
+                        SUM(ExpenseAmount) AS Total
+                 FROM ExpenseTable
+                 WHERE UserID = @uid
+                 GROUP BY CAST(ExpenseCategory AS VARCHAR(50))";
 
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
+                    cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
                     conn.Open();
 
                     using (SqlDataReader reader = cmd.ExecuteReader())
@@ -270,15 +280,17 @@ namespace BudgetBuddy
                 ExpenseAmount AS Amount,
                 ExpenseDateCreated AS EntryDate,
                 CAST(ExpenseStatus AS VARCHAR(50)) AS Status,
-                'Expense' AS Kind
-            FROM ExpenseTable
-            UNION ALL
-            SELECT CAST(BudgetName AS VARCHAR(100)),
-                ISNULL(BudgetAmount, 0),
-                BudgetDateCreated,
-                CAST(BudgetType AS VARCHAR(50)),
-                'Budget'
-            FROM BudgetTable";
+        'Expense' AS Kind
+    FROM ExpenseTable
+    WHERE UserID = @uid
+    UNION ALL
+    SELECT CAST(BudgetName AS VARCHAR(100)),
+        ISNULL(BudgetAmount, 0),
+        BudgetDateCreated,
+        CAST(BudgetType AS VARCHAR(50)),
+        'Budget'
+    FROM BudgetTable
+    WHERE UserID = @uid";
         // This function recursively searches for the first control of type T within the given parent control and its children. It returns the first matching control found, or null if no match is found.
         private static T FindFirst<T>(Control parent) where T : Control
         {
@@ -367,6 +379,8 @@ namespace BudgetBuddy
             using (SqlConnection conn = conecction.GetSqlConnection())
             using (SqlDataAdapter da = new SqlDataAdapter(query, conn))
             {
+                da.SelectCommand.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
+
                 if (from.HasValue)
                     da.SelectCommand.Parameters.Add("@from", SqlDbType.Date).Value = from.Value.Date;
                 if (to.HasValue)
@@ -550,6 +564,11 @@ namespace BudgetBuddy
         private void btnViewAll_Click(object sender, EventArgs e)
         {
             MessageBox.Show("Functionality not implemented.", "Notice", MessageBoxButtons.OK,MessageBoxIcon.Warning);
+        }
+
+        private void btnClearEntry_Click(object sender, EventArgs e)
+        {
+            txtboxDisplay.Text = calc.ClearEntry();
         }
     }
 }

@@ -2,14 +2,15 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using Microsoft.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using BudgetBuddy;
+using Microsoft.Data.SqlClient;
 using Microsoft.VisualBasic;
+using static BudgetBuddy.frmLogin;
 
 
 namespace BudgetBuddy
@@ -44,6 +45,7 @@ namespace BudgetBuddy
             btnMinus.Click += (s, e) => OpBtn_click('-');
             btnMultiply.Click += (s, e) => OpBtn_click('*');
             btnDivide.Click += (s, e) => OpBtn_click('/');
+            btnPercent.Click += (s, e) => OpBtn_click('%');
         }
         private void ClearForm()
         {
@@ -88,13 +90,17 @@ namespace BudgetBuddy
             {
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 {
-                    string query = @"INSERT INTO BudgetTable
+                    /*string query = @"INSERT INTO BudgetTable
                     (BudgetID, BudgetName, BudgetAmount, BudgetPeriod,
                      BudgetType, BudgetDateCreated, UserID)
                  VALUES
                     ((SELECT ISNULL(MAX(BudgetID), 0) + 1 FROM BudgetTable WITH (UPDLOCK, HOLDLOCK)),
                      @BudgetName, @BudgetAmount, @BudgetPeriod,
-                     @BudgetType, @BudgetDateCreated, @UserID)";
+                     @BudgetType, @BudgetDateCreated, @UserID)";*/
+                    string query = @"INSERT INTO BudgetTable
+                    (BudgetID, BudgetName, BudgetAmount, BudgetPeriod, BudgetType, BudgetDateCreated, UserID)
+                    VALUES
+                    ((SELECT ISNULL(MAX(BudgetID), 0) + 1 FROM BudgetTable WITH (UPDLOCK, HOLDLOCK)), @BudgetName, @BudgetAmount, @BudgetPeriod, @BudgetType, @BudgetDateCreated, @UserID)";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
@@ -113,7 +119,7 @@ namespace BudgetBuddy
                         cmd.Parameters.Add("@BudgetDateCreated", SqlDbType.Date).Value =
                             DateTime.Now.Date;
 
-                        cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = 1;
+                        cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = Session.UserID;
 
                         conn.Open();
                         cmd.ExecuteNonQuery();
@@ -178,12 +184,14 @@ namespace BudgetBuddy
             string query = @"SELECT
                     ISNULL(SUM(CASE WHEN CAST(BudgetType AS VARCHAR(50)) = @spent THEN 0 ELSE BudgetAmount END), 0) AS TotalBudget,
                     ISNULL(SUM(CASE WHEN CAST(BudgetType AS VARCHAR(50)) = @spent THEN BudgetAmount ELSE 0 END), 0) AS TotalSpent
-                 FROM BudgetTable";
+                 FROM BudgetTable
+                 WHERE UserID = @uid";
 
             using (SqlConnection conn = conecction.GetSqlConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
                 cmd.Parameters.Add("@spent", SqlDbType.VarChar).Value = spentType;
+                cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
                 conn.Open();
 
                 using (SqlDataReader reader = cmd.ExecuteReader())
@@ -208,9 +216,10 @@ namespace BudgetBuddy
             {
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlCommand cmd = new SqlCommand(
-                    "DELETE FROM BudgetTable WHERE BudgetID = @BudgetID", conn))
+                    "DELETE FROM BudgetTable WHERE BudgetID = @BudgetID AND UserID = @uid", conn))
                 {
                     cmd.Parameters.Add("@BudgetID", SqlDbType.Int).Value = budgetId;
+                    cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
                     conn.Open();
                     cmd.ExecuteNonQuery();
                 }
@@ -230,16 +239,21 @@ namespace BudgetBuddy
         {
             try
             {
-                string query = @"SELECT BudgetID, BudgetName, BudgetAmount, BudgetPeriod, BudgetType, BudgetDateCreated
+                /*string query = @"SELECT BudgetID, BudgetName, BudgetAmount, BudgetPeriod, BudgetType, BudgetDateCreated
                  FROM BudgetTable
                  WHERE BudgetName LIKE @search
-                 ORDER BY BudgetDateCreated DESC, BudgetID DESC";
+                 ORDER BY BudgetDateCreated DESC, BudgetID DESC";*/
+                string query = @"SELECT BudgetID, BudgetName, BudgetAmount, BudgetPeriod, BudgetType, BudgetDateCreated
+                FROM BudgetTable
+                WHERE UserID = @uid AND BudgetName LIKE @search
+                ORDER BY BudgetDateCreated DESC, BudgetID DESC";
 
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlDataAdapter da = new SqlDataAdapter(query, conn))
                 {
                     da.SelectCommand.Parameters.Add("@search", SqlDbType.VarChar).Value =
                         "%" + txtSearchBudget.Text.Trim() + "%";
+                    da.SelectCommand.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
 
                     DataTable dt = new DataTable();
                     da.Fill(dt);
@@ -328,7 +342,7 @@ namespace BudgetBuddy
                                  BudgetAmount = @BudgetAmount,
                                  BudgetPeriod = @BudgetPeriod,
                                  BudgetType = @BudgetType
-                             WHERE BudgetID = @BudgetID";
+                             WHERE BudgetID = @BudgetID AND UserID = @uid";
 
                     using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
@@ -338,6 +352,7 @@ namespace BudgetBuddy
                         cmd.Parameters.Add("@BudgetType", SqlDbType.VarChar).Value =
                             rbExpected.Checked ? rbExpected.Text : guna2RadioButton1.Checked ? guna2RadioButton1.Text : string.Empty;
                         cmd.Parameters.Add("@BudgetID", SqlDbType.Int).Value = budgetId;
+                        cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
 
                         conn.Open();
                         cmd.ExecuteNonQuery();
@@ -394,6 +409,11 @@ namespace BudgetBuddy
         private void Nbtn_click(object sender, EventArgs e)
         {
             txtboxDisplay.Text = calc.InputDigit(((Control)sender).Text);
+        }
+
+        private void btnClearEntry_Click(object sender, EventArgs e)
+        {
+            txtboxDisplay.Text = calc.ClearEntry();
         }
     }
 }

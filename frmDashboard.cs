@@ -1,5 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -9,6 +8,8 @@ using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using static BudgetBuddy.frmLogin;
 using static BudgetBuddy.ucAccount;
 
 namespace BudgetBuddy
@@ -123,8 +124,19 @@ namespace BudgetBuddy
 
             CurrentUser.Clear();
 
+            Session.UserID = 0;
             new frmSplashScreen().Show();
             this.Close();
+        }
+
+        private void pnlMainContent_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void frmDashboard_Load(object sender, EventArgs e)
+        {
+            frmLogin.Session.UserID = CurrentUser.UserID;
         }
     }
 }

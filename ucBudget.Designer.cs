@@ -876,6 +876,7 @@
             this.btnClearEntry.Size = new System.Drawing.Size(73, 36);
             this.btnClearEntry.TabIndex = 3;
             this.btnClearEntry.Text = "CE";
+            this.btnClearEntry.Click += new System.EventHandler(this.btnClearEntry_Click);
             // 
             // btnClear
             // 

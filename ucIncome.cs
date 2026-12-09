@@ -1,5 +1,4 @@
-﻿using BudgetBuddy;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,7 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BudgetBuddy;
 using Microsoft.Data.SqlClient;
+using static BudgetBuddy.frmLogin;
 namespace BudgetBuddy
 {
     public partial class ucIncome : UserControl
@@ -58,6 +59,7 @@ namespace BudgetBuddy
             btnMinus.Click += (s, e) => OpBtn_click('-');
             btnMultiply.Click += (s, e) => OpBtn_click('*');
             btnDivide.Click += (s, e) => OpBtn_click('/');
+            btnPercent.Click += (s, e) => OpBtn_click('%');
         }
 
         //responsible for the clear button click event
@@ -188,13 +190,17 @@ namespace BudgetBuddy
         {
             try
             {
-                string query = @"INSERT INTO IncomeTable
+                /*string query = @"INSERT INTO IncomeTable
                                     (IncomeID, IncomeName, IncomePeriod, IncomeDateCreated,
                                      UserID, IncomeAmount, IncomeStatus)
                                  VALUES
                                     ((SELECT ISNULL(MAX(IncomeID), 0) + 1 FROM IncomeTable WITH (UPDLOCK, HOLDLOCK)),
                                      @IncomeName, @IncomePeriod, @IncomeDate,
-                                     @UserID, @IncomeAmount, @IncomeStatus)";
+                                     @UserID, @IncomeAmount, @IncomeStatus)";*/
+                string query = @"INSERT INTO IncomeTable
+                                    (IncomeID, IncomeName, IncomePeriod, IncomeDateCreated, UserID, IncomeAmount, IncomeStatus)
+                                VALUES
+                                    ((SELECT ISNULL(MAX(IncomeID), 0) + 1 FROM IncomeTable WITH (UPDLOCK, HOLDLOCK)),@IncomeName, @IncomePeriod, @IncomeDate, @UserID, @IncomeAmount, @IncomeStatus)";
 
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -202,7 +208,7 @@ namespace BudgetBuddy
                     cmd.Parameters.Add("@IncomeName", SqlDbType.VarChar).Value = txtSourceOfIncome.Text.Trim();
                     cmd.Parameters.Add("@IncomePeriod", SqlDbType.VarChar).Value = cbIncomePeriod.SelectedItem.ToString();
                     cmd.Parameters.Add("@IncomeDate", SqlDbType.Date).Value = dtpIncomeDate.Value.Date;
-                    cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = 1;
+                    cmd.Parameters.Add("@UserID", SqlDbType.Int).Value = Session.UserID;
                     cmd.Parameters.Add("@IncomeAmount", SqlDbType.Decimal).Value = amount;
                     cmd.Parameters.Add("@IncomeStatus", SqlDbType.VarChar).Value = GetSelectedStatus();
 
@@ -229,7 +235,7 @@ namespace BudgetBuddy
                                      IncomeDateCreated = @IncomeDate,
                                      IncomeAmount = @IncomeAmount,
                                      IncomeStatus = @IncomeStatus
-                                 WHERE IncomeID = @IncomeID";
+                                 WHERE IncomeID = @IncomeID AND UserID = @uid";
 
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlCommand cmd = new SqlCommand(query, conn))
@@ -240,6 +246,7 @@ namespace BudgetBuddy
                     cmd.Parameters.Add("@IncomeAmount", SqlDbType.Decimal).Value = amount;
                     cmd.Parameters.Add("@IncomeStatus", SqlDbType.VarChar).Value = GetSelectedStatus();
                     cmd.Parameters.Add("@IncomeID", SqlDbType.Int).Value = incomeId;
+                    cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
 
                     conn.Open();
                     cmd.ExecuteNonQuery();
@@ -259,9 +266,10 @@ namespace BudgetBuddy
             {
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlCommand cmd = new SqlCommand(
-                    "DELETE FROM IncomeTable WHERE IncomeID = @IncomeID", conn))
+                    "DELETE FROM IncomeTable WHERE IncomeID = @IncomeID AND UserID = @uid", conn))
                 {
                     cmd.Parameters.Add("@IncomeID", SqlDbType.Int).Value = incomeId;
+                    cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
                     conn.Open();
                     cmd.ExecuteNonQuery();
                 }
@@ -296,11 +304,13 @@ namespace BudgetBuddy
                     ISNULL(SUM(IncomeAmount), 0) AS TotalIncome,
                     ISNULL(SUM(CASE WHEN CAST(IncomeStatus AS VARCHAR(20)) = 'Received' THEN IncomeAmount ELSE 0 END), 0) AS ReceivedIncome,
                     ISNULL(SUM(CASE WHEN CAST(IncomeStatus AS VARCHAR(20)) = 'Expected' THEN IncomeAmount ELSE 0 END), 0) AS ExpectedIncome
-                 FROM IncomeTable";
+                   FROM IncomeTable
+                   WHERE UserID = @uid";
 
             using (SqlConnection conn = conecction.GetSqlConnection())
             using (SqlCommand cmd = new SqlCommand(query, conn))
             {
+                cmd.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
                 conn.Open();
 
                 using (SqlDataReader reader = cmd.ExecuteReader())
@@ -321,17 +331,22 @@ namespace BudgetBuddy
             {
                 // IncomeID is selected so Edit/Delete know which row was clicked
                 // (it isn't shown because AutoGenerateColumns is false).
-                string query = @"SELECT IncomeID, IncomeName, IncomeAmount, IncomePeriod,
+                /*string query = @"SELECT IncomeID, IncomeName, IncomeAmount, IncomePeriod,
                                         IncomeDateCreated, IncomeStatus
                                  FROM IncomeTable
                                  WHERE CAST(IncomeName AS VARCHAR(MAX)) LIKE @search
-                                 ORDER BY IncomeDateCreated DESC, IncomeID DESC";
-
+                                 ORDER BY IncomeDateCreated DESC, IncomeID DESC";*/
+                string query = @"SELECT IncomeID, IncomeName, IncomeAmount, IncomePeriod,
+                        IncomeDateCreated, IncomeStatus
+                 FROM IncomeTable
+                 WHERE UserID = @uid AND IncomeName LIKE @search
+                 ORDER BY IncomeDateCreated DESC, IncomeID DESC";
                 using (SqlConnection conn = conecction.GetSqlConnection())
                 using (SqlDataAdapter da = new SqlDataAdapter(query, conn))
                 {
                     da.SelectCommand.Parameters.Add("@search", SqlDbType.VarChar).Value =
                         "%" + txtSearchIncome.Text.Trim() + "%";
+                    da.SelectCommand.Parameters.Add("@uid", SqlDbType.Int).Value = Session.UserID;
 
                     DataTable dt = new DataTable();
                     da.Fill(dt);
@@ -397,6 +412,11 @@ namespace BudgetBuddy
                 if (result == DialogResult.Yes)
                     DeleteIncome(incomeId);
             }
+        }
+
+        private void btnClearEntry_Click(object sender, EventArgs e)
+        {
+            txtboxDisplay.Text = calc.ClearEntry();
         }
     }
 }

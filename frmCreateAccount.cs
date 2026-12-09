@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
+using static BudgetBuddy.ucAccount;
 
 namespace BudgetBuddy
 {
@@ -61,6 +62,7 @@ namespace BudgetBuddy
 
                         conn.Open();
                         cmd.ExecuteNonQuery();
+                        frmLogin.Session.UserID = CurrentUser.UserID;
                     }
                 }
                 return true;
@@ -145,6 +147,7 @@ namespace BudgetBuddy
             DialogResult result = MessageBox.Show("Account created successfully! You can now proceed to the system.", "Account Created", MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
             if (result == DialogResult.OK)
             {
+                frmLogin.Session.UserID = CurrentUser.UserID;
                 frmDashboard dashboard = new frmDashboard();
                 dashboard.Show();
                 this.Close();
@@ -153,6 +156,7 @@ namespace BudgetBuddy
             {
                this.Show();
             }
+            
         }
 
         private void lblLogIn_Click(object sender, EventArgs e)

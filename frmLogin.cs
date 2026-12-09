@@ -19,6 +19,11 @@ namespace BudgetBuddy
     public partial class frmLogin : Form
     {
         private Conecction conecction = new Conecction();
+
+        public static class Session
+        {
+            public static int UserID { get; set; }
+        }
         public frmLogin()
         {
             InitializeComponent();
@@ -104,7 +109,7 @@ namespace BudgetBuddy
             {
                 if (ValidateLogin(input, pass))
                 {
-                    
+                    Session.UserID = CurrentUser.UserID;
                     new frmDashboard().Show();
                     this.Close();
                 }

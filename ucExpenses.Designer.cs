@@ -41,6 +41,7 @@
             this.lblExpensesDescription = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblExpensestitle = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.pnlTotalExpenses = new Guna.UI2.WinForms.Guna2Panel();
+            this.picExpensesIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             this.lblTotalExpenses_Amount = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblTotalExpenses = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.pnlAddIncome = new Guna.UI2.WinForms.Guna2Panel();
@@ -86,28 +87,28 @@
             this.colAmount = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colExpenseStatus = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colEdit = new System.Windows.Forms.DataGridViewImageColumn();
+            this.colDelete = new System.Windows.Forms.DataGridViewImageColumn();
             this.cbFilterCategory = new Guna.UI2.WinForms.Guna2ComboBox();
             this.pnlExpenseList = new Guna.UI2.WinForms.Guna2Panel();
+            this.txtSearchExpense = new Guna.UI2.WinForms.Guna2TextBox();
             this.lblExpenseList = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.pnlIExpensesHeader = new Guna.UI2.WinForms.Guna2Panel();
+            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
             this.pnlExpensesOverview = new Guna.UI2.WinForms.Guna2Panel();
             this.lblPlannedExpenses_Amount = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblPlannedExpenses = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            this.picPlannedExpensesIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             this.guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
+            this.picCompletedExpensesIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             this.lblExpensesByCategory = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblCompletedExpenses_Amount = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.lblCompletedExpenses = new Guna.UI2.WinForms.Guna2HtmlLabel();
             this.dataGridViewImageColumn1 = new System.Windows.Forms.DataGridViewImageColumn();
             this.dataGridViewImageColumn2 = new System.Windows.Forms.DataGridViewImageColumn();
-            this.picPlannedExpensesIcon = new Guna.UI2.WinForms.Guna2PictureBox();
-            this.picCompletedExpensesIcon = new Guna.UI2.WinForms.Guna2PictureBox();
-            this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
             this.btnCalculator = new Guna.UI2.WinForms.Guna2Button();
-            this.txtSearchExpense = new Guna.UI2.WinForms.Guna2TextBox();
-            this.colEdit = new System.Windows.Forms.DataGridViewImageColumn();
-            this.colDelete = new System.Windows.Forms.DataGridViewImageColumn();
-            this.picExpensesIcon = new Guna.UI2.WinForms.Guna2PictureBox();
             this.pnlTotalExpenses.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picExpensesIcon)).BeginInit();
             this.pnlAddIncome.SuspendLayout();
             this.pnlCalcu.SuspendLayout();
             this.pnlCalcuHeader.SuspendLayout();
@@ -117,7 +118,6 @@
             this.pnlExpensesOverview.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picPlannedExpensesIcon)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picCompletedExpensesIcon)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picExpensesIcon)).BeginInit();
             this.SuspendLayout();
             // 
             // lblExpensesDescription
@@ -126,7 +126,7 @@
             this.lblExpensesDescription.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExpensesDescription.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
             this.lblExpensesDescription.Location = new System.Drawing.Point(21, 76);
-            this.lblExpensesDescription.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblExpensesDescription.Margin = new System.Windows.Forms.Padding(4);
             this.lblExpensesDescription.Name = "lblExpensesDescription";
             this.lblExpensesDescription.Size = new System.Drawing.Size(364, 31);
             this.lblExpensesDescription.TabIndex = 15;
@@ -138,7 +138,7 @@
             this.lblExpensestitle.Font = new System.Drawing.Font("Tahoma", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExpensestitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
             this.lblExpensestitle.Location = new System.Drawing.Point(20, 22);
-            this.lblExpensestitle.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblExpensestitle.Margin = new System.Windows.Forms.Padding(4);
             this.lblExpensestitle.Name = "lblExpensestitle";
             this.lblExpensestitle.Size = new System.Drawing.Size(219, 58);
             this.lblExpensestitle.TabIndex = 14;
@@ -152,18 +152,31 @@
             this.pnlTotalExpenses.Controls.Add(this.lblTotalExpenses);
             this.pnlTotalExpenses.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
             this.pnlTotalExpenses.Location = new System.Drawing.Point(27, 180);
-            this.pnlTotalExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlTotalExpenses.Margin = new System.Windows.Forms.Padding(4);
             this.pnlTotalExpenses.Name = "pnlTotalExpenses";
             this.pnlTotalExpenses.ShadowDecoration.Parent = this.pnlTotalExpenses;
             this.pnlTotalExpenses.Size = new System.Drawing.Size(535, 191);
             this.pnlTotalExpenses.TabIndex = 5;
+            // 
+            // picExpensesIcon
+            // 
+            this.picExpensesIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picExpensesIcon.Image = global::BudgetBuddy.Properties.Resources.summaryCardExpenses;
+            this.picExpensesIcon.Location = new System.Drawing.Point(19, 32);
+            this.picExpensesIcon.Margin = new System.Windows.Forms.Padding(4);
+            this.picExpensesIcon.Name = "picExpensesIcon";
+            this.picExpensesIcon.ShadowDecoration.Parent = this.picExpensesIcon;
+            this.picExpensesIcon.Size = new System.Drawing.Size(137, 111);
+            this.picExpensesIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picExpensesIcon.TabIndex = 0;
+            this.picExpensesIcon.TabStop = false;
             // 
             // lblTotalExpenses_Amount
             // 
             this.lblTotalExpenses_Amount.BackColor = System.Drawing.Color.Transparent;
             this.lblTotalExpenses_Amount.Font = new System.Drawing.Font("Tahoma", 27F, System.Drawing.FontStyle.Bold);
             this.lblTotalExpenses_Amount.Location = new System.Drawing.Point(173, 81);
-            this.lblTotalExpenses_Amount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblTotalExpenses_Amount.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotalExpenses_Amount.Name = "lblTotalExpenses_Amount";
             this.lblTotalExpenses_Amount.Size = new System.Drawing.Size(134, 56);
             this.lblTotalExpenses_Amount.TabIndex = 1;
@@ -175,7 +188,7 @@
             this.lblTotalExpenses.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalExpenses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.lblTotalExpenses.Location = new System.Drawing.Point(173, 41);
-            this.lblTotalExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblTotalExpenses.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotalExpenses.Name = "lblTotalExpenses";
             this.lblTotalExpenses.Size = new System.Drawing.Size(138, 26);
             this.lblTotalExpenses.TabIndex = 0;
@@ -199,7 +212,7 @@
             this.pnlAddIncome.Controls.Add(this.lblAddExpenses);
             this.pnlAddIncome.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
             this.pnlAddIncome.Location = new System.Drawing.Point(1029, 421);
-            this.pnlAddIncome.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlAddIncome.Margin = new System.Windows.Forms.Padding(4);
             this.pnlAddIncome.Name = "pnlAddIncome";
             this.pnlAddIncome.ShadowDecoration.Parent = this.pnlAddIncome;
             this.pnlAddIncome.Size = new System.Drawing.Size(539, 672);
@@ -216,7 +229,7 @@
             this.rbCompleted.CheckedState.InnerOffset = -4;
             this.rbCompleted.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rbCompleted.Location = new System.Drawing.Point(223, 529);
-            this.rbCompleted.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.rbCompleted.Margin = new System.Windows.Forms.Padding(4);
             this.rbCompleted.Name = "rbCompleted";
             this.rbCompleted.Size = new System.Drawing.Size(127, 28);
             this.rbCompleted.TabIndex = 28;
@@ -239,7 +252,7 @@
             this.rbPlanned.CheckedState.InnerOffset = -4;
             this.rbPlanned.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.rbPlanned.Location = new System.Drawing.Point(95, 529);
-            this.rbPlanned.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.rbPlanned.Margin = new System.Windows.Forms.Padding(4);
             this.rbPlanned.Name = "rbPlanned";
             this.rbPlanned.Size = new System.Drawing.Size(102, 28);
             this.rbPlanned.TabIndex = 27;
@@ -258,7 +271,7 @@
             this.lblExpenseStatus.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExpenseStatus.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblExpenseStatus.Location = new System.Drawing.Point(51, 502);
-            this.lblExpenseStatus.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblExpenseStatus.Margin = new System.Windows.Forms.Padding(4);
             this.lblExpenseStatus.Name = "lblExpenseStatus";
             this.lblExpenseStatus.Size = new System.Drawing.Size(164, 31);
             this.lblExpenseStatus.TabIndex = 26;
@@ -275,7 +288,7 @@
             this.dtpExpensesDate.Format = System.Windows.Forms.DateTimePickerFormat.Long;
             this.dtpExpensesDate.HoverState.Parent = this.dtpExpensesDate;
             this.dtpExpensesDate.Location = new System.Drawing.Point(51, 436);
-            this.dtpExpensesDate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dtpExpensesDate.Margin = new System.Windows.Forms.Padding(4);
             this.dtpExpensesDate.MaxDate = new System.DateTime(9998, 12, 31, 0, 0, 0, 0);
             this.dtpExpensesDate.MinDate = new System.DateTime(1753, 1, 1, 0, 0, 0, 0);
             this.dtpExpensesDate.Name = "dtpExpensesDate";
@@ -291,7 +304,7 @@
             this.lblCategory.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblCategory.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblCategory.Location = new System.Drawing.Point(52, 202);
-            this.lblCategory.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblCategory.Margin = new System.Windows.Forms.Padding(4);
             this.lblCategory.Name = "lblCategory";
             this.lblCategory.Size = new System.Drawing.Size(117, 31);
             this.lblCategory.TabIndex = 24;
@@ -319,7 +332,7 @@
             "Others"});
             this.cbCategory.ItemsAppearance.Parent = this.cbCategory;
             this.cbCategory.Location = new System.Drawing.Point(51, 238);
-            this.cbCategory.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbCategory.Margin = new System.Windows.Forms.Padding(4);
             this.cbCategory.Name = "cbCategory";
             this.cbCategory.ShadowDecoration.Parent = this.cbCategory;
             this.cbCategory.Size = new System.Drawing.Size(396, 46);
@@ -335,7 +348,7 @@
             this.btnAddExpense.ForeColor = System.Drawing.Color.White;
             this.btnAddExpense.HoverState.Parent = this.btnAddExpense;
             this.btnAddExpense.Location = new System.Drawing.Point(48, 575);
-            this.btnAddExpense.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAddExpense.Margin = new System.Windows.Forms.Padding(4);
             this.btnAddExpense.Name = "btnAddExpense";
             this.btnAddExpense.ShadowDecoration.Parent = this.btnAddExpense;
             this.btnAddExpense.Size = new System.Drawing.Size(392, 55);
@@ -408,7 +421,7 @@
             this.lblIncomeDate.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblIncomeDate.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblIncomeDate.Location = new System.Drawing.Point(48, 410);
-            this.lblIncomeDate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblIncomeDate.Margin = new System.Windows.Forms.Padding(4);
             this.lblIncomeDate.Name = "lblIncomeDate";
             this.lblIncomeDate.Size = new System.Drawing.Size(65, 31);
             this.lblIncomeDate.TabIndex = 17;
@@ -421,7 +434,7 @@
             this.lblAmountExpenses.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAmountExpenses.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblAmountExpenses.Location = new System.Drawing.Point(51, 305);
-            this.lblAmountExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblAmountExpenses.Margin = new System.Windows.Forms.Padding(4);
             this.lblAmountExpenses.Name = "lblAmountExpenses";
             this.lblAmountExpenses.Size = new System.Drawing.Size(119, 31);
             this.lblAmountExpenses.TabIndex = 13;
@@ -434,7 +447,7 @@
             this.lblExpenseName.Font = new System.Drawing.Font("Tahoma", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblExpenseName.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblExpenseName.Location = new System.Drawing.Point(51, 97);
-            this.lblExpenseName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblExpenseName.Margin = new System.Windows.Forms.Padding(4);
             this.lblExpenseName.Name = "lblExpenseName";
             this.lblExpenseName.Size = new System.Drawing.Size(200, 31);
             this.lblExpenseName.TabIndex = 11;
@@ -446,7 +459,7 @@
             this.lblAddExpenses.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAddExpenses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.lblAddExpenses.Location = new System.Drawing.Point(172, 32);
-            this.lblAddExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblAddExpenses.Margin = new System.Windows.Forms.Padding(4);
             this.lblAddExpenses.Name = "lblAddExpenses";
             this.lblAddExpenses.Size = new System.Drawing.Size(143, 26);
             this.lblAddExpenses.TabIndex = 1;
@@ -478,7 +491,7 @@
             this.pnlCalcu.Controls.Add(this.txtboxDisplay);
             this.pnlCalcu.Controls.Add(this.pnlCalcuHeader);
             this.pnlCalcu.Location = new System.Drawing.Point(1029, 1126);
-            this.pnlCalcu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCalcu.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCalcu.Name = "pnlCalcu";
             this.pnlCalcu.ShadowDecoration.Parent = this.pnlCalcu;
             this.pnlCalcu.Size = new System.Drawing.Size(335, 320);
@@ -493,7 +506,7 @@
             this.btnEqual.ForeColor = System.Drawing.Color.Black;
             this.btnEqual.HoverState.Parent = this.btnEqual;
             this.btnEqual.Location = new System.Drawing.Point(251, 271);
-            this.btnEqual.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnEqual.Margin = new System.Windows.Forms.Padding(4);
             this.btnEqual.Name = "btnEqual";
             this.btnEqual.ShadowDecoration.Parent = this.btnEqual;
             this.btnEqual.Size = new System.Drawing.Size(73, 36);
@@ -510,7 +523,7 @@
             this.btnDecimal.ForeColor = System.Drawing.Color.Black;
             this.btnDecimal.HoverState.Parent = this.btnDecimal;
             this.btnDecimal.Location = new System.Drawing.Point(169, 271);
-            this.btnDecimal.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDecimal.Margin = new System.Windows.Forms.Padding(4);
             this.btnDecimal.Name = "btnDecimal";
             this.btnDecimal.ShadowDecoration.Parent = this.btnDecimal;
             this.btnDecimal.Size = new System.Drawing.Size(73, 36);
@@ -526,7 +539,7 @@
             this.btn0.ForeColor = System.Drawing.Color.Black;
             this.btn0.HoverState.Parent = this.btn0;
             this.btn0.Location = new System.Drawing.Point(8, 271);
-            this.btn0.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn0.Margin = new System.Windows.Forms.Padding(4);
             this.btn0.Name = "btn0";
             this.btn0.ShadowDecoration.Parent = this.btn0;
             this.btn0.Size = new System.Drawing.Size(155, 36);
@@ -542,7 +555,7 @@
             this.btnAdd.ForeColor = System.Drawing.Color.Black;
             this.btnAdd.HoverState.Parent = this.btnAdd;
             this.btnAdd.Location = new System.Drawing.Point(251, 228);
-            this.btnAdd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(4);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.ShadowDecoration.Parent = this.btnAdd;
             this.btnAdd.Size = new System.Drawing.Size(73, 36);
@@ -558,7 +571,7 @@
             this.btnMinus.ForeColor = System.Drawing.Color.Black;
             this.btnMinus.HoverState.Parent = this.btnMinus;
             this.btnMinus.Location = new System.Drawing.Point(251, 185);
-            this.btnMinus.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMinus.Margin = new System.Windows.Forms.Padding(4);
             this.btnMinus.Name = "btnMinus";
             this.btnMinus.ShadowDecoration.Parent = this.btnMinus;
             this.btnMinus.Size = new System.Drawing.Size(73, 36);
@@ -574,7 +587,7 @@
             this.btnMultiply.ForeColor = System.Drawing.Color.Black;
             this.btnMultiply.HoverState.Parent = this.btnMultiply;
             this.btnMultiply.Location = new System.Drawing.Point(249, 142);
-            this.btnMultiply.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMultiply.Margin = new System.Windows.Forms.Padding(4);
             this.btnMultiply.Name = "btnMultiply";
             this.btnMultiply.ShadowDecoration.Parent = this.btnMultiply;
             this.btnMultiply.Size = new System.Drawing.Size(73, 36);
@@ -590,7 +603,7 @@
             this.btn3.ForeColor = System.Drawing.Color.Black;
             this.btn3.HoverState.Parent = this.btn3;
             this.btn3.Location = new System.Drawing.Point(169, 228);
-            this.btn3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn3.Margin = new System.Windows.Forms.Padding(4);
             this.btn3.Name = "btn3";
             this.btn3.ShadowDecoration.Parent = this.btn3;
             this.btn3.Size = new System.Drawing.Size(73, 36);
@@ -606,7 +619,7 @@
             this.btn6.ForeColor = System.Drawing.Color.Black;
             this.btn6.HoverState.Parent = this.btn6;
             this.btn6.Location = new System.Drawing.Point(169, 186);
-            this.btn6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn6.Margin = new System.Windows.Forms.Padding(4);
             this.btn6.Name = "btn6";
             this.btn6.ShadowDecoration.Parent = this.btn6;
             this.btn6.Size = new System.Drawing.Size(73, 36);
@@ -622,7 +635,7 @@
             this.btn9.ForeColor = System.Drawing.Color.Black;
             this.btn9.HoverState.Parent = this.btn9;
             this.btn9.Location = new System.Drawing.Point(169, 143);
-            this.btn9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn9.Margin = new System.Windows.Forms.Padding(4);
             this.btn9.Name = "btn9";
             this.btn9.ShadowDecoration.Parent = this.btn9;
             this.btn9.Size = new System.Drawing.Size(73, 36);
@@ -638,7 +651,7 @@
             this.btn2.ForeColor = System.Drawing.Color.Black;
             this.btn2.HoverState.Parent = this.btn2;
             this.btn2.Location = new System.Drawing.Point(89, 229);
-            this.btn2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn2.Margin = new System.Windows.Forms.Padding(4);
             this.btn2.Name = "btn2";
             this.btn2.ShadowDecoration.Parent = this.btn2;
             this.btn2.Size = new System.Drawing.Size(73, 36);
@@ -654,7 +667,7 @@
             this.btn5.ForeColor = System.Drawing.Color.Black;
             this.btn5.HoverState.Parent = this.btn5;
             this.btn5.Location = new System.Drawing.Point(89, 186);
-            this.btn5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn5.Margin = new System.Windows.Forms.Padding(4);
             this.btn5.Name = "btn5";
             this.btn5.ShadowDecoration.Parent = this.btn5;
             this.btn5.Size = new System.Drawing.Size(73, 36);
@@ -670,7 +683,7 @@
             this.btn8.ForeColor = System.Drawing.Color.Black;
             this.btn8.HoverState.Parent = this.btn8;
             this.btn8.Location = new System.Drawing.Point(89, 143);
-            this.btn8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn8.Margin = new System.Windows.Forms.Padding(4);
             this.btn8.Name = "btn8";
             this.btn8.ShadowDecoration.Parent = this.btn8;
             this.btn8.Size = new System.Drawing.Size(73, 36);
@@ -686,7 +699,7 @@
             this.btn1.ForeColor = System.Drawing.Color.Black;
             this.btn1.HoverState.Parent = this.btn1;
             this.btn1.Location = new System.Drawing.Point(8, 228);
-            this.btn1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn1.Margin = new System.Windows.Forms.Padding(4);
             this.btn1.Name = "btn1";
             this.btn1.ShadowDecoration.Parent = this.btn1;
             this.btn1.Size = new System.Drawing.Size(73, 36);
@@ -702,7 +715,7 @@
             this.btn4.ForeColor = System.Drawing.Color.Black;
             this.btn4.HoverState.Parent = this.btn4;
             this.btn4.Location = new System.Drawing.Point(8, 185);
-            this.btn4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn4.Margin = new System.Windows.Forms.Padding(4);
             this.btn4.Name = "btn4";
             this.btn4.ShadowDecoration.Parent = this.btn4;
             this.btn4.Size = new System.Drawing.Size(73, 36);
@@ -718,7 +731,7 @@
             this.btn7.ForeColor = System.Drawing.Color.Black;
             this.btn7.HoverState.Parent = this.btn7;
             this.btn7.Location = new System.Drawing.Point(8, 142);
-            this.btn7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn7.Margin = new System.Windows.Forms.Padding(4);
             this.btn7.Name = "btn7";
             this.btn7.ShadowDecoration.Parent = this.btn7;
             this.btn7.Size = new System.Drawing.Size(73, 36);
@@ -734,7 +747,7 @@
             this.btnDivide.ForeColor = System.Drawing.Color.Black;
             this.btnDivide.HoverState.Parent = this.btnDivide;
             this.btnDivide.Location = new System.Drawing.Point(249, 98);
-            this.btnDivide.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDivide.Margin = new System.Windows.Forms.Padding(4);
             this.btnDivide.Name = "btnDivide";
             this.btnDivide.ShadowDecoration.Parent = this.btnDivide;
             this.btnDivide.Size = new System.Drawing.Size(73, 36);
@@ -750,7 +763,7 @@
             this.btnPercent.ForeColor = System.Drawing.Color.Black;
             this.btnPercent.HoverState.Parent = this.btnPercent;
             this.btnPercent.Location = new System.Drawing.Point(169, 98);
-            this.btnPercent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnPercent.Margin = new System.Windows.Forms.Padding(4);
             this.btnPercent.Name = "btnPercent";
             this.btnPercent.ShadowDecoration.Parent = this.btnPercent;
             this.btnPercent.Size = new System.Drawing.Size(73, 36);
@@ -766,12 +779,13 @@
             this.btnClearEntry.ForeColor = System.Drawing.Color.Black;
             this.btnClearEntry.HoverState.Parent = this.btnClearEntry;
             this.btnClearEntry.Location = new System.Drawing.Point(88, 98);
-            this.btnClearEntry.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClearEntry.Margin = new System.Windows.Forms.Padding(4);
             this.btnClearEntry.Name = "btnClearEntry";
             this.btnClearEntry.ShadowDecoration.Parent = this.btnClearEntry;
             this.btnClearEntry.Size = new System.Drawing.Size(73, 36);
             this.btnClearEntry.TabIndex = 3;
             this.btnClearEntry.Text = "CE";
+            this.btnClearEntry.Click += new System.EventHandler(this.btnClearEntry_Click);
             // 
             // btnClear
             // 
@@ -782,7 +796,7 @@
             this.btnClear.ForeColor = System.Drawing.Color.Black;
             this.btnClear.HoverState.Parent = this.btnClear;
             this.btnClear.Location = new System.Drawing.Point(7, 98);
-            this.btnClear.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClear.Margin = new System.Windows.Forms.Padding(4);
             this.btnClear.Name = "btnClear";
             this.btnClear.ShadowDecoration.Parent = this.btnClear;
             this.btnClear.Size = new System.Drawing.Size(73, 36);
@@ -822,7 +836,7 @@
             this.pnlCalcuHeader.BorderRadius = 30;
             this.pnlCalcuHeader.Controls.Add(this.guna2HtmlLabel12);
             this.pnlCalcuHeader.Location = new System.Drawing.Point(0, 0);
-            this.pnlCalcuHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCalcuHeader.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCalcuHeader.Name = "pnlCalcuHeader";
             this.pnlCalcuHeader.ShadowDecoration.Parent = this.pnlCalcuHeader;
             this.pnlCalcuHeader.Size = new System.Drawing.Size(336, 46);
@@ -834,7 +848,7 @@
             this.guna2HtmlLabel12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2HtmlLabel12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.guna2HtmlLabel12.Location = new System.Drawing.Point(112, 9);
-            this.guna2HtmlLabel12.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel12.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel12.Name = "guna2HtmlLabel12";
             this.guna2HtmlLabel12.Size = new System.Drawing.Size(101, 27);
             this.guna2HtmlLabel12.TabIndex = 0;
@@ -880,7 +894,7 @@
             this.dgvExpenseList.EnableHeadersVisualStyles = false;
             this.dgvExpenseList.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(187)))), ((int)(((byte)(222)))), ((int)(((byte)(251)))));
             this.dgvExpenseList.Location = new System.Drawing.Point(0, 80);
-            this.dgvExpenseList.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvExpenseList.Margin = new System.Windows.Forms.Padding(4);
             this.dgvExpenseList.Name = "dgvExpenseList";
             dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.TopCenter;
             dataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Control;
@@ -964,6 +978,30 @@
             this.colExpenseStatus.MinimumWidth = 6;
             this.colExpenseStatus.Name = "colExpenseStatus";
             // 
+            // colEdit
+            // 
+            this.colEdit.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.colEdit.FillWeight = 95.63452F;
+            this.colEdit.HeaderText = "Edit";
+            this.colEdit.Image = global::BudgetBuddy.Properties.Resources.editIcon;
+            this.colEdit.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.colEdit.MinimumWidth = 6;
+            this.colEdit.Name = "colEdit";
+            this.colEdit.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.colEdit.Width = 65;
+            // 
+            // colDelete
+            // 
+            this.colDelete.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.colDelete.FillWeight = 95.63452F;
+            this.colDelete.HeaderText = "Delete";
+            this.colDelete.Image = global::BudgetBuddy.Properties.Resources.deleteIcon;
+            this.colDelete.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.colDelete.MinimumWidth = 6;
+            this.colDelete.Name = "colDelete";
+            this.colDelete.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.colDelete.Width = 65;
+            // 
             // cbFilterCategory
             // 
             this.cbFilterCategory.BackColor = System.Drawing.Color.Transparent;
@@ -979,7 +1017,7 @@
             this.cbFilterCategory.ItemHeight = 30;
             this.cbFilterCategory.ItemsAppearance.Parent = this.cbFilterCategory;
             this.cbFilterCategory.Location = new System.Drawing.Point(755, 20);
-            this.cbFilterCategory.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.cbFilterCategory.Margin = new System.Windows.Forms.Padding(4);
             this.cbFilterCategory.Name = "cbFilterCategory";
             this.cbFilterCategory.ShadowDecoration.Parent = this.cbFilterCategory;
             this.cbFilterCategory.Size = new System.Drawing.Size(185, 36);
@@ -994,210 +1032,11 @@
             this.pnlExpenseList.Controls.Add(this.lblExpenseList);
             this.pnlExpenseList.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
             this.pnlExpenseList.Location = new System.Drawing.Point(27, 421);
-            this.pnlExpenseList.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlExpenseList.Margin = new System.Windows.Forms.Padding(4);
             this.pnlExpenseList.Name = "pnlExpenseList";
             this.pnlExpenseList.ShadowDecoration.Parent = this.pnlExpenseList;
             this.pnlExpenseList.Size = new System.Drawing.Size(971, 480);
             this.pnlExpenseList.TabIndex = 19;
-            // 
-            // lblExpenseList
-            // 
-            this.lblExpenseList.BackColor = System.Drawing.Color.Transparent;
-            this.lblExpenseList.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblExpenseList.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.lblExpenseList.Location = new System.Drawing.Point(203, 25);
-            this.lblExpenseList.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.lblExpenseList.Name = "lblExpenseList";
-            this.lblExpenseList.Size = new System.Drawing.Size(128, 26);
-            this.lblExpenseList.TabIndex = 1;
-            this.lblExpenseList.Text = "Expense List";
-            // 
-            // pnlIExpensesHeader
-            // 
-            this.pnlIExpensesHeader.AutoSize = true;
-            this.pnlIExpensesHeader.Controls.Add(this.lblExpensesDescription);
-            this.pnlIExpensesHeader.Controls.Add(this.lblExpensestitle);
-            this.pnlIExpensesHeader.Controls.Add(this.guna2Button1);
-            this.pnlIExpensesHeader.Location = new System.Drawing.Point(8, 4);
-            this.pnlIExpensesHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.pnlIExpensesHeader.Name = "pnlIExpensesHeader";
-            this.pnlIExpensesHeader.ShadowDecoration.Parent = this.pnlIExpensesHeader;
-            this.pnlIExpensesHeader.Size = new System.Drawing.Size(1560, 135);
-            this.pnlIExpensesHeader.TabIndex = 23;
-            // 
-            // pnlExpensesOverview
-            // 
-            this.pnlExpensesOverview.BorderRadius = 15;
-            this.pnlExpensesOverview.Controls.Add(this.lblPlannedExpenses_Amount);
-            this.pnlExpensesOverview.Controls.Add(this.lblPlannedExpenses);
-            this.pnlExpensesOverview.Controls.Add(this.picPlannedExpensesIcon);
-            this.pnlExpensesOverview.Controls.Add(this.guna2Panel3);
-            this.pnlExpensesOverview.Controls.Add(this.picCompletedExpensesIcon);
-            this.pnlExpensesOverview.Controls.Add(this.lblExpensesByCategory);
-            this.pnlExpensesOverview.Controls.Add(this.lblCompletedExpenses_Amount);
-            this.pnlExpensesOverview.Controls.Add(this.lblCompletedExpenses);
-            this.pnlExpensesOverview.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
-            this.pnlExpensesOverview.Location = new System.Drawing.Point(600, 180);
-            this.pnlExpensesOverview.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.pnlExpensesOverview.Name = "pnlExpensesOverview";
-            this.pnlExpensesOverview.ShadowDecoration.Parent = this.pnlExpensesOverview;
-            this.pnlExpensesOverview.Size = new System.Drawing.Size(968, 191);
-            this.pnlExpensesOverview.TabIndex = 26;
-            // 
-            // lblPlannedExpenses_Amount
-            // 
-            this.lblPlannedExpenses_Amount.BackColor = System.Drawing.Color.Transparent;
-            this.lblPlannedExpenses_Amount.Font = new System.Drawing.Font("Tahoma", 30F, System.Drawing.FontStyle.Bold);
-            this.lblPlannedExpenses_Amount.Location = new System.Drawing.Point(633, 96);
-            this.lblPlannedExpenses_Amount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.lblPlannedExpenses_Amount.Name = "lblPlannedExpenses_Amount";
-            this.lblPlannedExpenses_Amount.Size = new System.Drawing.Size(148, 62);
-            this.lblPlannedExpenses_Amount.TabIndex = 16;
-            this.lblPlannedExpenses_Amount.Text = "₱0.00";
-            // 
-            // lblPlannedExpenses
-            // 
-            this.lblPlannedExpenses.BackColor = System.Drawing.Color.Transparent;
-            this.lblPlannedExpenses.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPlannedExpenses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.lblPlannedExpenses.Location = new System.Drawing.Point(633, 63);
-            this.lblPlannedExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.lblPlannedExpenses.Name = "lblPlannedExpenses";
-            this.lblPlannedExpenses.Size = new System.Drawing.Size(163, 26);
-            this.lblPlannedExpenses.TabIndex = 15;
-            this.lblPlannedExpenses.Text = "Planned Expenses";
-            // 
-            // guna2Panel3
-            // 
-            this.guna2Panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(190)))), ((int)(((byte)(190)))), ((int)(((byte)(185)))));
-            this.guna2Panel3.BorderRadius = 1;
-            this.guna2Panel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(225)))), ((int)(((byte)(222)))));
-            this.guna2Panel3.Location = new System.Drawing.Point(431, 50);
-            this.guna2Panel3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.guna2Panel3.Name = "guna2Panel3";
-            this.guna2Panel3.ShadowDecoration.Parent = this.guna2Panel3;
-            this.guna2Panel3.Size = new System.Drawing.Size(1, 123);
-            this.guna2Panel3.TabIndex = 13;
-            // 
-            // lblExpensesByCategory
-            // 
-            this.lblExpensesByCategory.BackColor = System.Drawing.Color.Transparent;
-            this.lblExpensesByCategory.Font = new System.Drawing.Font("Tahoma", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblExpensesByCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.lblExpensesByCategory.Location = new System.Drawing.Point(13, 11);
-            this.lblExpensesByCategory.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.lblExpensesByCategory.Name = "lblExpensesByCategory";
-            this.lblExpensesByCategory.Size = new System.Drawing.Size(254, 33);
-            this.lblExpensesByCategory.TabIndex = 2;
-            this.lblExpensesByCategory.Text = "Expenses Overview";
-            // 
-            // lblCompletedExpenses_Amount
-            // 
-            this.lblCompletedExpenses_Amount.BackColor = System.Drawing.Color.Transparent;
-            this.lblCompletedExpenses_Amount.Font = new System.Drawing.Font("Tahoma", 27F, System.Drawing.FontStyle.Bold);
-            this.lblCompletedExpenses_Amount.Location = new System.Drawing.Point(160, 96);
-            this.lblCompletedExpenses_Amount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.lblCompletedExpenses_Amount.Name = "lblCompletedExpenses_Amount";
-            this.lblCompletedExpenses_Amount.Size = new System.Drawing.Size(134, 56);
-            this.lblCompletedExpenses_Amount.TabIndex = 1;
-            this.lblCompletedExpenses_Amount.Text = "₱0.00";
-            // 
-            // lblCompletedExpenses
-            // 
-            this.lblCompletedExpenses.BackColor = System.Drawing.Color.Transparent;
-            this.lblCompletedExpenses.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCompletedExpenses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
-            this.lblCompletedExpenses.Location = new System.Drawing.Point(160, 63);
-            this.lblCompletedExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.lblCompletedExpenses.Name = "lblCompletedExpenses";
-            this.lblCompletedExpenses.Size = new System.Drawing.Size(188, 26);
-            this.lblCompletedExpenses.TabIndex = 0;
-            this.lblCompletedExpenses.Text = "Completed Expenses";
-            // 
-            // dataGridViewImageColumn1
-            // 
-            this.dataGridViewImageColumn1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.dataGridViewImageColumn1.FillWeight = 95.63452F;
-            this.dataGridViewImageColumn1.HeaderText = "Edit";
-            this.dataGridViewImageColumn1.Image = global::BudgetBuddy.Properties.Resources.editIcon;
-            this.dataGridViewImageColumn1.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
-            this.dataGridViewImageColumn1.MinimumWidth = 6;
-            this.dataGridViewImageColumn1.Name = "dataGridViewImageColumn1";
-            this.dataGridViewImageColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridViewImageColumn1.Width = 65;
-            // 
-            // dataGridViewImageColumn2
-            // 
-            this.dataGridViewImageColumn2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.dataGridViewImageColumn2.FillWeight = 95.63452F;
-            this.dataGridViewImageColumn2.HeaderText = "Delete";
-            this.dataGridViewImageColumn2.Image = global::BudgetBuddy.Properties.Resources.deleteIcon;
-            this.dataGridViewImageColumn2.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
-            this.dataGridViewImageColumn2.MinimumWidth = 6;
-            this.dataGridViewImageColumn2.Name = "dataGridViewImageColumn2";
-            this.dataGridViewImageColumn2.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridViewImageColumn2.Width = 65;
-            // 
-            // picPlannedExpensesIcon
-            // 
-            this.picPlannedExpensesIcon.BackColor = System.Drawing.Color.Transparent;
-            this.picPlannedExpensesIcon.Image = global::BudgetBuddy.Properties.Resources.plannedExpensesIcon;
-            this.picPlannedExpensesIcon.Location = new System.Drawing.Point(493, 63);
-            this.picPlannedExpensesIcon.Margin = new System.Windows.Forms.Padding(4);
-            this.picPlannedExpensesIcon.Name = "picPlannedExpensesIcon";
-            this.picPlannedExpensesIcon.ShadowDecoration.Parent = this.picPlannedExpensesIcon;
-            this.picPlannedExpensesIcon.Size = new System.Drawing.Size(137, 111);
-            this.picPlannedExpensesIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picPlannedExpensesIcon.TabIndex = 14;
-            this.picPlannedExpensesIcon.TabStop = false;
-            // 
-            // picCompletedExpensesIcon
-            // 
-            this.picCompletedExpensesIcon.BackColor = System.Drawing.Color.Transparent;
-            this.picCompletedExpensesIcon.Image = global::BudgetBuddy.Properties.Resources.rec_compleIcon;
-            this.picCompletedExpensesIcon.Location = new System.Drawing.Point(19, 63);
-            this.picCompletedExpensesIcon.Margin = new System.Windows.Forms.Padding(4);
-            this.picCompletedExpensesIcon.Name = "picCompletedExpensesIcon";
-            this.picCompletedExpensesIcon.ShadowDecoration.Parent = this.picCompletedExpensesIcon;
-            this.picCompletedExpensesIcon.Size = new System.Drawing.Size(137, 111);
-            this.picCompletedExpensesIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picCompletedExpensesIcon.TabIndex = 3;
-            this.picCompletedExpensesIcon.TabStop = false;
-            // 
-            // guna2Button1
-            // 
-            this.guna2Button1.CheckedState.Parent = this.guna2Button1;
-            this.guna2Button1.CustomImages.Parent = this.guna2Button1;
-            this.guna2Button1.FillColor = System.Drawing.Color.Transparent;
-            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.guna2Button1.ForeColor = System.Drawing.Color.White;
-            this.guna2Button1.HoverState.Parent = this.guna2Button1;
-            this.guna2Button1.Image = global::BudgetBuddy.Properties.Resources.userprofile;
-            this.guna2Button1.ImageSize = new System.Drawing.Size(40, 40);
-            this.guna2Button1.Location = new System.Drawing.Point(1489, 21);
-            this.guna2Button1.Margin = new System.Windows.Forms.Padding(4);
-            this.guna2Button1.Name = "guna2Button1";
-            this.guna2Button1.ShadowDecoration.Parent = this.guna2Button1;
-            this.guna2Button1.Size = new System.Drawing.Size(56, 59);
-            this.guna2Button1.TabIndex = 2;
-            // 
-            // btnCalculator
-            // 
-            this.btnCalculator.BorderRadius = 35;
-            this.btnCalculator.CheckedState.Parent = this.btnCalculator;
-            this.btnCalculator.CustomImages.Parent = this.btnCalculator;
-            this.btnCalculator.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(157)))), ((int)(((byte)(187)))), ((int)(((byte)(221)))));
-            this.btnCalculator.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnCalculator.ForeColor = System.Drawing.Color.White;
-            this.btnCalculator.HoverState.Parent = this.btnCalculator;
-            this.btnCalculator.Image = global::BudgetBuddy.Properties.Resources.calculatorLogo;
-            this.btnCalculator.Location = new System.Drawing.Point(1493, 1126);
-            this.btnCalculator.Margin = new System.Windows.Forms.Padding(4);
-            this.btnCalculator.Name = "btnCalculator";
-            this.btnCalculator.ShadowDecoration.Parent = this.btnCalculator;
-            this.btnCalculator.Size = new System.Drawing.Size(75, 75);
-            this.btnCalculator.TabIndex = 20;
-            this.btnCalculator.Click += new System.EventHandler(this.btnCalculator_Click);
             // 
             // txtSearchExpense
             // 
@@ -1231,42 +1070,204 @@
             this.txtSearchExpense.TabIndex = 17;
             this.txtSearchExpense.TextOffset = new System.Drawing.Point(8, 0);
             // 
-            // colEdit
+            // lblExpenseList
             // 
-            this.colEdit.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.colEdit.FillWeight = 95.63452F;
-            this.colEdit.HeaderText = "Edit";
-            this.colEdit.Image = global::BudgetBuddy.Properties.Resources.editIcon;
-            this.colEdit.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
-            this.colEdit.MinimumWidth = 6;
-            this.colEdit.Name = "colEdit";
-            this.colEdit.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.colEdit.Width = 65;
+            this.lblExpenseList.BackColor = System.Drawing.Color.Transparent;
+            this.lblExpenseList.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblExpenseList.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.lblExpenseList.Location = new System.Drawing.Point(203, 25);
+            this.lblExpenseList.Margin = new System.Windows.Forms.Padding(4);
+            this.lblExpenseList.Name = "lblExpenseList";
+            this.lblExpenseList.Size = new System.Drawing.Size(128, 26);
+            this.lblExpenseList.TabIndex = 1;
+            this.lblExpenseList.Text = "Expense List";
             // 
-            // colDelete
+            // pnlIExpensesHeader
             // 
-            this.colDelete.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.colDelete.FillWeight = 95.63452F;
-            this.colDelete.HeaderText = "Delete";
-            this.colDelete.Image = global::BudgetBuddy.Properties.Resources.deleteIcon;
-            this.colDelete.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
-            this.colDelete.MinimumWidth = 6;
-            this.colDelete.Name = "colDelete";
-            this.colDelete.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.colDelete.Width = 65;
+            this.pnlIExpensesHeader.AutoSize = true;
+            this.pnlIExpensesHeader.Controls.Add(this.lblExpensesDescription);
+            this.pnlIExpensesHeader.Controls.Add(this.lblExpensestitle);
+            this.pnlIExpensesHeader.Controls.Add(this.guna2Button1);
+            this.pnlIExpensesHeader.Location = new System.Drawing.Point(8, 4);
+            this.pnlIExpensesHeader.Margin = new System.Windows.Forms.Padding(4);
+            this.pnlIExpensesHeader.Name = "pnlIExpensesHeader";
+            this.pnlIExpensesHeader.ShadowDecoration.Parent = this.pnlIExpensesHeader;
+            this.pnlIExpensesHeader.Size = new System.Drawing.Size(1560, 135);
+            this.pnlIExpensesHeader.TabIndex = 23;
             // 
-            // picExpensesIcon
+            // guna2Button1
             // 
-            this.picExpensesIcon.BackColor = System.Drawing.Color.Transparent;
-            this.picExpensesIcon.Image = global::BudgetBuddy.Properties.Resources.summaryCardExpenses;
-            this.picExpensesIcon.Location = new System.Drawing.Point(19, 32);
-            this.picExpensesIcon.Margin = new System.Windows.Forms.Padding(4);
-            this.picExpensesIcon.Name = "picExpensesIcon";
-            this.picExpensesIcon.ShadowDecoration.Parent = this.picExpensesIcon;
-            this.picExpensesIcon.Size = new System.Drawing.Size(137, 111);
-            this.picExpensesIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.picExpensesIcon.TabIndex = 0;
-            this.picExpensesIcon.TabStop = false;
+            this.guna2Button1.CheckedState.Parent = this.guna2Button1;
+            this.guna2Button1.CustomImages.Parent = this.guna2Button1;
+            this.guna2Button1.FillColor = System.Drawing.Color.Transparent;
+            this.guna2Button1.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.guna2Button1.ForeColor = System.Drawing.Color.White;
+            this.guna2Button1.HoverState.Parent = this.guna2Button1;
+            this.guna2Button1.Image = global::BudgetBuddy.Properties.Resources.userprofile;
+            this.guna2Button1.ImageSize = new System.Drawing.Size(40, 40);
+            this.guna2Button1.Location = new System.Drawing.Point(1489, 21);
+            this.guna2Button1.Margin = new System.Windows.Forms.Padding(4);
+            this.guna2Button1.Name = "guna2Button1";
+            this.guna2Button1.ShadowDecoration.Parent = this.guna2Button1;
+            this.guna2Button1.Size = new System.Drawing.Size(56, 59);
+            this.guna2Button1.TabIndex = 2;
+            // 
+            // pnlExpensesOverview
+            // 
+            this.pnlExpensesOverview.BorderRadius = 15;
+            this.pnlExpensesOverview.Controls.Add(this.lblPlannedExpenses_Amount);
+            this.pnlExpensesOverview.Controls.Add(this.lblPlannedExpenses);
+            this.pnlExpensesOverview.Controls.Add(this.picPlannedExpensesIcon);
+            this.pnlExpensesOverview.Controls.Add(this.guna2Panel3);
+            this.pnlExpensesOverview.Controls.Add(this.picCompletedExpensesIcon);
+            this.pnlExpensesOverview.Controls.Add(this.lblExpensesByCategory);
+            this.pnlExpensesOverview.Controls.Add(this.lblCompletedExpenses_Amount);
+            this.pnlExpensesOverview.Controls.Add(this.lblCompletedExpenses);
+            this.pnlExpensesOverview.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
+            this.pnlExpensesOverview.Location = new System.Drawing.Point(600, 180);
+            this.pnlExpensesOverview.Margin = new System.Windows.Forms.Padding(4);
+            this.pnlExpensesOverview.Name = "pnlExpensesOverview";
+            this.pnlExpensesOverview.ShadowDecoration.Parent = this.pnlExpensesOverview;
+            this.pnlExpensesOverview.Size = new System.Drawing.Size(968, 191);
+            this.pnlExpensesOverview.TabIndex = 26;
+            // 
+            // lblPlannedExpenses_Amount
+            // 
+            this.lblPlannedExpenses_Amount.BackColor = System.Drawing.Color.Transparent;
+            this.lblPlannedExpenses_Amount.Font = new System.Drawing.Font("Tahoma", 30F, System.Drawing.FontStyle.Bold);
+            this.lblPlannedExpenses_Amount.Location = new System.Drawing.Point(633, 96);
+            this.lblPlannedExpenses_Amount.Margin = new System.Windows.Forms.Padding(4);
+            this.lblPlannedExpenses_Amount.Name = "lblPlannedExpenses_Amount";
+            this.lblPlannedExpenses_Amount.Size = new System.Drawing.Size(148, 62);
+            this.lblPlannedExpenses_Amount.TabIndex = 16;
+            this.lblPlannedExpenses_Amount.Text = "₱0.00";
+            // 
+            // lblPlannedExpenses
+            // 
+            this.lblPlannedExpenses.BackColor = System.Drawing.Color.Transparent;
+            this.lblPlannedExpenses.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblPlannedExpenses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.lblPlannedExpenses.Location = new System.Drawing.Point(633, 63);
+            this.lblPlannedExpenses.Margin = new System.Windows.Forms.Padding(4);
+            this.lblPlannedExpenses.Name = "lblPlannedExpenses";
+            this.lblPlannedExpenses.Size = new System.Drawing.Size(163, 26);
+            this.lblPlannedExpenses.TabIndex = 15;
+            this.lblPlannedExpenses.Text = "Planned Expenses";
+            // 
+            // picPlannedExpensesIcon
+            // 
+            this.picPlannedExpensesIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picPlannedExpensesIcon.Image = global::BudgetBuddy.Properties.Resources.plannedExpensesIcon;
+            this.picPlannedExpensesIcon.Location = new System.Drawing.Point(493, 63);
+            this.picPlannedExpensesIcon.Margin = new System.Windows.Forms.Padding(4);
+            this.picPlannedExpensesIcon.Name = "picPlannedExpensesIcon";
+            this.picPlannedExpensesIcon.ShadowDecoration.Parent = this.picPlannedExpensesIcon;
+            this.picPlannedExpensesIcon.Size = new System.Drawing.Size(137, 111);
+            this.picPlannedExpensesIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picPlannedExpensesIcon.TabIndex = 14;
+            this.picPlannedExpensesIcon.TabStop = false;
+            // 
+            // guna2Panel3
+            // 
+            this.guna2Panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(190)))), ((int)(((byte)(190)))), ((int)(((byte)(185)))));
+            this.guna2Panel3.BorderRadius = 1;
+            this.guna2Panel3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(225)))), ((int)(((byte)(225)))), ((int)(((byte)(222)))));
+            this.guna2Panel3.Location = new System.Drawing.Point(431, 50);
+            this.guna2Panel3.Margin = new System.Windows.Forms.Padding(4);
+            this.guna2Panel3.Name = "guna2Panel3";
+            this.guna2Panel3.ShadowDecoration.Parent = this.guna2Panel3;
+            this.guna2Panel3.Size = new System.Drawing.Size(1, 123);
+            this.guna2Panel3.TabIndex = 13;
+            // 
+            // picCompletedExpensesIcon
+            // 
+            this.picCompletedExpensesIcon.BackColor = System.Drawing.Color.Transparent;
+            this.picCompletedExpensesIcon.Image = global::BudgetBuddy.Properties.Resources.rec_compleIcon;
+            this.picCompletedExpensesIcon.Location = new System.Drawing.Point(19, 63);
+            this.picCompletedExpensesIcon.Margin = new System.Windows.Forms.Padding(4);
+            this.picCompletedExpensesIcon.Name = "picCompletedExpensesIcon";
+            this.picCompletedExpensesIcon.ShadowDecoration.Parent = this.picCompletedExpensesIcon;
+            this.picCompletedExpensesIcon.Size = new System.Drawing.Size(137, 111);
+            this.picCompletedExpensesIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picCompletedExpensesIcon.TabIndex = 3;
+            this.picCompletedExpensesIcon.TabStop = false;
+            // 
+            // lblExpensesByCategory
+            // 
+            this.lblExpensesByCategory.BackColor = System.Drawing.Color.Transparent;
+            this.lblExpensesByCategory.Font = new System.Drawing.Font("Tahoma", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblExpensesByCategory.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.lblExpensesByCategory.Location = new System.Drawing.Point(13, 11);
+            this.lblExpensesByCategory.Margin = new System.Windows.Forms.Padding(4);
+            this.lblExpensesByCategory.Name = "lblExpensesByCategory";
+            this.lblExpensesByCategory.Size = new System.Drawing.Size(254, 33);
+            this.lblExpensesByCategory.TabIndex = 2;
+            this.lblExpensesByCategory.Text = "Expenses Overview";
+            // 
+            // lblCompletedExpenses_Amount
+            // 
+            this.lblCompletedExpenses_Amount.BackColor = System.Drawing.Color.Transparent;
+            this.lblCompletedExpenses_Amount.Font = new System.Drawing.Font("Tahoma", 27F, System.Drawing.FontStyle.Bold);
+            this.lblCompletedExpenses_Amount.Location = new System.Drawing.Point(160, 96);
+            this.lblCompletedExpenses_Amount.Margin = new System.Windows.Forms.Padding(4);
+            this.lblCompletedExpenses_Amount.Name = "lblCompletedExpenses_Amount";
+            this.lblCompletedExpenses_Amount.Size = new System.Drawing.Size(134, 56);
+            this.lblCompletedExpenses_Amount.TabIndex = 1;
+            this.lblCompletedExpenses_Amount.Text = "₱0.00";
+            // 
+            // lblCompletedExpenses
+            // 
+            this.lblCompletedExpenses.BackColor = System.Drawing.Color.Transparent;
+            this.lblCompletedExpenses.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCompletedExpenses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
+            this.lblCompletedExpenses.Location = new System.Drawing.Point(160, 63);
+            this.lblCompletedExpenses.Margin = new System.Windows.Forms.Padding(4);
+            this.lblCompletedExpenses.Name = "lblCompletedExpenses";
+            this.lblCompletedExpenses.Size = new System.Drawing.Size(188, 26);
+            this.lblCompletedExpenses.TabIndex = 0;
+            this.lblCompletedExpenses.Text = "Completed Expenses";
+            // 
+            // dataGridViewImageColumn1
+            // 
+            this.dataGridViewImageColumn1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.dataGridViewImageColumn1.FillWeight = 95.63452F;
+            this.dataGridViewImageColumn1.HeaderText = "Edit";
+            this.dataGridViewImageColumn1.Image = global::BudgetBuddy.Properties.Resources.editIcon;
+            this.dataGridViewImageColumn1.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.dataGridViewImageColumn1.MinimumWidth = 6;
+            this.dataGridViewImageColumn1.Name = "dataGridViewImageColumn1";
+            this.dataGridViewImageColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewImageColumn1.Width = 65;
+            // 
+            // dataGridViewImageColumn2
+            // 
+            this.dataGridViewImageColumn2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.dataGridViewImageColumn2.FillWeight = 95.63452F;
+            this.dataGridViewImageColumn2.HeaderText = "Delete";
+            this.dataGridViewImageColumn2.Image = global::BudgetBuddy.Properties.Resources.deleteIcon;
+            this.dataGridViewImageColumn2.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Zoom;
+            this.dataGridViewImageColumn2.MinimumWidth = 6;
+            this.dataGridViewImageColumn2.Name = "dataGridViewImageColumn2";
+            this.dataGridViewImageColumn2.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewImageColumn2.Width = 65;
+            // 
+            // btnCalculator
+            // 
+            this.btnCalculator.BorderRadius = 35;
+            this.btnCalculator.CheckedState.Parent = this.btnCalculator;
+            this.btnCalculator.CustomImages.Parent = this.btnCalculator;
+            this.btnCalculator.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(157)))), ((int)(((byte)(187)))), ((int)(((byte)(221)))));
+            this.btnCalculator.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnCalculator.ForeColor = System.Drawing.Color.White;
+            this.btnCalculator.HoverState.Parent = this.btnCalculator;
+            this.btnCalculator.Image = global::BudgetBuddy.Properties.Resources.calculatorLogo;
+            this.btnCalculator.Location = new System.Drawing.Point(1493, 1126);
+            this.btnCalculator.Margin = new System.Windows.Forms.Padding(4);
+            this.btnCalculator.Name = "btnCalculator";
+            this.btnCalculator.ShadowDecoration.Parent = this.btnCalculator;
+            this.btnCalculator.Size = new System.Drawing.Size(75, 75);
+            this.btnCalculator.TabIndex = 20;
+            this.btnCalculator.Click += new System.EventHandler(this.btnCalculator_Click);
             // 
             // ucExpenses
             // 
@@ -1280,12 +1281,13 @@
             this.Controls.Add(this.pnlExpenseList);
             this.Controls.Add(this.pnlAddIncome);
             this.Controls.Add(this.pnlTotalExpenses);
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "ucExpenses";
             this.Size = new System.Drawing.Size(2539, 1456);
             this.Load += new System.EventHandler(this.ucExpenses_Load);
             this.pnlTotalExpenses.ResumeLayout(false);
             this.pnlTotalExpenses.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picExpensesIcon)).EndInit();
             this.pnlAddIncome.ResumeLayout(false);
             this.pnlAddIncome.PerformLayout();
             this.pnlCalcu.ResumeLayout(false);
@@ -1300,7 +1302,6 @@
             this.pnlExpensesOverview.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picPlannedExpensesIcon)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picCompletedExpensesIcon)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picExpensesIcon)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
