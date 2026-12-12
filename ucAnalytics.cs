@@ -180,17 +180,23 @@ namespace BudgetBuddy
                             if (totalBudget <= 0)
                                 message = "No budget set yet. Add a budget to start tracking your spending.";
                             else if (rounded > 100)
-                                message = "You've used " + rounded + "% of your budget. You're over budget, so hold off on spending and review your expenses.";
+                                message = "You've used " + rounded + "% of your budget." +
+                                    "\n You're over budget, so hold off on spending and review your expenses.";
                             else if (rounded == 100)
-                                message = "You've used 100% of your budget. You have nothing left, so avoid any new spending.";
+                                message = "You've used 100% of your budget." +
+                                    "\n You have nothing left, so avoid any new spending.";
                             else if (rounded >= 80)
-                                message = "You've used " + rounded + "% of your budget. You're close to the limit, so cut back on non-essentials.";
+                                message = "You've used " + rounded + "% of your budget." +
+                                    "\n You're close to the limit, so cut back on non-essentials.";
                             else if (rounded >= 50)
-                                message = "You've used " + rounded + "% of your budget. You're past halfway, so keep an eye on your spending.";
+                                message = "You've used " + rounded + "% of your budget." +
+                                    "\n You're past halfway, so keep an eye on your spending.";
                             else if (rounded > 0)
-                                message = "You've used " + rounded + "% of your budget. Great job, you're staying well within your budget!";
+                                message = "You've used " + rounded + "% of your budget." +
+                                    "\n Great job, you're staying well within your budget!";
                             else
-                                message = "You've used 0% of your budget. Nothing spent yet, keep it up!";
+                                message = "You've used 0% of your budget." +
+                                    " Nothing spent yet, keep it up!";
 
                             lblBudgetStatusMessage.Text = message;
                         }
@@ -485,5 +491,14 @@ namespace BudgetBuddy
             }
         }
 
+        private void pnlBudgetPerformance_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblTotalAmount_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

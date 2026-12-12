@@ -1,15 +1,18 @@
-﻿using Guna.UI2.WinForms;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Net.Mail;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
-using Microsoft.Data.SqlClient;
 using System.Windows.Forms;
+using Guna.UI2.WinForms;
+using Microsoft.Data.SqlClient;
 using static BudgetBuddy.ucAccount;
+
 
 namespace BudgetBuddy
 {
@@ -53,7 +56,8 @@ namespace BudgetBuddy
                         cmd.Parameters.Add("@Email", SqlDbType.VarChar).Value =
                             txtBoxEmail_PhoneNumber.Text;
 
-                        cmd.Parameters.Add("@Password", SqlDbType.VarChar).Value = txtNewPassword.Text;
+                        cmd.Parameters.Add("@Password", SqlDbType.VarChar).Value =
+                            frmLogin.HashPassword(txtNewPassword.Text);
 
                         cmd.Parameters.Add("@FullName", SqlDbType.VarChar, 200).Value = txtBoxFullName.Text.Trim();
 
@@ -79,6 +83,48 @@ namespace BudgetBuddy
                 return false;
             }
         }
+
+        private bool IsValidEmail(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+                return false;
+
+            // Must contain exactly one @, not at the start or end
+            int at = email.IndexOf('@');
+            if (at <= 0 || at != email.LastIndexOf('@') || at == email.Length - 1)
+                return false;
+
+            try
+            {
+                var addr = new MailAddress(email);
+                // MailAddress accepts things like "test@localhost" or "Name <a@b.com>",
+                // so make sure it's exactly the address and that the domain has a dot.
+                return addr.Address == email
+                    && addr.Host.Contains(".");
+            }
+            catch (FormatException)
+            {
+                return false;
+            }
+        }
+
+        private bool IsValidPhone(string input)
+        {
+            if (string.IsNullOrWhiteSpace(input))
+                return false;
+
+            // Ignore spaces, dashes and parentheses: "0917 123-4567" -> "09171234567"
+            string cleaned = Regex.Replace(input, @"[\s\-\(\)]", "");
+
+            // Optional leading +, then 7 to 15 digits only
+            return Regex.IsMatch(cleaned, @"^\+?\d{7,15}$");
+        }
+
+        private bool IsValidEmailOrPhone(string input)
+        {
+            return IsValidEmail(input) || IsValidPhone(input);
+        }
+
         private bool AccountExists(string email, string username, out string reason)
         {
             reason = null;
@@ -122,16 +168,32 @@ namespace BudgetBuddy
             txtBoxConfirmPass.UseSystemPasswordChar = true;
         }
 
+        
         private void btnLogIn_Click(object sender, EventArgs e)
         {
+            string email = txtBoxEmail_PhoneNumber.Text.Trim();
+            
+            if (!IsValidEmailOrPhone(email))
+            {
+                MessageBox.Show("Please enter a valid email address (e.g. name@gmail.com) or phone number.",
+                    "Invalid Email / Phone Number", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtBoxEmail_PhoneNumber.Focus();
+                return;
+            }
             if (string.IsNullOrEmpty(txtBoxFullName.Text) || string.IsNullOrEmpty(txtBoxEmail_PhoneNumber.Text) || string.IsNullOrEmpty(txtBoxUsername.Text) || string.IsNullOrEmpty(txtNewPassword.Text) || string.IsNullOrEmpty(txtBoxConfirmPass.Text))
             {
                 MessageBox.Show("Please fill in all the required fields.", "Incomplete Information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (txtNewPassword.Text != txtBoxConfirmPass.Text)
+            
+            if (txtNewPassword.Text != txtBoxConfirmPass.Text || string.IsNullOrEmpty(txtBoxConfirmPass.Text))
             {
                 MessageBox.Show("Passwords do not match. Please try again.", "Password Mismatch", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (txtNewPassword.Text.Length < 8 || txtBoxConfirmPass.Text.Length < 8)
+            {
+                MessageBox.Show("Password must be at least 8 characters long.", "Weak Password", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if (!checkBoxAgree.Checked)
@@ -143,12 +205,12 @@ namespace BudgetBuddy
             // CHANGED: stop here if the account already exists or the insert failed
             if (!RegisterNewAccount()) return;
 
-            DialogResult result = MessageBox.Show("Account created successfully! You can now proceed to the system.", "Account Created", MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
+            DialogResult result = MessageBox.Show("Account created successfully! You can now proceed to the Login.", "Account Created", MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
             if (result == DialogResult.OK)
             {
-                frmLogin.Session.UserID = CurrentUser.UserID;
-                frmDashboard dashboard = new frmDashboard();
-                dashboard.Show();
+               // frmLogin.Session.UserID = CurrentUser.UserID;
+                frmLogin log = new frmLogin();
+                log.Show();
                 this.Close();
             }
             if (result == DialogResult.Cancel)

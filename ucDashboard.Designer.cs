@@ -29,15 +29,15 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ucDashboard));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint1 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "20,0,0,0");
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint2 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "15,0,0,0");
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint3 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "10,0,0,0");
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint4 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "10,0,0,0");
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint5 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "10,0,0,0");
-            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint6 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "5,0,0,0");
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint25 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "20,0,0,0");
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint26 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "15,0,0,0");
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint27 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "10,0,0,0");
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint28 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "10,0,0,0");
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint29 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "10,0,0,0");
+            System.Windows.Forms.DataVisualization.Charting.DataPoint dataPoint30 = new System.Windows.Forms.DataVisualization.Charting.DataPoint(0D, "5,0,0,0");
             this.pnlDashboardHeader = new Guna.UI2.WinForms.Guna2Panel();
             this.guna2Button1 = new Guna.UI2.WinForms.Guna2Button();
             this.guna2PictureBox1 = new Guna.UI2.WinForms.Guna2PictureBox();
@@ -125,7 +125,7 @@
             this.pnlDashboardHeader.Controls.Add(this.lblWelcome);
             this.pnlDashboardHeader.Controls.Add(this.lblDashboardTitle);
             this.pnlDashboardHeader.Location = new System.Drawing.Point(8, 4);
-            this.pnlDashboardHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlDashboardHeader.Margin = new System.Windows.Forms.Padding(4);
             this.pnlDashboardHeader.Name = "pnlDashboardHeader";
             this.pnlDashboardHeader.ShadowDecoration.Parent = this.pnlDashboardHeader;
             this.pnlDashboardHeader.Size = new System.Drawing.Size(1568, 154);
@@ -143,7 +143,7 @@
             this.guna2Button1.Image = global::BudgetBuddy.Properties.Resources.userprofile;
             this.guna2Button1.ImageSize = new System.Drawing.Size(40, 40);
             this.guna2Button1.Location = new System.Drawing.Point(1500, 22);
-            this.guna2Button1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2Button1.Margin = new System.Windows.Forms.Padding(4);
             this.guna2Button1.Name = "guna2Button1";
             this.guna2Button1.ShadowDecoration.Parent = this.guna2Button1;
             this.guna2Button1.Size = new System.Drawing.Size(52, 60);
@@ -154,7 +154,7 @@
             this.guna2PictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.guna2PictureBox1.Image = global::BudgetBuddy.Properties.Resources.wave;
             this.guna2PictureBox1.Location = new System.Drawing.Point(240, 94);
-            this.guna2PictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2PictureBox1.Margin = new System.Windows.Forms.Padding(4);
             this.guna2PictureBox1.Name = "guna2PictureBox1";
             this.guna2PictureBox1.ShadowDecoration.Parent = this.guna2PictureBox1;
             this.guna2PictureBox1.Size = new System.Drawing.Size(38, 25);
@@ -168,7 +168,7 @@
             this.lblWelcome.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblWelcome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
             this.lblWelcome.Location = new System.Drawing.Point(19, 89);
-            this.lblWelcome.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblWelcome.Margin = new System.Windows.Forms.Padding(4);
             this.lblWelcome.Name = "lblWelcome";
             this.lblWelcome.Size = new System.Drawing.Size(229, 31);
             this.lblWelcome.TabIndex = 1;
@@ -180,7 +180,7 @@
             this.lblDashboardTitle.Font = new System.Drawing.Font("Tahoma", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDashboardTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
             this.lblDashboardTitle.Location = new System.Drawing.Point(19, 22);
-            this.lblDashboardTitle.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblDashboardTitle.Margin = new System.Windows.Forms.Padding(4);
             this.lblDashboardTitle.Name = "lblDashboardTitle";
             this.lblDashboardTitle.Size = new System.Drawing.Size(253, 58);
             this.lblDashboardTitle.TabIndex = 0;
@@ -194,7 +194,7 @@
             this.pnlTotalBudget.Controls.Add(this.lblTotalBudget);
             this.pnlTotalBudget.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
             this.pnlTotalBudget.Location = new System.Drawing.Point(26, 182);
-            this.pnlTotalBudget.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlTotalBudget.Margin = new System.Windows.Forms.Padding(4);
             this.pnlTotalBudget.Name = "pnlTotalBudget";
             this.pnlTotalBudget.ShadowDecoration.Parent = this.pnlTotalBudget;
             this.pnlTotalBudget.Size = new System.Drawing.Size(358, 181);
@@ -205,7 +205,7 @@
             this.picBudgetIcon.BackColor = System.Drawing.Color.Transparent;
             this.picBudgetIcon.Image = ((System.Drawing.Image)(resources.GetObject("picBudgetIcon.Image")));
             this.picBudgetIcon.Location = new System.Drawing.Point(14, 20);
-            this.picBudgetIcon.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.picBudgetIcon.Margin = new System.Windows.Forms.Padding(4);
             this.picBudgetIcon.Name = "picBudgetIcon";
             this.picBudgetIcon.ShadowDecoration.Parent = this.picBudgetIcon;
             this.picBudgetIcon.Size = new System.Drawing.Size(88, 120);
@@ -218,7 +218,7 @@
             this.lblTotalBudgetAmount.BackColor = System.Drawing.Color.Transparent;
             this.lblTotalBudgetAmount.Font = new System.Drawing.Font("Tahoma", 27F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalBudgetAmount.Location = new System.Drawing.Point(125, 59);
-            this.lblTotalBudgetAmount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblTotalBudgetAmount.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotalBudgetAmount.Name = "lblTotalBudgetAmount";
             this.lblTotalBudgetAmount.Size = new System.Drawing.Size(134, 56);
             this.lblTotalBudgetAmount.TabIndex = 1;
@@ -230,7 +230,7 @@
             this.lblTotalBudget.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalBudget.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.lblTotalBudget.Location = new System.Drawing.Point(125, 20);
-            this.lblTotalBudget.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblTotalBudget.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotalBudget.Name = "lblTotalBudget";
             this.lblTotalBudget.Size = new System.Drawing.Size(118, 26);
             this.lblTotalBudget.TabIndex = 0;
@@ -244,7 +244,7 @@
             this.pnlTotalIncome.Controls.Add(this.lblTotalIncome);
             this.pnlTotalIncome.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
             this.pnlTotalIncome.Location = new System.Drawing.Point(411, 182);
-            this.pnlTotalIncome.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlTotalIncome.Margin = new System.Windows.Forms.Padding(4);
             this.pnlTotalIncome.Name = "pnlTotalIncome";
             this.pnlTotalIncome.ShadowDecoration.Parent = this.pnlTotalIncome;
             this.pnlTotalIncome.Size = new System.Drawing.Size(358, 181);
@@ -255,7 +255,7 @@
             this.picTotalIncome.BackColor = System.Drawing.Color.Transparent;
             this.picTotalIncome.Image = ((System.Drawing.Image)(resources.GetObject("picTotalIncome.Image")));
             this.picTotalIncome.Location = new System.Drawing.Point(14, 18);
-            this.picTotalIncome.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.picTotalIncome.Margin = new System.Windows.Forms.Padding(4);
             this.picTotalIncome.Name = "picTotalIncome";
             this.picTotalIncome.ShadowDecoration.Parent = this.picTotalIncome;
             this.picTotalIncome.Size = new System.Drawing.Size(88, 120);
@@ -268,7 +268,7 @@
             this.lblTotalIncomeAmount.BackColor = System.Drawing.Color.Transparent;
             this.lblTotalIncomeAmount.Font = new System.Drawing.Font("Tahoma", 27F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalIncomeAmount.Location = new System.Drawing.Point(119, 59);
-            this.lblTotalIncomeAmount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblTotalIncomeAmount.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotalIncomeAmount.Name = "lblTotalIncomeAmount";
             this.lblTotalIncomeAmount.Size = new System.Drawing.Size(134, 56);
             this.lblTotalIncomeAmount.TabIndex = 1;
@@ -280,7 +280,7 @@
             this.lblTotalIncome.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalIncome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.lblTotalIncome.Location = new System.Drawing.Point(119, 20);
-            this.lblTotalIncome.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblTotalIncome.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotalIncome.Name = "lblTotalIncome";
             this.lblTotalIncome.Size = new System.Drawing.Size(121, 26);
             this.lblTotalIncome.TabIndex = 0;
@@ -294,7 +294,7 @@
             this.pnlTotalExpenses.Controls.Add(this.lblTotalExpenses);
             this.pnlTotalExpenses.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
             this.pnlTotalExpenses.Location = new System.Drawing.Point(805, 182);
-            this.pnlTotalExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlTotalExpenses.Margin = new System.Windows.Forms.Padding(4);
             this.pnlTotalExpenses.Name = "pnlTotalExpenses";
             this.pnlTotalExpenses.ShadowDecoration.Parent = this.pnlTotalExpenses;
             this.pnlTotalExpenses.Size = new System.Drawing.Size(358, 181);
@@ -305,7 +305,7 @@
             this.picTotalExpenses.BackColor = System.Drawing.Color.Transparent;
             this.picTotalExpenses.Image = ((System.Drawing.Image)(resources.GetObject("picTotalExpenses.Image")));
             this.picTotalExpenses.Location = new System.Drawing.Point(14, 18);
-            this.picTotalExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.picTotalExpenses.Margin = new System.Windows.Forms.Padding(4);
             this.picTotalExpenses.Name = "picTotalExpenses";
             this.picTotalExpenses.ShadowDecoration.Parent = this.picTotalExpenses;
             this.picTotalExpenses.Size = new System.Drawing.Size(88, 120);
@@ -318,7 +318,7 @@
             this.lblTotalExpensesAmount.BackColor = System.Drawing.Color.Transparent;
             this.lblTotalExpensesAmount.Font = new System.Drawing.Font("Tahoma", 27F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalExpensesAmount.Location = new System.Drawing.Point(116, 59);
-            this.lblTotalExpensesAmount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblTotalExpensesAmount.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotalExpensesAmount.Name = "lblTotalExpensesAmount";
             this.lblTotalExpensesAmount.Size = new System.Drawing.Size(134, 56);
             this.lblTotalExpensesAmount.TabIndex = 1;
@@ -330,7 +330,7 @@
             this.lblTotalExpenses.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalExpenses.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.lblTotalExpenses.Location = new System.Drawing.Point(118, 20);
-            this.lblTotalExpenses.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblTotalExpenses.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotalExpenses.Name = "lblTotalExpenses";
             this.lblTotalExpenses.Size = new System.Drawing.Size(138, 26);
             this.lblTotalExpenses.TabIndex = 0;
@@ -346,7 +346,7 @@
             this.guna2Panel1.Controls.Add(this.chart2);
             this.guna2Panel1.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
             this.guna2Panel1.Location = new System.Drawing.Point(26, 394);
-            this.guna2Panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2Panel1.Margin = new System.Windows.Forms.Padding(4);
             this.guna2Panel1.Name = "guna2Panel1";
             this.guna2Panel1.ShadowDecoration.Parent = this.guna2Panel1;
             this.guna2Panel1.Size = new System.Drawing.Size(970, 580);
@@ -358,7 +358,7 @@
             this.guna2HtmlLabel29.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2HtmlLabel29.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(100)))), ((int)(((byte)(100)))));
             this.guna2HtmlLabel29.Location = new System.Drawing.Point(18, 64);
-            this.guna2HtmlLabel29.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel29.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel29.Name = "guna2HtmlLabel29";
             this.guna2HtmlLabel29.Size = new System.Drawing.Size(120, 31);
             this.guna2HtmlLabel29.TabIndex = 1;
@@ -372,7 +372,7 @@
             this.lblTotalText.Font = new System.Drawing.Font("Tahoma", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTotalText.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.lblTotalText.Location = new System.Drawing.Point(268, 272);
-            this.lblTotalText.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblTotalText.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotalText.Name = "lblTotalText";
             this.lblTotalText.Size = new System.Drawing.Size(86, 46);
             this.lblTotalText.TabIndex = 17;
@@ -383,14 +383,16 @@
             // 
             this.lblTotalAmount.AutoSize = false;
             this.lblTotalAmount.BackColor = System.Drawing.Color.Transparent;
-            this.lblTotalAmount.Font = new System.Drawing.Font("Tahoma", 15F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalAmount.Location = new System.Drawing.Point(255, 244);
-            this.lblTotalAmount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblTotalAmount.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.lblTotalAmount.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalAmount.Location = new System.Drawing.Point(247, 244);
+            this.lblTotalAmount.Margin = new System.Windows.Forms.Padding(4);
             this.lblTotalAmount.Name = "lblTotalAmount";
             this.lblTotalAmount.Size = new System.Drawing.Size(116, 41);
             this.lblTotalAmount.TabIndex = 16;
             this.lblTotalAmount.Text = "₱9";
             this.lblTotalAmount.TextAlignment = System.Drawing.ContentAlignment.TopCenter;
+            this.lblTotalAmount.Click += new System.EventHandler(this.lblTotalAmount_Click);
             // 
             // guna2HtmlLabel30
             // 
@@ -398,7 +400,7 @@
             this.guna2HtmlLabel30.Font = new System.Drawing.Font("Tahoma", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2HtmlLabel30.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.guna2HtmlLabel30.Location = new System.Drawing.Point(18, 18);
-            this.guna2HtmlLabel30.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel30.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel30.Name = "guna2HtmlLabel30";
             this.guna2HtmlLabel30.Size = new System.Drawing.Size(279, 38);
             this.guna2HtmlLabel30.TabIndex = 0;
@@ -407,52 +409,52 @@
             // chart2
             // 
             this.chart2.BackColor = System.Drawing.Color.Transparent;
-            chartArea1.BackColor = System.Drawing.Color.Transparent;
-            chartArea1.InnerPlotPosition.Auto = false;
-            chartArea1.InnerPlotPosition.Height = 70F;
-            chartArea1.InnerPlotPosition.Width = 50F;
-            chartArea1.Name = "ChartArea1";
-            chartArea1.Position.Auto = false;
-            chartArea1.Position.Height = 100F;
-            chartArea1.Position.Width = 100F;
-            this.chart2.ChartAreas.Add(chartArea1);
-            legend1.Alignment = System.Drawing.StringAlignment.Center;
-            legend1.BackColor = System.Drawing.Color.Transparent;
-            legend1.Name = "Legend1";
-            legend1.Position.Auto = false;
-            legend1.Position.Height = 45F;
-            legend1.Position.Width = 35F;
-            legend1.Position.X = 52F;
-            legend1.Position.Y = 30F;
-            this.chart2.Legends.Add(legend1);
+            chartArea5.BackColor = System.Drawing.Color.Transparent;
+            chartArea5.InnerPlotPosition.Auto = false;
+            chartArea5.InnerPlotPosition.Height = 70F;
+            chartArea5.InnerPlotPosition.Width = 50F;
+            chartArea5.Name = "ChartArea1";
+            chartArea5.Position.Auto = false;
+            chartArea5.Position.Height = 100F;
+            chartArea5.Position.Width = 100F;
+            this.chart2.ChartAreas.Add(chartArea5);
+            legend5.Alignment = System.Drawing.StringAlignment.Center;
+            legend5.BackColor = System.Drawing.Color.Transparent;
+            legend5.Name = "Legend1";
+            legend5.Position.Auto = false;
+            legend5.Position.Height = 45F;
+            legend5.Position.Width = 35F;
+            legend5.Position.X = 52F;
+            legend5.Position.Y = 30F;
+            this.chart2.Legends.Add(legend5);
             this.chart2.Location = new System.Drawing.Point(150, 102);
-            this.chart2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.chart2.Margin = new System.Windows.Forms.Padding(4);
             this.chart2.Name = "chart2";
-            series1.BorderColor = System.Drawing.Color.Transparent;
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
-            series1.CustomProperties = "DoughnutRadius=40";
-            series1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            series1.Legend = "Legend1";
-            series1.Name = "ExpenseCategories";
-            dataPoint1.LegendText = "Food";
-            dataPoint2.LegendText = "Transportation";
-            dataPoint3.Color = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(102)))), ((int)(((byte)(102)))));
-            dataPoint3.LegendText = "Bills";
-            dataPoint4.Color = System.Drawing.Color.FromArgb(((int)(((byte)(129)))), ((int)(((byte)(199)))), ((int)(((byte)(132)))));
-            dataPoint4.LegendText = "Health";
-            dataPoint5.Color = System.Drawing.Color.PaleVioletRed;
-            dataPoint5.LegendText = "Shopping";
-            dataPoint6.Color = System.Drawing.Color.DarkGray;
-            dataPoint6.LegendText = "Others";
-            series1.Points.Add(dataPoint1);
-            series1.Points.Add(dataPoint2);
-            series1.Points.Add(dataPoint3);
-            series1.Points.Add(dataPoint4);
-            series1.Points.Add(dataPoint5);
-            series1.Points.Add(dataPoint6);
-            series1.YValuesPerPoint = 4;
-            this.chart2.Series.Add(series1);
+            series5.BorderColor = System.Drawing.Color.Transparent;
+            series5.ChartArea = "ChartArea1";
+            series5.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
+            series5.CustomProperties = "DoughnutRadius=40";
+            series5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            series5.Legend = "Legend1";
+            series5.Name = "ExpenseCategories";
+            dataPoint25.LegendText = "Food";
+            dataPoint26.LegendText = "Transportation";
+            dataPoint27.Color = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(102)))), ((int)(((byte)(102)))));
+            dataPoint27.LegendText = "Bills";
+            dataPoint28.Color = System.Drawing.Color.FromArgb(((int)(((byte)(129)))), ((int)(((byte)(199)))), ((int)(((byte)(132)))));
+            dataPoint28.LegendText = "Health";
+            dataPoint29.Color = System.Drawing.Color.PaleVioletRed;
+            dataPoint29.LegendText = "Shopping";
+            dataPoint30.Color = System.Drawing.Color.DarkGray;
+            dataPoint30.LegendText = "Others";
+            series5.Points.Add(dataPoint25);
+            series5.Points.Add(dataPoint26);
+            series5.Points.Add(dataPoint27);
+            series5.Points.Add(dataPoint28);
+            series5.Points.Add(dataPoint29);
+            series5.Points.Add(dataPoint30);
+            series5.YValuesPerPoint = 4;
+            this.chart2.Series.Add(series5);
             this.chart2.Size = new System.Drawing.Size(641, 474);
             this.chart2.TabIndex = 3;
             this.chart2.Text = "chart2";
@@ -467,7 +469,7 @@
             this.pnlCalendar.Controls.Add(this.monthCalendar1);
             this.pnlCalendar.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
             this.pnlCalendar.Location = new System.Drawing.Point(1049, 394);
-            this.pnlCalendar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCalendar.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCalendar.Name = "pnlCalendar";
             this.pnlCalendar.ShadowDecoration.Parent = this.pnlCalendar;
             this.pnlCalendar.Size = new System.Drawing.Size(511, 580);
@@ -481,7 +483,7 @@
             this.pnlUpcoming.Controls.Add(this.guna2PictureBox4);
             this.pnlUpcoming.Controls.Add(this.guna2HtmlLabel6);
             this.pnlUpcoming.Location = new System.Drawing.Point(111, 306);
-            this.pnlUpcoming.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlUpcoming.Margin = new System.Windows.Forms.Padding(4);
             this.pnlUpcoming.Name = "pnlUpcoming";
             this.pnlUpcoming.ShadowDecoration.Parent = this.pnlUpcoming;
             this.pnlUpcoming.Size = new System.Drawing.Size(284, 194);
@@ -498,7 +500,7 @@
             this.guna2Button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
             this.guna2Button2.HoverState.Parent = this.guna2Button2;
             this.guna2Button2.Location = new System.Drawing.Point(206, 11);
-            this.guna2Button2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2Button2.Margin = new System.Windows.Forms.Padding(4);
             this.guna2Button2.Name = "guna2Button2";
             this.guna2Button2.ShadowDecoration.Parent = this.guna2Button2;
             this.guna2Button2.Size = new System.Drawing.Size(71, 28);
@@ -510,7 +512,7 @@
             this.guna2PictureBox4.BackColor = System.Drawing.Color.Transparent;
             this.guna2PictureBox4.Image = global::BudgetBuddy.Properties.Resources.upcomingIcon;
             this.guna2PictureBox4.Location = new System.Drawing.Point(6, 4);
-            this.guna2PictureBox4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2PictureBox4.Margin = new System.Windows.Forms.Padding(4);
             this.guna2PictureBox4.Name = "guna2PictureBox4";
             this.guna2PictureBox4.ShadowDecoration.Parent = this.guna2PictureBox4;
             this.guna2PictureBox4.Size = new System.Drawing.Size(44, 42);
@@ -524,7 +526,7 @@
             this.guna2HtmlLabel6.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2HtmlLabel6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.guna2HtmlLabel6.Location = new System.Drawing.Point(55, 11);
-            this.guna2HtmlLabel6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel6.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel6.Name = "guna2HtmlLabel6";
             this.guna2HtmlLabel6.Size = new System.Drawing.Size(105, 26);
             this.guna2HtmlLabel6.TabIndex = 0;
@@ -536,7 +538,7 @@
             this.guna2HtmlLabel4.Font = new System.Drawing.Font("Tahoma", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2HtmlLabel4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(49)))), ((int)(((byte)(95)))), ((int)(((byte)(133)))));
             this.guna2HtmlLabel4.Location = new System.Drawing.Point(214, 24);
-            this.guna2HtmlLabel4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel4.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel4.Name = "guna2HtmlLabel4";
             this.guna2HtmlLabel4.Size = new System.Drawing.Size(137, 38);
             this.guna2HtmlLabel4.TabIndex = 2;
@@ -547,7 +549,7 @@
             this.guna2PictureBox3.BackColor = System.Drawing.Color.Transparent;
             this.guna2PictureBox3.Image = global::BudgetBuddy.Properties.Resources.calendarLogo;
             this.guna2PictureBox3.Location = new System.Drawing.Point(145, 18);
-            this.guna2PictureBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2PictureBox3.Margin = new System.Windows.Forms.Padding(4);
             this.guna2PictureBox3.Name = "guna2PictureBox3";
             this.guna2PictureBox3.ShadowDecoration.Parent = this.guna2PictureBox3;
             this.guna2PictureBox3.Size = new System.Drawing.Size(49, 50);
@@ -559,7 +561,7 @@
             // 
             this.monthCalendar1.Font = new System.Drawing.Font("Tahoma", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.monthCalendar1.Location = new System.Drawing.Point(111, 82);
-            this.monthCalendar1.Margin = new System.Windows.Forms.Padding(11, 11, 11, 11);
+            this.monthCalendar1.Margin = new System.Windows.Forms.Padding(11);
             this.monthCalendar1.Name = "monthCalendar1";
             this.monthCalendar1.TabIndex = 0;
             // 
@@ -571,7 +573,7 @@
             this.pnlRemainingBalance.Controls.Add(this.lblRemainingBalance);
             this.pnlRemainingBalance.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(249)))), ((int)(((byte)(244)))));
             this.pnlRemainingBalance.Location = new System.Drawing.Point(1202, 182);
-            this.pnlRemainingBalance.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlRemainingBalance.Margin = new System.Windows.Forms.Padding(4);
             this.pnlRemainingBalance.Name = "pnlRemainingBalance";
             this.pnlRemainingBalance.ShadowDecoration.Parent = this.pnlRemainingBalance;
             this.pnlRemainingBalance.Size = new System.Drawing.Size(358, 181);
@@ -582,7 +584,7 @@
             this.picRemainingBalance.BackColor = System.Drawing.Color.Transparent;
             this.picRemainingBalance.Image = ((System.Drawing.Image)(resources.GetObject("picRemainingBalance.Image")));
             this.picRemainingBalance.Location = new System.Drawing.Point(14, 18);
-            this.picRemainingBalance.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.picRemainingBalance.Margin = new System.Windows.Forms.Padding(4);
             this.picRemainingBalance.Name = "picRemainingBalance";
             this.picRemainingBalance.ShadowDecoration.Parent = this.picRemainingBalance;
             this.picRemainingBalance.Size = new System.Drawing.Size(88, 120);
@@ -595,7 +597,7 @@
             this.lblRemainingBalanceAmount.BackColor = System.Drawing.Color.Transparent;
             this.lblRemainingBalanceAmount.Font = new System.Drawing.Font("Tahoma", 27F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRemainingBalanceAmount.Location = new System.Drawing.Point(112, 59);
-            this.lblRemainingBalanceAmount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblRemainingBalanceAmount.Margin = new System.Windows.Forms.Padding(4);
             this.lblRemainingBalanceAmount.Name = "lblRemainingBalanceAmount";
             this.lblRemainingBalanceAmount.Size = new System.Drawing.Size(134, 56);
             this.lblRemainingBalanceAmount.TabIndex = 1;
@@ -607,7 +609,7 @@
             this.lblRemainingBalance.Font = new System.Drawing.Font("Tahoma", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRemainingBalance.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.lblRemainingBalance.Location = new System.Drawing.Point(114, 20);
-            this.lblRemainingBalance.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.lblRemainingBalance.Margin = new System.Windows.Forms.Padding(4);
             this.lblRemainingBalance.Name = "lblRemainingBalance";
             this.lblRemainingBalance.Size = new System.Drawing.Size(173, 26);
             this.lblRemainingBalance.TabIndex = 0;
@@ -639,7 +641,7 @@
             this.pnlCalcu.Controls.Add(this.txtboxDisplay);
             this.pnlCalcu.Controls.Add(this.pnlCalcuHeader);
             this.pnlCalcu.Location = new System.Drawing.Point(1062, 1009);
-            this.pnlCalcu.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCalcu.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCalcu.Name = "pnlCalcu";
             this.pnlCalcu.ShadowDecoration.Parent = this.pnlCalcu;
             this.pnlCalcu.Size = new System.Drawing.Size(314, 325);
@@ -654,7 +656,7 @@
             this.btnEqual.ForeColor = System.Drawing.Color.Black;
             this.btnEqual.HoverState.Parent = this.btnEqual;
             this.btnEqual.Location = new System.Drawing.Point(235, 275);
-            this.btnEqual.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnEqual.Margin = new System.Windows.Forms.Padding(4);
             this.btnEqual.Name = "btnEqual";
             this.btnEqual.ShadowDecoration.Parent = this.btnEqual;
             this.btnEqual.Size = new System.Drawing.Size(69, 36);
@@ -671,7 +673,7 @@
             this.btnDecimal.ForeColor = System.Drawing.Color.Black;
             this.btnDecimal.HoverState.Parent = this.btnDecimal;
             this.btnDecimal.Location = new System.Drawing.Point(159, 275);
-            this.btnDecimal.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDecimal.Margin = new System.Windows.Forms.Padding(4);
             this.btnDecimal.Name = "btnDecimal";
             this.btnDecimal.ShadowDecoration.Parent = this.btnDecimal;
             this.btnDecimal.Size = new System.Drawing.Size(69, 36);
@@ -688,7 +690,7 @@
             this.btn0.ForeColor = System.Drawing.Color.Black;
             this.btn0.HoverState.Parent = this.btn0;
             this.btn0.Location = new System.Drawing.Point(8, 275);
-            this.btn0.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn0.Margin = new System.Windows.Forms.Padding(4);
             this.btn0.Name = "btn0";
             this.btn0.ShadowDecoration.Parent = this.btn0;
             this.btn0.Size = new System.Drawing.Size(145, 36);
@@ -704,7 +706,7 @@
             this.btnAdd.ForeColor = System.Drawing.Color.Black;
             this.btnAdd.HoverState.Parent = this.btnAdd;
             this.btnAdd.Location = new System.Drawing.Point(235, 231);
-            this.btnAdd.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(4);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.ShadowDecoration.Parent = this.btnAdd;
             this.btnAdd.Size = new System.Drawing.Size(69, 36);
@@ -720,7 +722,7 @@
             this.btnMinus.ForeColor = System.Drawing.Color.Black;
             this.btnMinus.HoverState.Parent = this.btnMinus;
             this.btnMinus.Location = new System.Drawing.Point(235, 188);
-            this.btnMinus.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMinus.Margin = new System.Windows.Forms.Padding(4);
             this.btnMinus.Name = "btnMinus";
             this.btnMinus.ShadowDecoration.Parent = this.btnMinus;
             this.btnMinus.Size = new System.Drawing.Size(69, 36);
@@ -736,7 +738,7 @@
             this.btnMultiply.ForeColor = System.Drawing.Color.Black;
             this.btnMultiply.HoverState.Parent = this.btnMultiply;
             this.btnMultiply.Location = new System.Drawing.Point(234, 144);
-            this.btnMultiply.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnMultiply.Margin = new System.Windows.Forms.Padding(4);
             this.btnMultiply.Name = "btnMultiply";
             this.btnMultiply.ShadowDecoration.Parent = this.btnMultiply;
             this.btnMultiply.Size = new System.Drawing.Size(69, 36);
@@ -752,7 +754,7 @@
             this.btn3.ForeColor = System.Drawing.Color.Black;
             this.btn3.HoverState.Parent = this.btn3;
             this.btn3.Location = new System.Drawing.Point(159, 231);
-            this.btn3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn3.Margin = new System.Windows.Forms.Padding(4);
             this.btn3.Name = "btn3";
             this.btn3.ShadowDecoration.Parent = this.btn3;
             this.btn3.Size = new System.Drawing.Size(69, 36);
@@ -768,7 +770,7 @@
             this.btn6.ForeColor = System.Drawing.Color.Black;
             this.btn6.HoverState.Parent = this.btn6;
             this.btn6.Location = new System.Drawing.Point(159, 189);
-            this.btn6.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn6.Margin = new System.Windows.Forms.Padding(4);
             this.btn6.Name = "btn6";
             this.btn6.ShadowDecoration.Parent = this.btn6;
             this.btn6.Size = new System.Drawing.Size(69, 36);
@@ -784,7 +786,7 @@
             this.btn9.ForeColor = System.Drawing.Color.Black;
             this.btn9.HoverState.Parent = this.btn9;
             this.btn9.Location = new System.Drawing.Point(159, 145);
-            this.btn9.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn9.Margin = new System.Windows.Forms.Padding(4);
             this.btn9.Name = "btn9";
             this.btn9.ShadowDecoration.Parent = this.btn9;
             this.btn9.Size = new System.Drawing.Size(69, 36);
@@ -800,7 +802,7 @@
             this.btn2.ForeColor = System.Drawing.Color.Black;
             this.btn2.HoverState.Parent = this.btn2;
             this.btn2.Location = new System.Drawing.Point(84, 232);
-            this.btn2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn2.Margin = new System.Windows.Forms.Padding(4);
             this.btn2.Name = "btn2";
             this.btn2.ShadowDecoration.Parent = this.btn2;
             this.btn2.Size = new System.Drawing.Size(69, 36);
@@ -816,7 +818,7 @@
             this.btn5.ForeColor = System.Drawing.Color.Black;
             this.btn5.HoverState.Parent = this.btn5;
             this.btn5.Location = new System.Drawing.Point(84, 189);
-            this.btn5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn5.Margin = new System.Windows.Forms.Padding(4);
             this.btn5.Name = "btn5";
             this.btn5.ShadowDecoration.Parent = this.btn5;
             this.btn5.Size = new System.Drawing.Size(69, 36);
@@ -832,7 +834,7 @@
             this.btn8.ForeColor = System.Drawing.Color.Black;
             this.btn8.HoverState.Parent = this.btn8;
             this.btn8.Location = new System.Drawing.Point(84, 145);
-            this.btn8.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn8.Margin = new System.Windows.Forms.Padding(4);
             this.btn8.Name = "btn8";
             this.btn8.ShadowDecoration.Parent = this.btn8;
             this.btn8.Size = new System.Drawing.Size(69, 36);
@@ -848,7 +850,7 @@
             this.btn1.ForeColor = System.Drawing.Color.Black;
             this.btn1.HoverState.Parent = this.btn1;
             this.btn1.Location = new System.Drawing.Point(8, 231);
-            this.btn1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn1.Margin = new System.Windows.Forms.Padding(4);
             this.btn1.Name = "btn1";
             this.btn1.ShadowDecoration.Parent = this.btn1;
             this.btn1.Size = new System.Drawing.Size(69, 36);
@@ -864,7 +866,7 @@
             this.btn4.ForeColor = System.Drawing.Color.Black;
             this.btn4.HoverState.Parent = this.btn4;
             this.btn4.Location = new System.Drawing.Point(8, 188);
-            this.btn4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn4.Margin = new System.Windows.Forms.Padding(4);
             this.btn4.Name = "btn4";
             this.btn4.ShadowDecoration.Parent = this.btn4;
             this.btn4.Size = new System.Drawing.Size(69, 36);
@@ -880,7 +882,7 @@
             this.btn7.ForeColor = System.Drawing.Color.Black;
             this.btn7.HoverState.Parent = this.btn7;
             this.btn7.Location = new System.Drawing.Point(8, 144);
-            this.btn7.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btn7.Margin = new System.Windows.Forms.Padding(4);
             this.btn7.Name = "btn7";
             this.btn7.ShadowDecoration.Parent = this.btn7;
             this.btn7.Size = new System.Drawing.Size(69, 36);
@@ -896,7 +898,7 @@
             this.btnDivide.ForeColor = System.Drawing.Color.Black;
             this.btnDivide.HoverState.Parent = this.btnDivide;
             this.btnDivide.Location = new System.Drawing.Point(234, 100);
-            this.btnDivide.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDivide.Margin = new System.Windows.Forms.Padding(4);
             this.btnDivide.Name = "btnDivide";
             this.btnDivide.ShadowDecoration.Parent = this.btnDivide;
             this.btnDivide.Size = new System.Drawing.Size(69, 36);
@@ -912,7 +914,7 @@
             this.btnPercent.ForeColor = System.Drawing.Color.Black;
             this.btnPercent.HoverState.Parent = this.btnPercent;
             this.btnPercent.Location = new System.Drawing.Point(159, 100);
-            this.btnPercent.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnPercent.Margin = new System.Windows.Forms.Padding(4);
             this.btnPercent.Name = "btnPercent";
             this.btnPercent.ShadowDecoration.Parent = this.btnPercent;
             this.btnPercent.Size = new System.Drawing.Size(69, 36);
@@ -928,7 +930,7 @@
             this.btnClearEntry.ForeColor = System.Drawing.Color.Black;
             this.btnClearEntry.HoverState.Parent = this.btnClearEntry;
             this.btnClearEntry.Location = new System.Drawing.Point(82, 100);
-            this.btnClearEntry.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClearEntry.Margin = new System.Windows.Forms.Padding(4);
             this.btnClearEntry.Name = "btnClearEntry";
             this.btnClearEntry.ShadowDecoration.Parent = this.btnClearEntry;
             this.btnClearEntry.Size = new System.Drawing.Size(69, 36);
@@ -945,7 +947,7 @@
             this.btnClear.ForeColor = System.Drawing.Color.Black;
             this.btnClear.HoverState.Parent = this.btnClear;
             this.btnClear.Location = new System.Drawing.Point(6, 100);
-            this.btnClear.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnClear.Margin = new System.Windows.Forms.Padding(4);
             this.btnClear.Name = "btnClear";
             this.btnClear.ShadowDecoration.Parent = this.btnClear;
             this.btnClear.Size = new System.Drawing.Size(69, 36);
@@ -969,7 +971,7 @@
             this.txtboxDisplay.HoverState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
             this.txtboxDisplay.HoverState.Parent = this.txtboxDisplay;
             this.txtboxDisplay.Location = new System.Drawing.Point(8, 54);
-            this.txtboxDisplay.Margin = new System.Windows.Forms.Padding(8, 8, 8, 8);
+            this.txtboxDisplay.Margin = new System.Windows.Forms.Padding(8);
             this.txtboxDisplay.Name = "txtboxDisplay";
             this.txtboxDisplay.PasswordChar = '\0';
             this.txtboxDisplay.PlaceholderText = "";
@@ -987,7 +989,7 @@
             this.pnlCalcuHeader.BorderRadius = 30;
             this.pnlCalcuHeader.Controls.Add(this.guna2HtmlLabel12);
             this.pnlCalcuHeader.Location = new System.Drawing.Point(0, 0);
-            this.pnlCalcuHeader.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.pnlCalcuHeader.Margin = new System.Windows.Forms.Padding(4);
             this.pnlCalcuHeader.Name = "pnlCalcuHeader";
             this.pnlCalcuHeader.ShadowDecoration.Parent = this.pnlCalcuHeader;
             this.pnlCalcuHeader.Size = new System.Drawing.Size(315, 46);
@@ -999,7 +1001,7 @@
             this.guna2HtmlLabel12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.guna2HtmlLabel12.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(80)))), ((int)(((byte)(80)))), ((int)(((byte)(80)))));
             this.guna2HtmlLabel12.Location = new System.Drawing.Point(105, 9);
-            this.guna2HtmlLabel12.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.guna2HtmlLabel12.Margin = new System.Windows.Forms.Padding(4);
             this.guna2HtmlLabel12.Name = "guna2HtmlLabel12";
             this.guna2HtmlLabel12.Size = new System.Drawing.Size(101, 27);
             this.guna2HtmlLabel12.TabIndex = 0;
@@ -1017,7 +1019,7 @@
             this.btnCalculator.HoverState.Parent = this.btnCalculator;
             this.btnCalculator.Image = global::BudgetBuddy.Properties.Resources.calculatorLogo;
             this.btnCalculator.Location = new System.Drawing.Point(1485, 1009);
-            this.btnCalculator.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnCalculator.Margin = new System.Windows.Forms.Padding(4);
             this.btnCalculator.Name = "btnCalculator";
             this.btnCalculator.ShadowDecoration.Parent = this.btnCalculator;
             this.btnCalculator.Size = new System.Drawing.Size(75, 75);

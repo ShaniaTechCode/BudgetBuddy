@@ -570,6 +570,14 @@ namespace BudgetBuddy
         {
             txtboxDisplay.Text = calc.ClearEntry();
         }
+
+        private void lblTotalAmount_Click(object sender, EventArgs e)
+        {
+
+
+
+
+        }
     }
 }
 
